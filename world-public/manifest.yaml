@@ -1,0 +1,19 @@
+name: jengo-world-public
+layer: world
+tier: public
+version: 1.0.0
+description: Shareable world knowledge graph and public entity data
+
+permissions:
+  read: []
+  write: [self]
+  execute: []
+
+dependencies:
+  required: []
+  optional: []
+
+scope: |
+  Contains Jengo's public world knowledge: shareable entity data, public
+  knowledge graph entries, and non-sensitive world model components.
+  Contains only data that is safe to share.

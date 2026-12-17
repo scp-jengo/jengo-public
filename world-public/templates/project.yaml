@@ -1,0 +1,22 @@
+# Template: Project Definition
+# Use this template when adding a new project to world-private/projects/
+
+name: ""                    # Repo/project name (kebab-case)
+display_name: ""            # Human-readable name
+type: ""                    # SaaS | Framework | Library | Platform | Integration | WordPress Plugin | System
+tech: ""                    # Technology stack summary
+local_path: ""              # Local filesystem path (machine-specific, consider world-machine)
+main_branch: develop        # Primary branch (develop or main)
+clickup_id: ""              # ClickUp list ID
+github: ""                  # GitHub repo (org/repo format)
+production_url: ""          # Production URL if deployed
+task_count: 0               # Approximate task count
+
+# Optional fields
+paired_repo: ""             # Framework dependency (e.g., core-framework)
+store_path: ""              # Config/data store path
+admin_auth: ""              # Vault reference for admin credentials
+ports:                      # Local development ports
+  frontend: 0
+  backend_http: 0
+  backend_https: 0

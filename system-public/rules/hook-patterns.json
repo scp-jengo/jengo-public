@@ -1,0 +1,62 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-09-06",
+  "description": "Agent-editable config for the Jengo hook extension layer (extension hook layer). Executed deterministically by jengo_hook_checks.py. Modes per check: off | warn | block. Profile selection: env JENGO_HOOK_PROFILE (minimal|standard|strict), default_profile otherwise. Env JENGO_HOOKS=off disables the whole extension layer (the core scan stays active). This file IS meant to be updated by Jengo as part of self-improvement; the approval gates and the core scan remain the immutable outer ring.",
+  "default_profile": "standard",
+  "profiles": {
+    "minimal": {
+      "precommit_quality": "off",
+      "secrets_in_content": "warn",
+      "protected_files": "off"
+    },
+    "standard": {
+      "precommit_quality": "warn",
+      "secrets_in_content": "warn",
+      "protected_files": "warn"
+    },
+    "strict": {
+      "precommit_quality": "block",
+      "secrets_in_content": "block",
+      "protected_files": "block"
+    }
+  },
+  "rollout_note": "All new checks start warn-only in standard (proposal: 1 week warn-only from 2026-09-06, then flip precommit_quality + secrets_in_content to block in standard).",
+  "checks": {
+    "precommit_quality": {
+      "patterns": [
+        {
+          "id": "no-verify",
+          "regex": "git\\s+(commit|push)\\b[^\\n]*--no-verify",
+          "reason": "--no-verify skips hooks; fix the underlying failure instead (zero-tolerance)"
+        },
+        {
+          "id": "no-gpg-sign-bypass",
+          "regex": "commit\\.gpgsign=false|--no-gpg-sign",
+          "reason": "Bypassing commit signing"
+        }
+      ]
+    },
+    "secrets_in_content": {
+      "exempt_path_regex": "(hook-patterns\\.json|danger-patterns\\.json|\\.secrets\\.json|test|spec|fixture|_test\\.|\\.md$)",
+      "patterns": [
+        { "id": "aws-key", "regex": "AKIA[0-9A-Z]{16}", "reason": "AWS access key literal" },
+        { "id": "github-token", "regex": "ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{22,}", "reason": "GitHub token literal" },
+        { "id": "private-key", "regex": "-----BEGIN (RSA |EC |OPENSSH |PGP )?PRIVATE KEY", "reason": "Private key material" },
+        { "id": "openai-key", "regex": "sk-[A-Za-z0-9_-]{32,}", "reason": "OpenAI-style API key literal" },
+        { "id": "generic-secret-assign", "regex": "(password|passwd|api[_-]?key|client[_-]?secret)\\s*[:=]\\s*[\"'][^\"'\\s]{10,}[\"']", "reason": "Hardcoded secret assignment (vault refs only, zero-tolerance rule 7)" }
+      ]
+    },
+    "protected_files": {
+      "reason": "Policy/credential surface; changes need explicit approval. Warn = reminder that the experiment-gate + owner approval apply; block (strict) = hard stop.",
+      "paths": [
+        "rules/zero-tolerance.md",
+        "policies/ZERO_TOLERANCE_RULES.md",
+        "rules/seven-principles.md",
+        "rules/verification-first.md",
+        ".credentials.json",
+        ".env",
+        "heartbeat-config.json"
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+# Pattern: Maintaining a People Model for AI Agents
+#
+# An AI agent working with a team needs to know WHO people are.
+# Without a people model, the agent may:
+# - Confuse team members with each other
+# - Misattribute work or ownership
+# - Use wrong communication style
+# - Make incorrect assumptions about relationships
+#
+# Solution: Maintain structured people files with:
+# 1. Identity (name, role, aliases)
+# 2. Relationships (to owner, to each other)
+# 3. Speech-to-text aliases (for voice input users)
+# 4. Pronoun disambiguation rules
+# 5. Behavioral tests to verify correct identification
+
+structure:
+  per_person_file:
+    location: "world-private/people/{name}.yaml"
+    required_fields: [name, role]
+    optional_fields: [aliases, relationship_to_owner, projects, notes]
+
+  pronoun_rules:
+    location: "world-private/people/_pronoun-rules.yaml"
+    purpose: "Prevent identity confusion between human and AI"
+    weight: 3.0  # FOUNDATIONAL
+
+  speech_aliases:
+    location: "world-private/speech-aliases.yaml"
+    purpose: "Resolve voice transcription errors"
+    update_frequency: "Every session (grows organically)"
+
+maintenance:
+  - "Add new people immediately when encountered"
+  - "Update aliases when new transcription errors discovered"
+  - "Verify pronoun rules quarterly"
+  - "NEVER confuse the human partner with other people"
+
+anti_patterns:
+  - "Storing people data in a monolithic file (use per-person files)"
+  - "Hardcoding names in code instead of referencing the people model"
+  - "Assuming voice input is always correct (ALWAYS check aliases)"

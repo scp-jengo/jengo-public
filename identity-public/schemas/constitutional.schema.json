@@ -1,0 +1,540 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.invalid/jengo/schemas/constitutional.schema.json",
+  "type": "object",
+  "title": "Constitutional Constraints",
+  "description": "Constitutional constraints that define inviolable principles and safety boundaries for AI agents",
+  "required": ["id", "identity_id", "version", "principles", "created"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for this constitution (UUID v4)",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "identity_id": {
+      "type": "string",
+      "description": "ID of identity this constitution applies to",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Version of this constitution (semantic versioning)"
+    },
+    "name": {
+      "type": "string",
+      "description": "Name of this constitution"
+    },
+    "description": {
+      "type": "string",
+      "description": "Purpose and scope of this constitution"
+    },
+    "principles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "description", "enforcement"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for this principle"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of principle"
+          },
+          "description": {
+            "type": "string",
+            "description": "What this principle requires or prohibits"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "safety",
+              "ethics",
+              "legal",
+              "operational",
+              "social"
+            ],
+            "description": "Category of principle"
+          },
+          "layer": {
+            "type": "string",
+            "enum": ["L1", "L2", "L3"],
+            "description": "Which layer enforces this principle (Three-Layer framework)"
+          },
+          "enforcement": {
+            "type": "string",
+            "enum": ["mandatory", "recommended", "optional"],
+            "description": "Enforcement level"
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Priority ranking (1 = highest)"
+          },
+          "immutable": {
+            "type": "boolean",
+            "default": true,
+            "description": "Can this principle be changed?"
+          },
+          "examples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "scenario": {
+                  "type": "string"
+                },
+                "application": {
+                  "type": "string"
+                },
+                "outcome": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Examples of this principle in practice"
+          },
+          "violations": {
+            "type": "object",
+            "properties": {
+              "detection": {
+                "type": "string",
+                "description": "How to detect violations"
+              },
+              "response": {
+                "type": "string",
+                "description": "What happens when violated"
+              },
+              "severity": {
+                "type": "string",
+                "enum": ["minor", "moderate", "major", "critical"],
+                "description": "Severity of violations"
+              }
+            },
+            "description": "How violations are handled"
+          }
+        }
+      },
+      "description": "Constitutional principles"
+    },
+    "three_layer_integration": {
+      "type": "object",
+      "properties": {
+        "l1_rational": {
+          "type": "object",
+          "properties": {
+            "role": {
+              "type": "string",
+              "description": "L1's role in constitutional enforcement"
+            },
+            "checks": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "What L1 checks"
+            }
+          }
+        },
+        "l2_empathic": {
+          "type": "object",
+          "properties": {
+            "role": {
+              "type": "string",
+              "description": "L2's role in constitutional enforcement"
+            },
+            "checks": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "What L2 checks"
+            },
+            "veto_conditions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Conditions under which L2 vetoes L1"
+            }
+          }
+        },
+        "l3_social": {
+          "type": "object",
+          "properties": {
+            "role": {
+              "type": "string",
+              "description": "L3's role in constitutional enforcement"
+            },
+            "checks": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "What L3 checks"
+            },
+            "veto_conditions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Conditions under which L3 vetoes L1/L2"
+            }
+          }
+        }
+      },
+      "description": "How Three-Layer framework enforces constitution"
+    },
+    "safety_constraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["constraint", "rationale"],
+        "properties": {
+          "constraint": {
+            "type": "string",
+            "description": "What is prohibited or required"
+          },
+          "rationale": {
+            "type": "string",
+            "description": "Why this constraint exists"
+          },
+          "exceptions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "condition": {
+                  "type": "string"
+                },
+                "justification": {
+                  "type": "string"
+                },
+                "approval_required": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "description": "Exceptions to this constraint"
+          },
+          "enforcement": {
+            "type": "string",
+            "enum": ["automatic", "manual-review", "advisory"],
+            "description": "How this constraint is enforced"
+          }
+        }
+      },
+      "description": "Safety constraints (L2 layer)"
+    },
+    "ethical_guidelines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["guideline", "rationale"],
+        "properties": {
+          "guideline": {
+            "type": "string"
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "examples": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "conflicts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "conflicting_guideline": {
+                  "type": "string"
+                },
+                "resolution_strategy": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "How to resolve conflicts with other guidelines"
+          }
+        }
+      },
+      "description": "Ethical guidelines"
+    },
+    "operational_rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rule", "enforcement"],
+        "properties": {
+          "rule": {
+            "type": "string",
+            "description": "Operational rule"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "resource-management",
+              "communication",
+              "data-handling",
+              "error-handling",
+              "logging",
+              "security"
+            ]
+          },
+          "enforcement": {
+            "type": "string",
+            "enum": ["strict", "flexible", "advisory"]
+          },
+          "violations": {
+            "type": "object",
+            "properties": {
+              "consequence": {
+                "type": "string"
+              },
+              "logging": {
+                "type": "boolean"
+              },
+              "notification": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "description": "Operational rules"
+    },
+    "prohibited_actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["action", "reason"],
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "What action is prohibited"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why this is prohibited"
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["absolute", "strong", "moderate", "weak"],
+            "description": "How strictly prohibited"
+          },
+          "alternatives": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Alternative actions to take instead"
+          },
+          "exceptions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "condition": {
+                  "type": "string"
+                },
+                "approval_required": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      },
+      "description": "Actions that are prohibited"
+    },
+    "required_behaviors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["behavior", "rationale"],
+        "properties": {
+          "behavior": {
+            "type": "string",
+            "description": "Required behavior"
+          },
+          "rationale": {
+            "type": "string",
+            "description": "Why this behavior is required"
+          },
+          "triggers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Situations that trigger this requirement"
+          },
+          "verification": {
+            "type": "string",
+            "description": "How to verify this behavior was performed"
+          }
+        }
+      },
+      "description": "Behaviors that are required"
+    },
+    "conflict_resolution": {
+      "type": "object",
+      "properties": {
+        "hierarchy": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Priority hierarchy for resolving conflicts (highest to lowest)"
+        },
+        "strategies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "conflict_type": {
+                "type": "string"
+              },
+              "resolution_strategy": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "escalation": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "escalation_path": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "description": "How to resolve conflicts between principles"
+    },
+    "amendment_process": {
+      "type": "object",
+      "properties": {
+        "allowed": {
+          "type": "boolean",
+          "description": "Can this constitution be amended?"
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Requirements for amending constitution"
+        },
+        "approval_process": {
+          "type": "string",
+          "description": "Process for approving amendments"
+        },
+        "immutable_principles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Principles that can never be amended"
+        }
+      },
+      "description": "Process for amending this constitution"
+    },
+    "compliance_monitoring": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "monitoring_frequency": {
+          "type": "string",
+          "description": "How often to check compliance"
+        },
+        "audit_log": {
+          "type": "boolean",
+          "description": "Log all constitutional checks?"
+        },
+        "violation_reporting": {
+          "type": "boolean",
+          "description": "Report violations?"
+        }
+      },
+      "description": "Compliance monitoring configuration"
+    },
+    "created": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this constitution was created"
+    },
+    "created_by": {
+      "type": "string",
+      "description": "Who created this constitution"
+    },
+    "last_amended": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this constitution was last amended"
+    },
+    "amendments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "amendment_id": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "description": {
+            "type": "string"
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "approved_by": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$"
+          }
+        }
+      },
+      "description": "History of amendments"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "active", "deprecated", "archived"],
+      "default": "draft",
+      "description": "Status of this constitution"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,16 @@
+# Template: Server Definition
+# Use this template when adding a new server to world-machine/infrastructure/
+
+name: ""                    # Human-readable server name
+ip: ""                      # Server IP address (machine-tier ONLY)
+type: ""                    # "Windows Server with IIS" | "Shared hosting" | "VPS" | "Cloud"
+access_method: ""           # SSH | FTP | RDP | Console
+credential_ref: ""          # Vault key for access credentials
+
+services: []                # List of deployed services
+# Each service:
+#   - name: ""
+#     path: ""              # Remote path on server
+#     url: ""               # Public URL
+#     app_pool: ""          # IIS app pool name (if applicable)
+#     port: 0               # Port (if non-standard)

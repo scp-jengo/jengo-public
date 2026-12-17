@@ -1,0 +1,16 @@
+# Template: Person Definition
+# Use this template when adding a new person to world-private/people/
+# All fields are optional except name and role
+
+name: ""                    # Full name
+role: ""                    # owner | team_member | family | business_partner | client | ai_agent
+aliases: []                 # Speech-to-text misheard names
+relationship_to_owner: ""   # How they relate to the system owner
+projects: []                # Projects they're involved with
+credentials: {}             # Vault references for their accounts (NEVER plaintext)
+notes: []                   # Important context for the agent
+
+# Optional fields
+frankl_type: ""             # meaning-through-creation | meaning-through-experience | meaning-through-attitude
+established: ""             # Date relationship began (YYYY-MM-DD)
+clickup_id: ""              # ClickUp user ID if applicable

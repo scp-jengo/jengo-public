@@ -1,0 +1,60 @@
+# Inheritance Chain Configuration
+# Defines which repositories to load and in what order
+
+version: 1.0.0
+identity_name: {IDENTITY_NAME}
+layer: {LAYER}  # org | org-dept | org-dept-user | org-dept-user-device
+
+# Inheritance chain - loaded in order (later overrides earlier)
+inheritance:
+
+  # Layer 1: Public foundation (everyone inherits)
+  - name: public-base
+    repo: https://github.com/<upstream-org>/<public-base-repo>.git   # this public base repository
+    branch: main
+    priority: 1
+    path: ./repos/public-base
+
+  # Layer 2+: Parent layers (if any)
+  # {PARENT_LAYERS}
+
+  # Final layer: This instance
+  - name: current-identity
+    repo: {CURRENT_REPO}
+    branch: main
+    priority: 99
+    path: .
+
+# Load sequence
+load_sequence:
+  - step: 1
+    action: clone_or_pull
+    repos: [public-base]
+
+  - step: 2
+    action: clone_or_pull
+    repos: []  # {PARENT_LAYER_NAMES}
+
+  - step: 3
+    action: load_local
+    repos: [current-identity]
+
+  - step: 4
+    action: merge_configurations
+    strategy: cascade  # Later overrides earlier
+
+  - step: 5
+    action: validate_constitutional_ai
+    required: true
+
+# Update policy
+sync:
+  frequency: daily  # How often to pull from parents
+  auto_pull: true
+  check_on_startup: true
+
+# Cache
+cache:
+  enabled: true
+  path: ./.jengo-cache
+  ttl: 86400  # 24 hours

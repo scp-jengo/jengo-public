@@ -1,0 +1,79 @@
+version: '3.8'
+
+services:
+  # Main application
+  jengo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: jengo-system
+    volumes:
+      # Mount source for development
+      - ./src:/app/src:ro
+      - ./tests:/app/tests:ro
+      - ./docs:/app/docs:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+      - JENGO_ENV=development
+    command: python -m pytest tests/ -v --cov=src
+
+  # Demo: Constitutional AI
+  demo-constitutional:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: jengo-demo-constitutional
+    volumes:
+      - ./src:/app/src:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python -m src.constitutional
+
+  # Demo: Policy Engine
+  demo-policy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: jengo-demo-policy
+    volumes:
+      - ./src:/app/src:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python -m src.policy
+
+  # Demo: Agent Orchestrator
+  demo-agents:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: jengo-demo-agents
+    volumes:
+      - ./src:/app/src:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: python -m src.agents
+
+  # Development shell
+  dev-shell:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: jengo-dev-shell
+    volumes:
+      - ./src:/app/src
+      - ./tests:/app/tests
+      - ./docs:/app/docs
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: /bin/bash
+    stdin_open: true
+    tty: true
+
+# Volumes for persistent data (if needed)
+volumes:
+  jengo-data:
+
+# Networks (if needed for multi-container communication)
+networks:
+  jengo-network:
+    driver: bridge

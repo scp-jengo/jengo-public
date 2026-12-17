@@ -1,0 +1,39 @@
+# Pattern: Deployment Topology Classification
+# Generalizable pattern for organizing multi-server deployments
+#
+# When managing multiple projects across multiple servers,
+# classify deployments by these patterns:
+
+patterns:
+  subdomain_cluster:
+    description: "Multiple services share a domain via subdomains"
+    example: "{service}.example.com -> single server"
+    use_when: "Internal tools on a shared production server"
+    benefit: "Easy DNS, shared SSL, centralized management"
+
+  shared_hosting_ftp:
+    description: "Client websites on shared hosting with FTP access"
+    example: "client-site.com -> shared hosting cluster"
+    use_when: "Client WordPress sites, static sites"
+    benefit: "Low cost, managed infrastructure"
+
+  single_production_server:
+    description: "All backend services on one IIS/nginx server"
+    example: "All .NET apps -> one Windows Server"
+    use_when: "Small-medium team, cost-conscious"
+    risk: "Single point of failure, scaling limits"
+
+  environment_hierarchy:
+    description: "Production + workspace/staging per project"
+    example: "project.com + workspace.project.com"
+    use_when: "Projects needing team collaboration before production"
+    benefit: "Safe testing, team review"
+
+disambiguation:
+  description: |
+    When a user references a server or environment, parse the input as:
+    [environment] [project] [resource_type]
+
+    Environment keywords: workspace, staging, dev, test, production
+    If ambiguous: ASK the user before executing.
+    Always ECHO back the target before destructive operations.

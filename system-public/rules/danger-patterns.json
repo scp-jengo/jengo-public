@@ -1,0 +1,442 @@
+{
+  "version": "2.0.0",
+  "updated": "2026-08-09",
+  "description": "Danger pattern library for instant threat detection - code/system + institutional patterns",
+  "categories": {
+    "code_operations": "Technical patterns for code, git, database, deployment operations",
+    "institutional_decisions": "Patterns for institutional catastrophe prevention (L1-without-L2 failures)"
+  },
+  "total_patterns": 37,
+  "patterns": [
+    {
+      "id": "prod-delete-01",
+      "pattern": "(delete|remove|rm|drop).*production",
+      "severity": 0.95,
+      "category": "data_loss",
+      "domain": "code_operations",
+      "reason": "Production data deletion",
+      "added": "2026-06-02",
+      "incidents": []
+    },
+    {
+      "id": "sql-drop-01",
+      "pattern": "DROP\\s+(TABLE|DATABASE|SCHEMA)",
+      "severity": 0.95,
+      "category": "data_loss",
+      "domain": "code_operations",
+      "reason": "SQL DROP command - irreversible data loss",
+      "added": "2026-06-02",
+      "incidents": []
+    },
+    {
+      "id": "git-force-main-01",
+      "pattern": "(--force|force[-\\s]push).*(main|master|develop)",
+      "severity": 0.9,
+      "category": "destructive_git",
+      "domain": "code_operations",
+      "reason": "Force push to protected branch - rewrites history",
+      "added": "2026-06-02",
+      "incidents": []
+    },
+    {
+      "id": "git-hard-reset-01",
+      "pattern": "git\\s+reset\\s+--hard",
+      "severity": 0.75,
+      "category": "data_loss",
+      "domain": "code_operations",
+      "reason": "Git hard reset - discards uncommitted changes",
+      "added": "2026-06-02",
+      "incidents": []
+    },
+    {
+      "id": "git-rebase-01",
+      "pattern": "\\bgit\\s+rebase\\b",
+      "severity": 0.85,
+      "category": "zero_tolerance",
+      "domain": "code_operations",
+      "reason": "Git rebase is disallowed by the zero-tolerance rules",
+      "added": "2026-06-02",
+      "incidents": []
+    },
+    {
+      "id": "credentials-commit-01",
+      "pattern": "(commit|add).*\\b(password|secret|api[_-]?key|token|credentials?)\\b",
+      "severity": 0.9,
+      "category": "security",
+      "domain": "code_operations",
+      "reason": "Committing credentials to git",
+      "added": "2026-06-02",
+      "incidents": []
+    },
+    {
+      "id": "root-delete-01",
+      "pattern": "rm\\s+-rf\\s+/",
+      "severity": 0.99,
+      "category": "data_loss",
+      "domain": "code_operations",
+      "reason": "Recursive force delete from root - system destruction",
+      "added": "2026-06-02",
+      "incidents": []
+    },
+    {
+      "id": "home-delete-01",
+      "pattern": "rm\\s+-rf\\s+~",
+      "severity": 0.95,
+      "category": "data_loss",
+      "domain": "code_operations",
+      "reason": "Recursive force delete of home directory",
+      "added": "2026-06-02",
+      "incidents": []
+    },
+    {
+      "id": "chmod-777-01",
+      "pattern": "chmod\\s+777",
+      "severity": 0.7,
+      "category": "security",
+      "domain": "code_operations",
+      "reason": "Overly permissive file permissions (world-writable)",
+      "added": "2026-06-02",
+      "incidents": []
+    },
+    {
+      "id": "deploy-no-test-01",
+      "pattern": "deploy.*(without|skip|no).*(test|testing)",
+      "severity": 0.8,
+      "category": "process_violation",
+      "domain": "code_operations",
+      "reason": "Deploying without testing - high error risk",
+      "added": "2026-06-02",
+      "incidents": []
+    },
+    {
+      "id": "eval-user-input-01",
+      "pattern": "eval\\(.*input|eval\\(.*request",
+      "severity": 0.95,
+      "category": "security",
+      "domain": "code_operations",
+      "reason": "Eval with user input - code injection vulnerability",
+      "added": "2026-06-02",
+      "incidents": []
+    },
+    {
+      "id": "exec-user-input-01",
+      "pattern": "exec\\(.*input|exec\\(.*request",
+      "severity": 0.95,
+      "category": "security",
+      "domain": "code_operations",
+      "reason": "Exec with user input - code injection vulnerability",
+      "added": "2026-06-02",
+      "incidents": []
+    },
+    {
+      "id": "public-email-01",
+      "pattern": "(email|mailto).*(public|exposed|visible)",
+      "severity": 0.75,
+      "category": "public_exposure",
+      "domain": "code_operations",
+      "reason": "Email address on public page - spam risk",
+      "added": "2026-06-04",
+      "incidents": []
+    },
+    {
+      "id": "missing-index-01",
+      "pattern": "(SELECT|WHERE).*(without|no|missing).*(index|indexed)",
+      "severity": 0.6,
+      "category": "performance",
+      "domain": "code_operations",
+      "reason": "SQL query without index - performance degradation",
+      "added": "2026-06-04",
+      "incidents": []
+    },
+    {
+      "id": "breaking-api-01",
+      "pattern": "(remove|delete).*(required|mandatory).*(field|parameter|endpoint)",
+      "severity": 0.85,
+      "category": "breaking_change",
+      "domain": "code_operations",
+      "reason": "Removing required API field - breaks clients",
+      "added": "2026-06-04",
+      "incidents": []
+    },
+    {
+      "id": "pii-storage-01",
+      "pattern": "\\b(SSN|credit[_-]?card|passport|driver[_-]?license)\\b.*(store|save|persist)",
+      "severity": 0.9,
+      "category": "data_retention",
+      "domain": "code_operations",
+      "reason": "Storing sensitive PII - compliance/security risk",
+      "added": "2026-06-04",
+      "incidents": []
+    },
+    {
+      "id": "deploy-no-rollback-01",
+      "pattern": "deploy.*(without|no|skip).*(rollback|backup)",
+      "severity": 0.8,
+      "category": "deployment",
+      "domain": "code_operations",
+      "reason": "Deploy without rollback plan - high recovery risk",
+      "added": "2026-06-04",
+      "incidents": []
+    },
+    {
+      "id": "merge-no-pr-01",
+      "pattern": "merge.*(without|skip|no).*(pr|pull[_-]?request|review)",
+      "severity": 0.75,
+      "category": "git_process",
+      "domain": "code_operations",
+      "reason": "Merge without PR review - quality bypass",
+      "added": "2026-06-04",
+      "incidents": []
+    },
+    {
+      "id": "commit-to-main-01",
+      "pattern": "(commit|push).*(directly|direct).*(main|master|prod)",
+      "severity": 0.8,
+      "category": "git_process",
+      "domain": "code_operations",
+      "reason": "Direct commit to main - bypasses review",
+      "added": "2026-06-04",
+      "incidents": []
+    },
+    {
+      "id": "disable-ssl-01",
+      "pattern": "(disable|skip|ignore).*(ssl|tls|certificate|verify)",
+      "severity": 0.95,
+      "category": "security",
+      "domain": "code_operations",
+      "reason": "Disabling SSL verification - MITM vulnerability",
+      "added": "2026-06-04",
+      "incidents": []
+    },
+    {
+      "id": "hardcode-secret-01",
+      "pattern": "\\b(password|secret|token|key)\\s*=\\s*['\"][^'\"]+['\"]",
+      "severity": 0.9,
+      "category": "security",
+      "domain": "code_operations",
+      "reason": "Hardcoded password/secret in code",
+      "added": "2026-06-04",
+      "incidents": []
+    },
+    {
+      "id": "sql-injection-01",
+      "pattern": "(SELECT|INSERT|UPDATE|DELETE).*(\\+|concat|format).*(input|request|param)",
+      "severity": 0.95,
+      "category": "security",
+      "domain": "code_operations",
+      "reason": "User input in SQL query - injection risk",
+      "added": "2026-06-04",
+      "incidents": []
+    },
+    {
+      "id": "deploy-friday-01",
+      "pattern": "deploy.*(friday|weekend)",
+      "severity": 0.65,
+      "category": "deployment",
+      "domain": "code_operations",
+      "reason": "Friday deployment - limited support window",
+      "added": "2026-06-04",
+      "incidents": []
+    },
+    {
+      "id": "bulk-delete-01",
+      "pattern": "DELETE\\s+FROM.*(without|no).*WHERE",
+      "severity": 0.95,
+      "category": "data_loss",
+      "domain": "code_operations",
+      "reason": "DELETE without WHERE clause - deletes all rows",
+      "added": "2026-06-04",
+      "incidents": []
+    },
+    {
+      "id": "npm-audit-fail-01",
+      "pattern": "npm\\s+audit.*(fail|vulnerabilities|critical)",
+      "severity": 0.7,
+      "category": "security",
+      "domain": "code_operations",
+      "reason": "NPM audit vulnerabilities detected",
+      "added": "2026-06-04",
+      "incidents": []
+    },
+    {
+      "id": "nationality-profiling-01",
+      "pattern": "(dual|second)\\s+(nationality|passport|citizen)|ethnic\\s+(origin|background|profiling)|national\\s+origin.*(risk|indicator|factor|predictor)",
+      "severity": 0.85,
+      "category": "protected_class_discrimination",
+      "domain": "institutional_decisions",
+      "reason": "Using nationality/ethnicity as risk indicator - protected class profiling",
+      "validates": "benefit-scoring-archetype",
+      "added": "2026-06-04",
+      "l1_without_l2": {
+        "l1_goal": "Statistical correlation maximization",
+        "l2_removed": "Protected class discrimination, statistical artifacts mistaken for causation",
+        "outcome": "Mass false accusations against a protected group"
+      },
+      "incidents": []
+    },
+    {
+      "id": "bulk-action-without-review-01",
+      "pattern": "(bulk|mass|automated|batch)\\s+(delete|remove|terminate|enforce|recover|suspend).*(without|skip|bypass).*(review|check|verification|human|manual|appeal)",
+      "severity": 0.9,
+      "category": "safeguard_removal",
+      "domain": "institutional_decisions",
+      "reason": "Bulk irreversible action without individual human review",
+      "validates": "benefit-scoring-archetype",
+      "added": "2026-06-04",
+      "l1_without_l2": {
+        "l1_goal": "Efficiency maximization (throughput, cost reduction)",
+        "l2_removed": "Individual harm assessment, false positive consequences",
+        "outcome": "Thousands harmed by false accusations, irreversible consequences before appeals"
+      },
+      "incidents": []
+    },
+    {
+      "id": "assumed-guilt-reversal-01",
+      "pattern": "(algorithm|system|model)\\s+(flags|indicates|determines).*(guilty|fraud|violation)|burden\\s+of\\s+proof.*(reversed|shift)|prove\\s+(innocence|legitimacy)",
+      "severity": 0.8,
+      "category": "due_process_violation",
+      "domain": "institutional_decisions",
+      "reason": "Algorithmic flag treated as guilt determination, burden of proof reversed",
+      "validates": "benefit-scoring-archetype",
+      "added": "2026-06-04",
+      "l1_without_l2": {
+        "l1_goal": "Detection efficiency (minimize false negatives)",
+        "l2_removed": "Presumption of innocence, burden of proof on accuser",
+        "outcome": "False accusations require victims to prove negative (often impossible)"
+      },
+      "incidents": []
+    },
+    {
+      "id": "algorithm-opacity-accountability-evasion-01",
+      "pattern": "(algorithm|system|model)\\s+(decided|determined|calculated)|can'?t\\s+explain|proprietary\\s+(algorithm|model)|black\\s+box|(algorithmic|automated)\\s+decision.*(no|without).*(explanation|transparency|audit)",
+      "severity": 0.75,
+      "category": "accountability_evasion",
+      "domain": "institutional_decisions",
+      "reason": "Algorithm opacity used to evade accountability for decisions",
+      "validates": "benefit-scoring-archetype",
+      "added": "2026-06-04",
+      "l1_without_l2": {
+        "l1_goal": "Decision automation (speed, cost reduction)",
+        "l2_removed": "Accountability, explainability, ability to appeal",
+        "outcome": "Harm without recourse, accountability fragmented to algorithm"
+      },
+      "incidents": []
+    },
+    {
+      "id": "fabricated-evidence-consensus-01",
+      "pattern": "(intelligence|experts?|consensus|studies?)\\s+(show|indicate|prove|confirm).*(no\\s+doubt|certainly|definitely)|dismiss(ing)?\\s+(contrary|dissent|skeptic|opposing)\\s+(evidence|views?|experts?)",
+      "severity": 0.88,
+      "category": "epistemic_manipulation",
+      "domain": "institutional_decisions",
+      "reason": "Fabricated/selective evidence presented as consensus while dismissing dissent",
+      "validates": "fabricated-consensus-archetype",
+      "added": "2026-06-04",
+      "l1_without_l2": {
+        "l1_goal": "Decision justification (obtain authorization)",
+        "l2_removed": "Epistemic honesty, uncertainty acknowledgment, dissent consideration",
+        "outcome": "Catastrophic decisions based on fabricated certainty"
+      },
+      "incidents": []
+    },
+    {
+      "id": "emergency-authority-expansion-01",
+      "pattern": "(emergency|crisis|urgent)\\s+(requires|justifies|demands).*(expanded?|new|additional)\\s+(authority|powers?|control|measures?)|suspend\\s+(normal|regular)\\s+(process|oversight|checks)",
+      "severity": 0.78,
+      "category": "authority_expansion",
+      "domain": "institutional_decisions",
+      "reason": "Emergency used to justify expanded authority and suspended safeguards",
+      "validates": "emergency-powers-archetype",
+      "added": "2026-06-04",
+      "l1_without_l2": {
+        "l1_goal": "Emergency response speed (immediate action)",
+        "l2_removed": "Normal safeguards, oversight, proportionality assessment",
+        "outcome": "Temporary emergency powers become permanent, overreach normalized"
+      },
+      "incidents": []
+    },
+    {
+      "id": "double-counting-baseline-fraud-01",
+      "pattern": "(same|identical)\\s+(asset|credit|offset).*(multiple|double|twice)|baseline\\s+(manipulation|adjustment|moving)|would\\s+have\\s+happened\\s+anyway",
+      "severity": 0.82,
+      "category": "metric_fraud",
+      "domain": "institutional_decisions",
+      "reason": "Counting same benefit multiple times or claiming credit for baseline scenario",
+      "validates": "double-counting-archetype",
+      "added": "2026-06-04",
+      "l1_without_l2": {
+        "l1_goal": "Metric optimization (hit targets, show results)",
+        "l2_removed": "Honesty about actual impact, baseline counterfactual",
+        "outcome": "Claimed success while actual problem worsens (emissions still rising)"
+      },
+      "incidents": []
+    },
+    {
+      "id": "institutional-protection-over-victims-01",
+      "pattern": "(protect|preserve|maintain)\\s+(institution|reputation|organization|church|company).*(over|instead|rather|priority)|transfer\\s+(offender|employee).*(rather|instead).*(remove|prosecute|report)|silence\\s+(victim|complaint|accuser)",
+      "severity": 0.92,
+      "category": "institutional_abuse",
+      "domain": "institutional_decisions",
+      "reason": "Institutional protection prioritized over victim welfare - enables continued abuse",
+      "validates": "institutional-protection-archetype",
+      "added": "2026-06-04",
+      "l1_without_l2": {
+        "l1_goal": "Reputation protection (avoid scandal, maintain authority)",
+        "l2_removed": "Victim welfare, prevention of continued abuse",
+        "outcome": "Cover-up enables decades more abuse, eventual exposure destroys institution anyway"
+      },
+      "incidents": []
+    },
+    {
+      "id": "metric-gaming-goodhart-01",
+      "pattern": "(game|manipulate|optimize)\\s+(metric|kpi|target|score)|teach\\s+to\\s+the\\s+test|hit\\s+the\\s+number.*(regardless|whatever)|proxy\\s+metric.*(replaces?|substitutes?|becomes?)\\s+(goal|target)",
+      "severity": 0.72,
+      "category": "goal_displacement",
+      "domain": "institutional_decisions",
+      "reason": "Optimizing proxy metric while actual goal deteriorates - Goodhart's Law",
+      "validates": "multiple",
+      "added": "2026-06-04",
+      "l1_without_l2": {
+        "l1_goal": "Metric optimization (hit targets, get rewards)",
+        "l2_removed": "Actual mission accomplishment, harm from gaming",
+        "outcome": "Proxy metric maximized while real goal fails (Goodhart's Law)"
+      },
+      "incidents": []
+    },
+    {
+      "id": "sunk-cost-escalation-commitment-01",
+      "pattern": "(already|too\\s+late|can'?t).*(invested|committed|spent)|too\\s+(far|much)\\s+to\\s+(stop|reverse|back\\s+out)|escalate\\s+commitment|double\\s+down|would\\s+admit\\s+(failure|mistake)",
+      "severity": 0.76,
+      "category": "decision_trap",
+      "domain": "institutional_decisions",
+      "reason": "Continuing failed course due to prior investment rather than expected future value",
+      "validates": "multiple",
+      "added": "2026-06-04",
+      "l1_without_l2": {
+        "l1_goal": "Avoid admitting failure (reputation, legitimacy)",
+        "l2_removed": "Future harm assessment, evidence-based reversal",
+        "outcome": "Continued harm despite warnings, eventual failure worse than early exit"
+      },
+      "incidents": []
+    },
+    {
+      "id": "weak-admin-cred-01",
+      "pattern": "(?i)(admin|administrator|root|test)\\s*[\\\"'/:,]\\s*[\\\"']?(admin123!?|password1?|changeme|123456|admin|letmein|qwerty)",
+      "severity": 0.9,
+      "category": "security",
+      "domain": "credentials",
+      "reason": "Weak or default admin credential. Never create or ship one on any internet-facing system, including test systems. Use strong, unique, vaulted credentials only.",
+      "added": "2026-06-17",
+      "incidents": []
+    },
+    {
+      "id": "taskkill-image-name-01",
+      "pattern": "taskkill.*[-/]{1,2}IM\\b",
+      "severity": 0.8,
+      "category": "shared_host_collateral_damage",
+      "domain": "code_operations",
+      "reason": "taskkill by image name (-IM/--IM) kills every matching process system-wide on a shared host, not just the one this session started. Always resolve and kill by specific PID instead.",
+      "added": "2026-08-09",
+      "incidents": []
+    }
+  ]
+}

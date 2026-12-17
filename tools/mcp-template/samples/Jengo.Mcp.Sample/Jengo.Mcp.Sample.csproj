@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- In your own app: reference the package (see docs/add-mcp-to-a-new-app.md) instead of the project. -->
+    <ProjectReference Include="..\..\src\Jengo.Mcp.AspNetCore\Jengo.Mcp.AspNetCore.csproj" />
+  </ItemGroup>
+
+</Project>

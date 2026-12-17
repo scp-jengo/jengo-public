@@ -1,0 +1,37 @@
+# Jengo Business Public System - Dependencies
+# Python 3.10+
+
+# Core dependencies
+pyyaml>=6.0.0           # Policy YAML parsing
+python-dateutil>=2.8.2  # Date/time utilities
+
+# Data validation
+pydantic>=2.0.0         # Data validation and settings
+jsonschema>=4.17.0      # JSON schema validation
+
+# Testing
+pytest>=7.4.0           # Testing framework
+pytest-cov>=4.1.0       # Coverage reporting
+pytest-asyncio>=0.21.0  # Async test support
+
+# Code quality
+black>=23.0.0           # Code formatting
+flake8>=6.0.0           # Linting
+mypy>=1.4.0             # Type checking
+pylint>=2.17.0          # Advanced linting
+
+# Documentation
+sphinx>=7.0.0           # Documentation generation
+sphinx-rtd-theme>=1.2.0 # ReadTheDocs theme
+
+# Optional: API integration (if needed)
+requests>=2.31.0        # HTTP requests
+httpx>=0.24.0           # Modern HTTP client
+
+# Optional: Database support (if needed)
+# sqlalchemy>=2.0.0     # SQL toolkit
+# psycopg2-binary>=2.9.0  # PostgreSQL adapter
+
+# Development tools
+ipython>=8.14.0         # Enhanced Python shell
+jupyter>=1.0.0          # Notebook support

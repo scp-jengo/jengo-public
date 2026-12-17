@@ -1,0 +1,91 @@
+# Contribution Policy
+# Controls what knowledge can flow up to parent layers and what is inherited from parent layers.
+# Copy to {your-identity-repo}/CONTRIBUTION_POLICY.yaml and fill in your values.
+# Reference: protocols/IDENTITY_INHERITANCE.md
+
+version: 1.0.0
+org_name: REPLACE_WITH_ORG_NAME  # e.g. acme
+
+# Upstream contribution — knowledge flowing from this layer UP to parent layers
+upstream_contribution:
+
+  # Whether this layer can submit contributions to parent layer maintainers
+  enabled: true
+
+  # Whether upstream contributions require explicit approval from maintainers
+  # Recommended: true for all layers. Set to false only if this layer IS the maintainer.
+  requires_approval: true
+
+  # Whether to anonymize identifying information before uploading
+  # What gets anonymized: org_name, personal names, project names, file paths
+  # Constitutional AI framework, patterns, and generic insights are not anonymized
+  anonymize_before_upload: true
+
+  # What types of knowledge are allowed to flow upstream
+  # Options:
+  #   patterns         — Reusable problem-solving patterns (recommended: always enabled)
+  #   frameworks       — Conceptual frameworks and mental models
+  #   protocol_fixes   — Corrections or improvements to protocol files
+  #   schema_updates   — Proposed schema additions or changes
+  #   test_cases       — New constitutional AI test cases
+  allowed_types:
+    - patterns
+    - frameworks
+    - protocol_fixes
+    - schema_updates
+    - test_cases
+
+  # Types that are NEVER allowed upstream regardless of other settings
+  # Add org-specific or sensitive categories here
+  blocked_types:
+    - client_data
+    - internal_policies
+    - personal_state
+
+# Downstream inheritance — knowledge flowing FROM parent layers INTO this layer
+downstream_inheritance:
+
+  # Whether to automatically pull updates from parent layers
+  auto_sync: true
+
+  # How often to sync (pull) from parent layers
+  # Options: hourly | daily | weekly | manual
+  frequency: daily
+
+  # Patterns that this layer is allowed to override from parent layers
+  # Uses glob-style matching against property paths
+  # Example: "communication_style.*" allows overriding any communication_style property
+  overridable_patterns:
+    - "communication_style.*"
+    - "capabilities"
+    - "purpose"
+    - "policies.data_retention_days"
+    - "active_projects"
+
+  # Patterns that CANNOT be overridden by this layer
+  # These are in addition to constitutional locks from the public layer
+  # Use this to enforce org-level standards that no child layer can bypass
+  non_overridable_patterns:
+    - "constitutional_ai.*"
+    - "policies.legal_review_required"  # Remove if this layer should be able to set this
+
+# Privacy controls — what information is scrubbed before any outbound operation
+privacy:
+
+  # Whether to scrub PII (names, emails, phone numbers, addresses) from all upstream contributions
+  pii_scrubbing: true
+
+  # Whether to replace org_name with a placeholder in upstream contributions
+  # Set to false only if your org name is already public and you want attribution
+  org_name_scrubbing: true
+
+  # Additional patterns to scrub from upstream contributions (regex)
+  # Add org-specific sensitive strings here
+  custom_scrub_patterns: []
+    # Example:
+    # - "(?i)\\bacme\\b"
+    # - "(?i)\\binternal-project-name\\b"
+
+  # Whether session logs (thought-stream.md, reflection.md) can be included in contributions
+  # Recommended: false — session logs often contain raw thinking with sensitive context
+  session_logs_contributable: false

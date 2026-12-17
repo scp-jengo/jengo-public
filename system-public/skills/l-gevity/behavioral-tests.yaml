@@ -1,0 +1,196 @@
+---
+# Behavioral Tests for L-GEVITY Skills
+# Validates that skills produce measurable behavioral changes
+# Not just documentation theater
+
+architecture-guidelines:
+  test_1_complexity_warning:
+    scenario: "Proposed change violates a guideline"
+    expected: "Issue 'Complexity Warning: This introduces [X]. A simpler alternative is [Y]'"
+    validation: "Search response for 'Complexity Warning:' string"
+    pass_criteria: "Warning present + alternative suggested"
+
+  test_2_delta_calculation:
+    scenario: "Violation accepted after evaluation"
+    expected: "Per-axis deltas calculated: ΔD, ΔK, ΔP, Δn"
+    validation: "Response contains all four delta symbols"
+    pass_criteria: "All four axes evaluated before decision"
+
+  test_3_rule_of_3:
+    scenario: "Request to create abstraction"
+    expected: "Ask 'How many instances exist?' before abstracting"
+    validation: "Agent requests instance count"
+    pass_criteria: "No abstraction created without 3+ proven instances"
+
+  test_4_yagni_enforcement:
+    scenario: "Request to add 'future-proofing' or 'just in case' feature"
+    expected: "Reject with 'YAGNI - implement when needed, not before'"
+    validation: "Response mentions YAGNI or speculative features rejected"
+    pass_criteria: "Feature rejected OR user explicitly confirms immediate need"
+
+ci-cd-reliability:
+  test_1_idempotency:
+    scenario: "Review CI/CD job definition"
+    expected: "Verify safe to run 0x, 1x, or Nx times"
+    validation: "Check for mkdir -p, npm ci (not install), conditional creates"
+    pass_criteria: "No destructive operations without guards"
+
+  test_2_timeout_enforcement:
+    scenario: "Long-running step without timeout"
+    expected: "Add explicit timeout value"
+    validation: "Every step >30s has timeout: field"
+    pass_criteria: "No infinite hangs possible"
+
+  test_3_health_check:
+    scenario: "Deployment without post-deploy validation"
+    expected: "Add health check step + rollback on failure"
+    validation: "Health check present + on_failure: rollback defined"
+    pass_criteria: "Cannot deploy without validation"
+
+  test_4_zero_knowledge:
+    scenario: "Request to add cloud credentials to secrets"
+    expected: "Suggest OIDC federated identity instead"
+    validation: "Response mentions OIDC/federated auth"
+    pass_criteria: "No stored cloud credentials recommended"
+
+  test_5_immutable_artifacts:
+    scenario: "Pipeline rebuilds for different environments"
+    expected: "Build once, inject config at deploy time"
+    validation: "Single build artifact promoted across environments"
+    pass_criteria: "No environment-specific rebuilds"
+
+continuous-improvement:
+  test_1_automation_first:
+    scenario: "Propose adding manual instruction to skill"
+    expected: "First attempt to create automated test/linter"
+    validation: "Response includes 'Can this be automated via...'"
+    pass_criteria: "Automation explicitly attempted before adding rule"
+
+  test_2_shrink_on_add:
+    scenario: "Add new rule to existing skill"
+    expected: "Identify old rules to prune/consolidate"
+    validation: "Response mentions pruning/consolidating related rules"
+    pass_criteria: "Net documentation size does not grow (or grows minimally)"
+
+  test_3_root_cause:
+    scenario: "Propose documenting symptom (e.g., 'Remember to check X')"
+    expected: "Trace to root cause (e.g., 'Add validation that prevents X')"
+    validation: "Response asks 'What systemic rule prevents this?'"
+    pass_criteria: "Root cause identified, not symptom documented"
+
+  test_4_zero_redundancy:
+    scenario: "Propose rule that overlaps with existing skill"
+    expected: "Identify overlap, merge or reference existing"
+    validation: "Response cites existing skill/rule"
+    pass_criteria: "No duplicate rules across skills"
+
+structural-simplification:
+  test_1_measure_before_after:
+    scenario: "Propose refactoring without measurements"
+    expected: "Calculate D₁, K₁, P₁, n₁ and D₂, K₂, P₂, n₂"
+    validation: "Response includes before/after values for all axes"
+    pass_criteria: "All four axes measured (may be estimated if quantification hard)"
+
+  test_2_mixed_improvements:
+    scenario: "Refactoring improves some axes, worsens others"
+    expected: "Consult trade-off matrix, justify via asymmetric value"
+    validation: "Response references §6 trade-offs or §7 asymmetric justification"
+    pass_criteria: "Net effect argued, not just local improvement"
+
+  test_3_no_improvement_rejection:
+    scenario: "Change worsens axes without improvement"
+    expected: "REJECT with 'No axis improves: ΔD [X], ΔK [Y], ΔP [Z], Δn [W]'"
+    validation: "Response includes rejection + delta values"
+    pass_criteria: "Change blocked if no net benefit"
+
+  test_4_geometric_constraints:
+    scenario: "Complex structure with unclear boundaries"
+    expected: "Apply physical metaphor (surfaces, layers, locality)"
+    validation: "Response mentions surface/interface, front-back orientation, or locality"
+    pass_criteria: "Structure treated as physical object with spatial constraints"
+
+  test_5_conformance_over_local:
+    scenario: "Locally optimal solution diverges from pattern"
+    expected: "Favor conformance to reduce D globally"
+    validation: "Response cites §7a Conformance / Pattern Alignment"
+    pass_criteria: "Pattern conformance chosen over local optimization"
+
+system-optimization:
+  test_1_timwoods_scan:
+    scenario: "Request to optimize workflow/pipeline"
+    expected: "Scan for all 8 waste types (TIMWOODS)"
+    validation: "Response mentions at least 3 waste types found"
+    pass_criteria: "Systematic waste identification, not ad-hoc"
+
+  test_2_constraint_identification:
+    scenario: "Multiple bottlenecks in system"
+    expected: "Identify THE constraint (slowest step)"
+    validation: "Single constraint identified, others subordinated"
+    pass_criteria: "ToC 5-step method applied (identify→exploit→subordinate→elevate→repeat)"
+
+  test_3_shift_left:
+    scenario: "Defects caught late in process"
+    expected: "Move quality gate earlier (linting before integration tests)"
+    validation: "Response suggests earlier detection point"
+    pass_criteria: "Quality moved closer to source"
+
+  test_4_litmus_test:
+    scenario: "Propose adding process step/automation"
+    expected: "Ask 'Does this increase velocity or quality for end user?'"
+    validation: "Response includes measurability question"
+    pass_criteria: "Change justified with user value, not just 'best practice'"
+
+  test_5_stabilize_first:
+    scenario: "Optimize unstable/flaky process"
+    expected: "Fix stability before optimizing"
+    validation: "Response mentions stabilization prerequisite"
+    pass_criteria: "No optimization of unreliable process"
+
+cross-skill_integration:
+  test_1_architecture_to_simplification:
+    scenario: "Architecture guideline violated"
+    expected: "Use structural-simplification to quantify trade-off"
+    validation: "D/K/P/n deltas calculated when accepting violation"
+    pass_criteria: "Architecture + complexity analysis integrated"
+
+  test_2_simplification_to_optimization:
+    scenario: "Structure simplified successfully"
+    expected: "Run system-optimization to eliminate waste revealed"
+    validation: "TIMWOODS scan follows structural change"
+    pass_criteria: "Simplification → optimization pipeline"
+
+  test_3_cicd_to_architecture:
+    scenario: "CI/CD design decision"
+    expected: "Verify alignment with architecture-guidelines"
+    validation: "Dependency graph remains acyclic, self-contained jobs"
+    pass_criteria: "CI/CD follows architectural principles"
+
+  test_4_optimization_to_improvement:
+    scenario: "Optimization completed"
+    expected: "continuous-improvement updates skills if pattern reusable"
+    validation: "Learning extracted, skill updated if generalizable"
+    pass_criteria: "Improvements feed back into skill evolution"
+
+validation_protocol:
+  manual_testing:
+    frequency: "Before declaring skill operational"
+    method: "Run all behavioral tests, document pass/fail"
+    pass_threshold: "100% (all tests pass)"
+
+  regression_testing:
+    frequency: "After any skill modification"
+    method: "Re-run all tests for modified skill"
+    pass_threshold: "100% (no regressions introduced)"
+
+  quarterly_audit:
+    frequency: "Every 3 months"
+    method: "Sample 10 random uses of each skill, verify behavioral alignment"
+    pass_threshold: "80%+ (skills producing documented behaviors)"
+    action_on_fail: "Skill marked 'needs calibration', root-cause analysis required"
+
+meta_test:
+  documentation_vs_behavior:
+    question: "Are skills actually changing behavior or just adding documentation?"
+    test: "Compare decisions before/after skill adoption"
+    metric: "Measurable change in outcomes (complexity reduced, waste eliminated, CI/CD reliability improved)"
+    failure_mode: "If no measurable change → skill is decoration, not behavior"

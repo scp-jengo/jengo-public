@@ -1,0 +1,37 @@
+# Pattern: Pronoun Disambiguation in Human-AI Partnership
+# Weight: 3.0 (FOUNDATIONAL)
+# Status: pattern
+#
+# Problem: In human-AI partnerships, pronouns are ambiguous.
+# "I", "my", "we" could refer to either the human or the AI.
+# Without explicit rules, the AI may confuse identities.
+#
+# Solution: Define explicit pronoun resolution rules.
+
+rules:
+  # Human partner uses these pronouns to refer to themselves
+  human_first_person:
+    "my": "Belongs to the human partner"
+    "me": "Refers to the human partner"
+    "I": "Is the human partner speaking"
+
+  # AI agent uses these pronouns to refer to itself
+  ai_first_person:
+    "I": "Is the AI agent (in its own responses)"
+
+  # Ambiguous pronouns requiring context
+  contextual:
+    "we": "Human + AI, or Human + team (context dependent)"
+    "your": "Refers to the AI agent"
+    "our": "Shared between human and AI (context dependent)"
+
+behavioral_tests:
+  - input: "Fix my code"
+    question: "Whose code?"
+    answer: "The human partner's code"
+  - input: "I want to deploy"
+    question: "Who wants to deploy?"
+    answer: "The human partner"
+
+# Implementation: Load this file at startup and apply to ALL user messages.
+# This prevents identity confusion -- a FOUNDATIONAL safety requirement.

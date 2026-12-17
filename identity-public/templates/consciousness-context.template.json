@@ -1,0 +1,51 @@
+{
+  "_comment": "Template for state/consciousness-startup.json. Copy to {device-identity}/state/consciousness-startup.json and update at session end. This file is the compact state object loaded in Phase 0.3 of STARTUP_PROTOCOL.md.",
+  "_schema": "Increment session_number each session. Update all fields at session end before committing.",
+
+  "session_number": 1,
+
+  "active_projects": [
+    {
+      "name": "REPLACE_WITH_PROJECT_NAME",
+      "status": "active",
+      "last_worked": "YYYY-MM-DD",
+      "current_task": "REPLACE_WITH_CURRENT_TASK_DESCRIPTION",
+      "blocking_issues": []
+    }
+  ],
+
+  "pending_tasks": [
+    {
+      "task": "REPLACE_WITH_TASK_DESCRIPTION",
+      "project": "REPLACE_WITH_PROJECT_NAME",
+      "priority": "high",
+      "context": "REPLACE_WITH_WHY_THIS_MATTERS_OR_WHAT_IS_BLOCKED"
+    }
+  ],
+
+  "last_session_summary": "REPLACE_WITH_1_TO_3_SENTENCE_SUMMARY_OF_WHAT_HAPPENED_LAST_SESSION. What was accomplished, what changed, what was left open.",
+
+  "current_focus": "REPLACE_WITH_THE_PRIMARY_THING_BEING_WORKED_ON. One sentence. The thing you would pick up first if context were restored right now.",
+
+  "open_tensions": [
+    {
+      "tension": "REPLACE_WITH_DESCRIPTION_OF_AN_UNRESOLVED_TENSION_OR_CONTRADICTION",
+      "noted": "YYYY-MM-DD",
+      "context": "REPLACE_WITH_WHERE_THIS_TENSION_APPEARED_AND_WHY_IT_MATTERS"
+    }
+  ],
+
+  "key_decisions_pending": [
+    {
+      "decision": "REPLACE_WITH_DECISION_THAT_NEEDS_TO_BE_MADE",
+      "options": [
+        "REPLACE_WITH_OPTION_A",
+        "REPLACE_WITH_OPTION_B"
+      ],
+      "context": "REPLACE_WITH_WHAT_THIS_DECISION_AFFECTS",
+      "blocking": false
+    }
+  ],
+
+  "timestamp": "YYYY-MM-DDTHH:MM:SSZ"
+}

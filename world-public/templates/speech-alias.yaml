@@ -1,0 +1,16 @@
+# Template: Speech Alias Category
+# Use this template when adding a new category of voice transcription aliases
+
+# Categories should group related misheard terms
+# Key = what speech-to-text produces (wrong)
+# Value = what the user actually means (correct)
+
+category_name:
+  "misheard_term_1": "correct_term_1"
+  "misheard_term_2": "correct_term_2"
+
+# Guidelines:
+# - Dutch voice input is the primary source of errors
+# - Common patterns: "dj" -> "j", dropped syllables, phonetic Dutch spelling
+# - Add new aliases as they're discovered (this list grows every session)
+# - Test: say the correct term in Dutch, note what the transcriber produces

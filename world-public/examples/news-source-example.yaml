@@ -1,0 +1,89 @@
+# Example News Source: Example Wire Service
+# This is a FICTIONAL example that shows how to use the news-source schema.
+# All names, values, scores and URLs are invented for illustration.
+
+id: "550e8400-e29b-41d4-a716-446655440001"
+
+name: "Example Wire Service"
+
+alternative_names:
+  - "EWS"
+
+type: "wire-service"
+
+url: "https://wire.example.invalid"
+
+social_media:
+  twitter: "@example_wire"
+  facebook: "example.wire"
+
+credibility:
+  score: 0.5            # invented value, not a rating of any real organisation
+  methodology: "Illustrative only: in real use, state which assessments the score is based on and how they were combined"
+  last_updated: "2026-01-01T12:00:00Z"
+  factual_reporting: "mixed"
+  sources:
+    - "Example Assessment A"
+    - "Example Assessment B"
+
+bias:
+  political: "unknown"
+  confidence: 0.1
+  methodology: "Illustrative only: in real use, cite the bias assessments and their dates"
+  notes: "Fictional entry. Replace with documented findings."
+
+ownership:
+  owner: "Example Holding BV"
+  owner_type: "corporate"
+  parent_company: "Example Holding BV"
+  funding_sources:
+    - "Subscriptions"
+    - "Licensing"
+
+founded: "1990-01-01"
+
+headquarters:
+  city: "Exampleville"
+  state: ""
+  country: "NL"
+
+coverage:
+  scope: "international"
+  topics:
+    - "world-news"
+    - "business"
+    - "technology"
+  languages:
+    - "en"
+    - "nl"
+
+staff:
+  size: "medium"
+  notable_journalists:
+    - "Various correspondents (fictional)"
+
+awards: []
+
+controversies:
+  - date: "2015-01-01"
+    description: "A fictional early publication of embargoed information"
+    resolution: "Apologised and reviewed embargo procedures"
+    credibility_impact: "minor"
+
+corrections_policy:
+  has_policy: true
+  policy_url: "https://wire.example.invalid/corrections"
+  transparency: "high"
+
+status: "active"
+
+notes: |
+  A fictional wire service used to demonstrate the schema.
+
+  Do not treat any value in this file as information about a real organisation.
+  Replace every value when you create a real entry, and cite your sources.
+
+metadata:
+  created: "2026-01-01T12:00:00Z"
+  updated: "2026-01-01T12:00:00Z"
+  curator: "example"

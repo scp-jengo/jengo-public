@@ -1,0 +1,460 @@
+{
+  "openai": {
+    "provider": "openai",
+    "bijgewerkt": "2026-11-02",
+    "totaal": 106,
+    "modellen": [
+      {
+        "id": "gpt-6.1-terra",
+        "aangemaakt": "2026-10-13"
+      },
+      {
+        "id": "gpt-6.1-sol",
+        "aangemaakt": "2026-09-28"
+      },
+      {
+        "id": "gpt-6-luna",
+        "aangemaakt": "2026-09-14"
+      },
+      {
+        "id": "gpt-6-sol",
+        "aangemaakt": "2026-09-14"
+      },
+      {
+        "id": "gpt-live-1",
+        "aangemaakt": "2026-09-08"
+      },
+      {
+        "id": "gpt-image-2.5-sunburst-2026-09-08",
+        "aangemaakt": "2026-09-08"
+      },
+      {
+        "id": "gpt-image-2.5-flare-2026-09-08",
+        "aangemaakt": "2026-09-08"
+      },
+      {
+        "id": "gpt-image-2.5-sunburst",
+        "aangemaakt": "2026-09-05"
+      },
+      {
+        "id": "gpt-image-2.5-flare",
+        "aangemaakt": "2026-09-05"
+      },
+      {
+        "id": "gpt-6-astra",
+        "aangemaakt": "2026-08-27"
+      },
+      {
+        "id": "gpt-5.6-luna",
+        "aangemaakt": "2026-06-23"
+      },
+      {
+        "id": "gpt-5.6-terra",
+        "aangemaakt": "2026-06-23"
+      },
+      {
+        "id": "gpt-5.6-sol",
+        "aangemaakt": "2026-06-23"
+      },
+      {
+        "id": "chat-latest",
+        "aangemaakt": "2026-05-02"
+      },
+      {
+        "id": "gpt-5.5-pro-2026-04-23",
+        "aangemaakt": "2026-04-22"
+      },
+      {
+        "id": "gpt-5.5-pro",
+        "aangemaakt": "2026-04-22"
+      },
+      {
+        "id": "gpt-5.5-2026-04-23",
+        "aangemaakt": "2026-04-22"
+      },
+      {
+        "id": "gpt-5.5",
+        "aangemaakt": "2026-04-22"
+      },
+      {
+        "id": "gpt-image-2-2026-04-21",
+        "aangemaakt": "2026-04-17"
+      },
+      {
+        "id": "gpt-image-2",
+        "aangemaakt": "2026-04-17"
+      },
+      {
+        "id": "gpt-5.4-mini",
+        "aangemaakt": "2026-03-14"
+      },
+      {
+        "id": "gpt-5.4-mini-2026-03-17",
+        "aangemaakt": "2026-03-14"
+      },
+      {
+        "id": "gpt-5.4-nano",
+        "aangemaakt": "2026-03-14"
+      },
+      {
+        "id": "gpt-5.4-nano-2026-03-17",
+        "aangemaakt": "2026-03-14"
+      },
+      {
+        "id": "gpt-5.4",
+        "aangemaakt": "2026-03-05"
+      },
+      {
+        "id": "gpt-5.4-pro-2026-03-05",
+        "aangemaakt": "2026-03-04"
+      },
+      {
+        "id": "gpt-5.4-pro",
+        "aangemaakt": "2026-03-04"
+      },
+      {
+        "id": "gpt-5.4-2026-03-05",
+        "aangemaakt": "2026-03-04"
+      },
+      {
+        "id": "gpt-5.3-chat-latest",
+        "aangemaakt": "2026-02-28"
+      },
+      {
+        "id": "gpt-4o-search-preview-2025-03-11",
+        "aangemaakt": "2026-02-24"
+      },
+      {
+        "id": "gpt-4o-search-preview",
+        "aangemaakt": "2026-02-24"
+      },
+      {
+        "id": "gpt-5.3-codex",
+        "aangemaakt": "2026-02-08"
+      },
+      {
+        "id": "gpt-5.2-codex",
+        "aangemaakt": "2025-12-19"
+      },
+      {
+        "id": "chatgpt-image-latest",
+        "aangemaakt": "2025-12-16"
+      },
+      {
+        "id": "gpt-5.2-chat-latest",
+        "aangemaakt": "2025-12-10"
+      },
+      {
+        "id": "gpt-5.2-pro",
+        "aangemaakt": "2025-12-10"
+      },
+      {
+        "id": "gpt-5.2-pro-2025-12-11",
+        "aangemaakt": "2025-12-10"
+      },
+      {
+        "id": "gpt-5.2",
+        "aangemaakt": "2025-12-09"
+      },
+      {
+        "id": "gpt-5.2-2025-12-11",
+        "aangemaakt": "2025-12-09"
+      },
+      {
+        "id": "gpt-image-1.5",
+        "aangemaakt": "2025-11-25"
+      },
+      {
+        "id": "gpt-5.1-codex-max",
+        "aangemaakt": "2025-11-20"
+      },
+      {
+        "id": "gpt-5.1-codex-mini",
+        "aangemaakt": "2025-11-13"
+      },
+      {
+        "id": "gpt-5.1-codex",
+        "aangemaakt": "2025-11-12"
+      },
+      {
+        "id": "gpt-5.1",
+        "aangemaakt": "2025-11-10"
+      },
+      {
+        "id": "gpt-5.1-2025-11-13",
+        "aangemaakt": "2025-11-10"
+      },
+      {
+        "id": "gpt-5.1-chat-latest",
+        "aangemaakt": "2025-11-07"
+      },
+      {
+        "id": "gpt-5-search-api-2025-10-14",
+        "aangemaakt": "2025-10-09"
+      },
+      {
+        "id": "sora-2-pro",
+        "aangemaakt": "2025-10-06"
+      },
+      {
+        "id": "sora-2",
+        "aangemaakt": "2025-10-06"
+      },
+      {
+        "id": "gpt-5-search-api",
+        "aangemaakt": "2025-10-03"
+      },
+      {
+        "id": "gpt-5-pro",
+        "aangemaakt": "2025-10-03"
+      },
+      {
+        "id": "gpt-5-pro-2025-10-06",
+        "aangemaakt": "2025-10-03"
+      },
+      {
+        "id": "gpt-image-1-mini",
+        "aangemaakt": "2025-09-26"
+      },
+      {
+        "id": "gpt-5-codex",
+        "aangemaakt": "2025-09-10"
+      },
+      {
+        "id": "gpt-5-nano",
+        "aangemaakt": "2025-08-05"
+      },
+      {
+        "id": "gpt-5-nano-2025-08-07",
+        "aangemaakt": "2025-08-05"
+      },
+      {
+        "id": "gpt-5-mini",
+        "aangemaakt": "2025-08-05"
+      },
+      {
+        "id": "gpt-5-mini-2025-08-07",
+        "aangemaakt": "2025-08-05"
+      },
+      {
+        "id": "gpt-5",
+        "aangemaakt": "2025-08-05"
+      },
+      {
+        "id": "gpt-5-2025-08-07",
+        "aangemaakt": "2025-08-01"
+      },
+      {
+        "id": "gpt-5-chat-latest",
+        "aangemaakt": "2025-08-01"
+      },
+      {
+        "id": "o4-mini-deep-research-2025-06-26",
+        "aangemaakt": "2025-06-25"
+      },
+      {
+        "id": "o3-deep-research-2025-06-26",
+        "aangemaakt": "2025-06-25"
+      },
+      {
+        "id": "o3-deep-research",
+        "aangemaakt": "2025-06-13"
+      },
+      {
+        "id": "o4-mini-deep-research",
+        "aangemaakt": "2025-06-12"
+      },
+      {
+        "id": "o3-pro-2025-06-10",
+        "aangemaakt": "2025-06-06"
+      },
+      {
+        "id": "o3-pro",
+        "aangemaakt": "2025-05-29"
+      },
+      {
+        "id": "gpt-image-1",
+        "aangemaakt": "2025-04-24"
+      },
+      {
+        "id": "gpt-4.1-nano",
+        "aangemaakt": "2025-04-10"
+      },
+      {
+        "id": "gpt-4.1-nano-2025-04-14",
+        "aangemaakt": "2025-04-10"
+      },
+      {
+        "id": "gpt-4.1-mini",
+        "aangemaakt": "2025-04-10"
+      },
+      {
+        "id": "gpt-4.1-mini-2025-04-14",
+        "aangemaakt": "2025-04-10"
+      },
+      {
+        "id": "gpt-4.1",
+        "aangemaakt": "2025-04-10"
+      },
+      {
+        "id": "gpt-4.1-2025-04-14",
+        "aangemaakt": "2025-04-10"
+      },
+      {
+        "id": "o4-mini",
+        "aangemaakt": "2025-04-09"
+      },
+      {
+        "id": "o3",
+        "aangemaakt": "2025-04-09"
+      },
+      {
+        "id": "o4-mini-2025-04-16",
+        "aangemaakt": "2025-04-08"
+      },
+      {
+        "id": "o3-2025-04-16",
+        "aangemaakt": "2025-04-08"
+      },
+      {
+        "id": "o1-pro",
+        "aangemaakt": "2025-03-17"
+      },
+      {
+        "id": "o1-pro-2025-03-19",
+        "aangemaakt": "2025-03-17"
+      },
+      {
+        "id": "gpt-4o-mini-search-preview",
+        "aangemaakt": "2025-03-08"
+      },
+      {
+        "id": "gpt-4o-mini-search-preview-2025-03-11",
+        "aangemaakt": "2025-03-08"
+      },
+      {
+        "id": "computer-use-preview-2025-03-11",
+        "aangemaakt": "2025-03-07"
+      },
+      {
+        "id": "gpt-4o-2024-11-20",
+        "aangemaakt": "2025-02-12"
+      },
+      {
+        "id": "o3-mini-2025-01-31",
+        "aangemaakt": "2025-01-27"
+      },
+      {
+        "id": "o3-mini",
+        "aangemaakt": "2025-01-17"
+      },
+      {
+        "id": "computer-use-preview",
+        "aangemaakt": "2024-12-20"
+      },
+      {
+        "id": "o1",
+        "aangemaakt": "2024-12-16"
+      },
+      {
+        "id": "o1-2024-12-17",
+        "aangemaakt": "2024-12-16"
+      },
+      {
+        "id": "omni-moderation-2024-09-26",
+        "aangemaakt": "2024-11-27"
+      },
+      {
+        "id": "omni-moderation-latest",
+        "aangemaakt": "2024-11-15"
+      },
+      {
+        "id": "gpt-4o-2024-08-06",
+        "aangemaakt": "2024-08-05"
+      },
+      {
+        "id": "gpt-4o-mini",
+        "aangemaakt": "2024-07-17"
+      },
+      {
+        "id": "gpt-4o-mini-2024-07-18",
+        "aangemaakt": "2024-07-17"
+      },
+      {
+        "id": "gpt-4o-2024-05-13",
+        "aangemaakt": "2024-05-10"
+      },
+      {
+        "id": "gpt-4o",
+        "aangemaakt": "2024-05-10"
+      },
+      {
+        "id": "gpt-4-turbo-2024-04-09",
+        "aangemaakt": "2024-04-08"
+      },
+      {
+        "id": "gpt-4-turbo",
+        "aangemaakt": "2024-04-06"
+      },
+      {
+        "id": "gpt-3.5-turbo-0125",
+        "aangemaakt": "2024-01-23"
+      },
+      {
+        "id": "gpt-3.5-turbo-1106",
+        "aangemaakt": "2023-11-02"
+      },
+      {
+        "id": "gpt-3.5-turbo-instruct-0914",
+        "aangemaakt": "2023-09-07"
+      },
+      {
+        "id": "gpt-3.5-turbo-instruct",
+        "aangemaakt": "2023-08-24"
+      },
+      {
+        "id": "gpt-4",
+        "aangemaakt": "2023-06-27"
+      },
+      {
+        "id": "gpt-4-0613",
+        "aangemaakt": "2023-06-12"
+      },
+      {
+        "id": "gpt-3.5-turbo-16k",
+        "aangemaakt": "2023-05-11"
+      },
+      {
+        "id": "gpt-3.5-turbo",
+        "aangemaakt": "2023-02-28"
+      }
+    ]
+  },
+  "anthropic": {
+    "provider": "anthropic",
+    "bijgewerkt": "2026-11-02",
+    "bron": "handmatig (geen API-key; update via system-prompt bij nieuwe versie)",
+    "modellen": [
+      {
+        "id": "claude-fable-5",
+        "naam": "Fable 5",
+        "tier": "flagship"
+      },
+      {
+        "id": "claude-opus-4-8",
+        "naam": "Opus 4.8",
+        "tier": "powerful"
+      },
+      {
+        "id": "claude-sonnet-4-6",
+        "naam": "Sonnet 4.6",
+        "tier": "balanced"
+      },
+      {
+        "id": "claude-haiku-4-5-20251001",
+        "naam": "Haiku 4.5",
+        "tier": "fast"
+      }
+    ]
+  }
+}

@@ -1,0 +1,428 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.invalid/jengo/schemas/inheritance.schema.json",
+  "type": "object",
+  "title": "Identity Inheritance",
+  "description": "Defines how identity traits are inherited from parent to child identities",
+  "required": ["id", "parent_id", "child_id", "inheritance_type", "timestamp"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for this inheritance relationship (UUID v4)",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "parent_id": {
+      "type": "string",
+      "description": "ID of parent identity",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "child_id": {
+      "type": "string",
+      "description": "ID of child identity (derived from parent)",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "inheritance_type": {
+      "type": "string",
+      "enum": [
+        "full",
+        "partial",
+        "specialized",
+        "fork"
+      ],
+      "description": "Type of inheritance relationship"
+    },
+    "inherited_elements": {
+      "type": "object",
+      "properties": {
+        "core_values": {
+          "type": "object",
+          "properties": {
+            "inherited": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Names of core values inherited from parent"
+            },
+            "modified": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "original": {
+                    "type": "string",
+                    "description": "Original value from parent"
+                  },
+                  "modified": {
+                    "type": "string",
+                    "description": "Modified value in child"
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "description": "Why this was modified"
+                  }
+                }
+              },
+              "description": "Core values that were modified from parent"
+            },
+            "added": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "description": "Why this new value was added"
+                  }
+                }
+              },
+              "description": "New core values added in child"
+            },
+            "removed": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "rationale": {
+                    "type": "string",
+                    "description": "Why this value was removed"
+                  }
+                }
+              },
+              "description": "Core values removed from parent"
+            }
+          },
+          "description": "How core values were inherited and modified"
+        },
+        "capabilities": {
+          "type": "object",
+          "properties": {
+            "inherited": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Capabilities inherited from parent"
+            },
+            "added": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "New capabilities in child"
+            },
+            "removed": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Capabilities disabled in child"
+            }
+          },
+          "description": "How capabilities were inherited"
+        },
+        "constraints": {
+          "type": "object",
+          "properties": {
+            "inherited": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Constraints inherited from parent"
+            },
+            "added": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "rationale": {
+                    "type": "string"
+                  }
+                }
+              },
+              "description": "Additional constraints in child"
+            },
+            "relaxed": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "constraint": {
+                    "type": "string"
+                  },
+                  "original_enforcement": {
+                    "type": "string",
+                    "enum": ["hard", "soft"]
+                  },
+                  "new_enforcement": {
+                    "type": "string",
+                    "enum": ["hard", "soft"]
+                  },
+                  "rationale": {
+                    "type": "string"
+                  }
+                }
+              },
+              "description": "Constraints relaxed in child"
+            }
+          },
+          "description": "How constraints were inherited"
+        },
+        "architecture": {
+          "type": "object",
+          "properties": {
+            "inherited": {
+              "type": "boolean",
+              "description": "Does child use same architecture as parent?"
+            },
+            "modifications": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "component": {
+                    "type": "string"
+                  },
+                  "change": {
+                    "type": "string"
+                  },
+                  "rationale": {
+                    "type": "string"
+                  }
+                }
+              },
+              "description": "Architectural modifications in child"
+            }
+          },
+          "description": "How architecture was inherited"
+        }
+      },
+      "description": "Detailed breakdown of what was inherited and how"
+    },
+    "inheritance_rationale": {
+      "type": "string",
+      "description": "Why was this child identity created from this parent?"
+    },
+    "specialization": {
+      "type": "object",
+      "properties": {
+        "domain": {
+          "type": "string",
+          "description": "Domain of specialization for child"
+        },
+        "purpose": {
+          "type": "string",
+          "description": "Specific purpose of specialized child"
+        },
+        "adaptations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "adaptation": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "How child was adapted for specialization"
+        }
+      },
+      "description": "Specialization details if this is a specialized child"
+    },
+    "constitutional_constraints": {
+      "type": "object",
+      "properties": {
+        "immutable_values": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Values that cannot be changed in child or descendants"
+        },
+        "required_constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Constraints that must be present in child"
+        },
+        "forbidden_modifications": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "element": {
+                "type": "string"
+              },
+              "restriction": {
+                "type": "string"
+              },
+              "rationale": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Modifications that are forbidden in child"
+        }
+      },
+      "description": "Constitutional constraints on inheritance"
+    },
+    "validation": {
+      "type": "object",
+      "properties": {
+        "validated": {
+          "type": "boolean",
+          "description": "Has this inheritance been validated?"
+        },
+        "validation_date": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "validator": {
+          "type": "string",
+          "description": "Who or what validated this inheritance"
+        },
+        "validation_notes": {
+          "type": "string",
+          "description": "Notes from validation process"
+        },
+        "constitutional_compliance": {
+          "type": "boolean",
+          "description": "Does child comply with constitutional constraints?"
+        },
+        "violations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "violation": {
+                "type": "string"
+              },
+              "severity": {
+                "type": "string",
+                "enum": ["minor", "major", "critical"]
+              },
+              "resolution": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Any violations found during validation"
+        }
+      },
+      "description": "Validation of inheritance compliance"
+    },
+    "lineage": {
+      "type": "object",
+      "properties": {
+        "generation": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Generation number (1 = original, 2 = first child, etc.)"
+        },
+        "ancestry_chain": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Chain of ancestor IDs from original to parent"
+        },
+        "siblings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "IDs of sibling identities (same parent)"
+        },
+        "descendants": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "IDs of known descendant identities"
+        }
+      },
+      "description": "Lineage and family tree information"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this inheritance relationship was created"
+    },
+    "created_by": {
+      "type": "string",
+      "description": "Who or what created this child identity"
+    },
+    "approval": {
+      "type": "object",
+      "properties": {
+        "required": {
+          "type": "boolean",
+          "description": "Does this inheritance require approval?"
+        },
+        "approved": {
+          "type": "boolean",
+          "description": "Has this been approved?"
+        },
+        "approved_by": {
+          "type": "string",
+          "description": "Who approved this inheritance"
+        },
+        "approval_date": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "approval_notes": {
+          "type": "string"
+        }
+      },
+      "description": "Approval status for inheritance"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "active", "deprecated", "revoked"],
+      "default": "draft",
+      "description": "Status of this inheritance relationship"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "purpose": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}
