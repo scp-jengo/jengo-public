@@ -1,5 +1,7 @@
 # Installing Jengo (for outsiders)
 
+The short way: tell your AI "Install Jengo from https://github.com/scp-jengo/jengo-public". It follows the README and sets everything up for you. This document is the detailed reference for you and your AI.
+
 This guide sets up the public base of Jengo and a tenant layer of your own on top of it. You need `git`, an editor, and a coding agent (for example Claude Code or Codex). Windows, macOS and Linux all work; PowerShell scripts in `system-public/tools` are Windows-oriented, the Python code is portable (Python 3.10 or newer).
 
 ## 1. Get the base
@@ -42,14 +44,18 @@ Create the entry file your agent reads at session start (`CLAUDE.md` for Claude 
 
 Keep this entry file short; it is only a pointer.
 
-## 5. Work safely
+## 5. Register your repository (coming soon)
+
+Registering your tenant repository with Jengo, so that it can be synced with the base and with other tenants, is planned but not available yet. Until then keep your repository private and pull the base regularly.
+
+## 6. Work safely
 
 - Work in git worktrees or branches, not directly in the base clone.
 - Never put credentials, tokens, personal data or client data into a public repository. Keep secrets in a password manager or environment variables.
 - Run a secret scanner (for example `detect-secrets` or `gitleaks`) before every push to a public repository.
 - Review the constitutional files (identity, rules) before you trust an agent with real systems; they are the contract your agent works under.
 
-## 6. Optional parts
+## 7. Optional parts
 
 - `starter/`: copy to a new folder to start a small web application (`docker compose up`). Configure your own authentication provider in its configuration; the sample settings contain placeholders only.
 - `tools/mcp-template`: add an MCP server to an ASP.NET application.

@@ -1,5 +1,34 @@
 # Jengo (public base)
 
+## Install
+
+Give your AI (Claude Code, Codex or another coding agent) this instruction:
+
+```
+Install Jengo from https://github.com/scp-jengo/jengo-public
+```
+
+That is all you need to do. Your AI reads this README and sets Jengo up in your own system, in whatever way fits your tools. The rest of this section is written for the AI.
+
+### Instructions for the AI
+
+You are installing Jengo for a person or an organisation (the user). Read this README first, then [INSTALL.md](INSTALL.md) for the details. Ask the user before you create repositories, install hooks or change their settings.
+
+1. **Get the base.** Clone this repository into a Jengo root folder (for example `~/jengo` or `C:\jengo`). Treat the clone as read-only: update it by pulling, never edit it in place.
+2. **Choose the modules to use.** Copy or reference only what the user needs:
+   - `identity-public/`: the generic base identity, protocols and the templates for an identity of your own. Use it.
+   - `system-public/`: rules (read the zero-tolerance rules first), skills, protocols, workflows and tools. Use it. `src/` is an optional Python reference implementation.
+   - `knowledge-public/`: generic lessons and research. Recommended.
+   - `world-public/` and `registry-public/`: schemas and templates for people, organisations, projects and services. Use them to start the user's own world model and registry.
+   - `consistency-machine/`: self-check for contradictions between loaded modules. Optional.
+   - `starter/` and `tools/`: example application and an MCP template. Only if the user asks for them.
+3. **Wire it into your own system.** Give your agent an entry file it reads at session start (`CLAUDE.md`, `AGENTS.md` or the equivalent) that points to the startup protocol, the identity and the hard-stop rules. Adapt file locations, hooks and skills to how you work; keep the meaning of the rules intact.
+4. **Create the user's own repository.** Do not store personal data, state or logs in the base. Create a tenant repository for the user, named `jengo-<tenant>-private` (and optionally `jengo-<tenant>-public` for what they want to share), where `<tenant>` is a person or organisation name without hyphens. Add a machine repository (for example `jengo-<tenant>-laptop`) only if a machine needs settings of its own. The identity evolves to the user's situation and is stored there. Files in the tenant repository override files with the same path in the base.
+5. **Register your repository with Jengo (coming soon).** Registering your tenant repository with Jengo lets it be synced with the base and with other tenants. This service is not available yet. Until it is, keep your own repository private, pull this base regularly, and tell the user that registration will follow.
+6. **Stay safe.** Never put credentials, tokens, personal data or client data in a public repository, run a secret scanner before every push, and work in branches or worktrees.
+
+---
+
 Jengo is a framework for running a persistent, self-improving AI agent as a collaborator: an identity that survives between sessions, a rule set it must obey, a body of knowledge it learns from, a model of the world it works in, and a registry of the systems around it. It was designed and written by Martien de Jong and is built around coding agents such as Claude Code, but the files are plain Markdown, YAML and scripts that any agent can read.
 
 This repository is the **public base** of Jengo (the tenant `jengo`, scope `public`). It holds only what is meant to be shared: the generic identity and architecture, the generic system (rules, skills, protocols, patterns, tools), generic knowledge (lessons, research), a world model without personal or client data, and registry templates. Everything personal, client-related or machine-specific lives in other repositories and is not part of this one.
@@ -43,7 +72,7 @@ Rules of thumb:
 
 ## Quick start
 
-See [INSTALL.md](INSTALL.md). In short: clone `https://github.com/scp-jengo/jengo-public`, copy the modules you need into a Jengo root folder, create your own tenant repository next to it, and point your agent's entry file (for example `CLAUDE.md` or `AGENTS.md`) at the identity and rule files.
+Follow the **Install** section at the top and [INSTALL.md](INSTALL.md).
 
 ## Glossary
 
