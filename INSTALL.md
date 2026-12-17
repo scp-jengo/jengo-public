@@ -46,7 +46,7 @@ Keep this entry file short; it is only a pointer.
 
 ## 5. Register your repository (coming soon)
 
-Registering your tenant repository with Jengo, so that it can be synced with the base and with other tenants, is planned but not available yet. Until then keep your repository private and pull the base regularly.
+Registering your tenant repository in the Jengo registry (a shared overview of tenants and their repositories), so that it can be synced with the base and with other tenants, is planned but not available yet. Until then keep your repository private and pull the base regularly.
 
 ## 6. Work safely
 

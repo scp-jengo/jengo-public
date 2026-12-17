@@ -47,4 +47,4 @@ The README explains which parts of the base to pick and in which order.
 
 Pull this repository regularly (`git pull` in `jengo-public`). Because your changes live in your own tenant repository, updates to the base never overwrite your identity or your data.
 
-Registering your tenant repository with Jengo, so that it can be synced with the base and with other tenants, is planned but not available yet (coming soon). Contributions to the base are not being accepted yet, so there is no pull request process for now. Run a secret scanner over anything you share from your own repositories.
+Registering your tenant repository in the Jengo registry (a shared overview of tenants and their repositories), so that it can be synced with the base and with other tenants, is planned but not available yet (coming soon). Contributions to the base are not being accepted yet, so there is no pull request process for now. Run a secret scanner over anything you share from your own repositories.
