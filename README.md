@@ -70,7 +70,7 @@ This is the first version of the public base. It is maintained as a reference an
 | `starter/` | A small .NET plus React starter application that follows Jengo conventions |
 | `consistency-machine/` | The self-check that compares the loaded modules for contradictions |
 | `tools/` | Stand-alone tools: `mcp-template` (a template for adding an MCP server to an ASP.NET app) |
-| `docs/` | Fork and onboarding documentation |
+| `docs/` | Step-by-step guide to starting your own tenant ([FORKING.md](docs/FORKING.md)) |
 
 ## Tenant model
 
@@ -79,7 +79,7 @@ Jengo is layered. A **tenant** owns a layer: a person or an organisation. `jengo
 ```
 jengo-public, jengo-private                 the base tenant
 jengo-<tenant>-public, jengo-<tenant>-private   a tenant layer on top of the base
-jengo-<tenant>-<machine>                    machine-specific settings of that tenant
+jengo-<tenant>[-<group>]-<machine>          machine-specific settings of that tenant (for example jengo-acme-laptop)
 ```
 
 Rules of thumb:
