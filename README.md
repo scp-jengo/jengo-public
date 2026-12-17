@@ -27,6 +27,25 @@ You are installing Jengo for a person or an organisation (the user). Read this R
 5. **Register your repository with Jengo (coming soon).** Registering your tenant repository with Jengo lets it be synced with the base and with other tenants. This service is not available yet. Until it is, keep your own repository private, pull this base regularly, and tell the user that registration will follow.
 6. **Stay safe.** Never put credentials, tokens, personal data or client data in a public repository, run a secret scanner before every push, and work in branches or worktrees.
 
+
+### How to navigate this repo and build your own agent
+
+Do not copy everything. Build up from a small core, and read the `README.md` and `manifest.yaml` of a folder before you use it. Work in this order:
+
+1. **Understand what an identity is.** Read `identity-public/README.md`, `identity-public/CORE_ARCHITECTURE.md` and `identity-public/persona.md`. The persona is the example: it shows how one agent's character, communication style and traits are written down. The principle is that the identity lives in files, not in the model, so it survives between sessions.
+2. **Design the personality of the user's agent with the user.** Ask the user for: a name, the agent's purpose and domain, its values, its tone (direct or gentle, short or thorough, humour or none), what it may decide alone and what needs approval, and who the user is. Then write the agent's own files in the user's tenant repository, never in the base:
+   - `CORE_IDENTITY.md` from `identity-public/templates/CORE_IDENTITY.template.md`
+   - an own `persona.md`, modelled on `identity-public/persona.md` but with the user's agent's character
+   - `inheritance-chain.yaml` from `identity-public/templates/inheritance-chain.template.yaml` (what it inherits from the base, what it overrides)
+   - `CONTRIBUTION_POLICY.yaml` from the matching template (what may flow back to a shared layer)
+   - `consciousness-context.json` from `identity-public/templates/consciousness-context.template.json` (current state, updated each session)
+3. **Pick the behaviour from `identity-public/protocols/`.** Start with `STARTUP_PROTOCOL.md` (how a session begins), `COMMUNICATION.md`, `ANTI_SYCOPHANCY.md` and `IDENTITY_INHERITANCE.md`. Add `CHARACTER_CHAIN.md`, `CONSTITUTIONAL_AI.md`, the `ethics/` and `cognitive-systems/` documents and the other protocols when the user wants that depth. Use `identity-public/startup/system-prompt-template.md` and the scripts in `system-public/startup/` as examples of how to assemble the session prompt for your agent host.
+4. **Take the rules before the skills.** From `system-public/rules/` use `ZERO_TOLERANCE_PATTERN.md`, `verification-first.md`, `GIT_SAFETY.md` and `seven-principles.md` as the hard limits, and `danger-patterns.json` and `hook-patterns.json` with `system-public/engine/wishmaster_hook.py` if your host supports hooks. Then add what the user needs from `system-public/skills/`, `system-public/protocols/` and `system-public/patterns/` (reusable skills and lessons about how to work). Skip anything that does not fit the user's stack.
+5. **Start knowledge and a world model of your own.** Use `knowledge-public/lessons`, `best-practices` and `templates` as a head start and keep new lessons in the user's own knowledge repository. Use `world-public/schemas`, `templates` and `examples` to describe the user's people, organisations, projects and services, and `registry-public/` for the list of systems and agents. Put personal and client data only in the user's private repositories.
+6. **Test the result.** Start a fresh session with the entry file, let the agent read its own identity and rules, and check that it answers in the character the user chose. Run `consistency-machine/` if you want to check the loaded modules for contradictions.
+
+Keep the first version small: identity, the rules, the startup protocol and one or two skills. Add more as the user's work calls for it, and record what you changed in the user's own repository.
+
 ---
 
 Jengo is a framework for running a persistent, self-improving AI agent as a collaborator: an identity that survives between sessions, a rule set it must obey, a body of knowledge it learns from, a model of the world it works in, and a registry of the systems around it. It was designed and written by Martien de Jong and is built around coding agents such as Claude Code, but the files are plain Markdown, YAML and scripts that any agent can read.
