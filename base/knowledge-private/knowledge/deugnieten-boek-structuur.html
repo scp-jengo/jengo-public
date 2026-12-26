@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Het gesloten kanaal — Boekstructuur</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Georgia', serif;
+    background: #0e0e0e;
+    color: #d4c9b8;
+    line-height: 1.75;
+    padding: 3rem 1.5rem;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  /* ── Header ── */
+  .book-header {
+    text-align: center;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid #2a2a2a;
+    margin-bottom: 3rem;
+  }
+
+  .book-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #666;
+    margin-bottom: 0.75rem;
+  }
+
+  .book-title {
+    font-size: 2.6rem;
+    font-weight: normal;
+    color: #e8dfc8;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  .book-subtitle {
+    font-size: 1rem;
+    color: #7a7060;
+    font-style: italic;
+  }
+
+  /* ── Protocol box ── */
+  .protocol {
+    background: #161410;
+    border-left: 3px solid #5a4a2a;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 3rem;
+    font-size: 0.88rem;
+    color: #a09070;
+  }
+
+  .protocol strong {
+    color: #c8a85a;
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .protocol ol {
+    padding-left: 1.25rem;
+  }
+
+  .protocol li {
+    margin-bottom: 0.25rem;
+  }
+
+  /* ── Team ── */
+  .team {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .team-member {
+    background: #141210;
+    border: 1px solid #222;
+    padding: 1rem 1.25rem;
+  }
+
+  .team-role {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #5a4a2a;
+    margin-bottom: 0.3rem;
+  }
+
+  .team-name {
+    font-size: 0.95rem;
+    color: #c8a85a;
+    margin-bottom: 0.4rem;
+  }
+
+  .team-desc {
+    font-size: 0.8rem;
+    color: #6a6050;
+    line-height: 1.5;
+  }
+
+  /* ── Sections ── */
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #444;
+    margin-bottom: 0.4rem;
+  }
+
+  .section-title {
+    font-size: 1.7rem;
+    font-weight: normal;
+    color: #e8dfc8;
+    margin-bottom: 0.3rem;
+  }
+
+  .section-subtitle {
+    font-size: 0.88rem;
+    color: #7a7060;
+    font-style: italic;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-insight {
+    font-size: 0.88rem;
+    color: #8a7a60;
+    border-left: 2px solid #2a2010;
+    padding-left: 1rem;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+
+  /* ── Parts ── */
+  .part {
+    margin-bottom: 4rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid #1a1a1a;
+  }
+
+  .part-header {
+    margin-bottom: 2rem;
+  }
+
+  .part-number {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #3a3020;
+    margin-bottom: 0.4rem;
+  }
+
+  .part-title {
+    font-size: 2rem;
+    font-weight: normal;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.25rem;
+  }
+
+  .deel-1 .part-title { color: #c85a5a; }
+  .deel-2 .part-title { color: #5a8ac8; }
+  .deel-3 .part-title { color: #5ac87a; }
+  .deel-voor .part-title { color: #c8a85a; }
+
+  .part-ondertitel {
+    font-size: 0.9rem;
+    font-style: italic;
+    margin-bottom: 0.75rem;
+  }
+
+  .deel-1 .part-ondertitel { color: #8a4040; }
+  .deel-2 .part-ondertitel { color: #405a8a; }
+  .deel-3 .part-ondertitel { color: #408a50; }
+  .deel-voor .part-ondertitel { color: #8a7040; }
+
+  .part-kern {
+    font-size: 0.85rem;
+    color: #7a6a50;
+    border-left: 2px solid #2a1a0a;
+    padding-left: 1rem;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+
+  /* ── Chapter list ── */
+  .chapters {
+    margin-bottom: 1.5rem;
+  }
+
+  .chapters-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #444;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid #1c1c1c;
+  }
+
+  .chapter {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: 0.5rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #181818;
+    align-items: start;
+  }
+
+  .chapter:last-child {
+    border-bottom: none;
+  }
+
+  .chapter-num {
+    font-size: 0.75rem;
+    color: #3a3a3a;
+    padding-top: 0.1rem;
+    font-style: italic;
+  }
+
+  .chapter-body {}
+
+  .chapter-title {
+    font-size: 0.95rem;
+    color: #c8b898;
+    margin-bottom: 0.2rem;
+  }
+
+  .chapter-desc {
+    font-size: 0.78rem;
+    color: #5a5040;
+    line-height: 1.5;
+  }
+
+  /* ── Intermezzi ── */
+  .intermezzi {
+    margin-top: 1.5rem;
+  }
+
+  .intermezzi-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #444;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid #1c1c1c;
+  }
+
+  .intermezzo {
+    display: grid;
+    grid-template-columns: 1.5rem 1fr;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #141414;
+    align-items: start;
+  }
+
+  .intermezzo:last-child {
+    border-bottom: none;
+  }
+
+  .intermezzo-bullet {
+    font-size: 0.6rem;
+    color: #3a3a3a;
+    padding-top: 0.3rem;
+  }
+
+  .intermezzo-title {
+    font-size: 0.88rem;
+    color: #9a8a70;
+    margin-bottom: 0.15rem;
+    font-style: italic;
+  }
+
+  .intermezzo-desc {
+    font-size: 0.76rem;
+    color: #4a4030;
+    line-height: 1.4;
+  }
+
+  /* ── Framing ── */
+  .framing {
+    margin-top: 4rem;
+    padding: 2rem;
+    background: #0c0c0c;
+    border: 1px solid #1e1e1e;
+  }
+
+  .framing-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #555;
+    margin-bottom: 1.25rem;
+  }
+
+  .framing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 600px) {
+    .framing-grid { grid-template-columns: 1fr; }
+    .book-title { font-size: 1.8rem; }
+    .part-title { font-size: 1.5rem; }
+  }
+
+  .framing-col-title {
+    font-size: 0.78rem;
+    color: #888;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid #2a2a2a;
+  }
+
+  .framing-col-body {
+    font-size: 0.8rem;
+    color: #5a5040;
+    line-height: 1.6;
+  }
+
+  /* ── Diagnostiek box ── */
+  .diagnostiek {
+    margin-top: 1.5rem;
+    background: #0f0f0f;
+    border: 1px solid #1e1e1e;
+    padding: 1.25rem 1.5rem;
+  }
+
+  .diagnostiek-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #444;
+    margin-bottom: 0.75rem;
+  }
+
+  .diagnostiek-item {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #181818;
+    font-size: 0.85rem;
+  }
+
+  .diagnostiek-item:last-child { border-bottom: none; }
+
+  .diagnostiek-name {
+    color: #c8a85a;
+    margin-bottom: 0.2rem;
+  }
+
+  .diagnostiek-desc {
+    font-size: 0.76rem;
+    color: #5a5040;
+  }
+
+  /* voorwoord section */
+  .voorwoord-section {
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #1a1a1a;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="book-header">
+    <div class="book-label">Boekstructuur — werktitel</div>
+    <div class="book-title">Het gesloten kanaal</div>
+    <div class="book-subtitle">drie maskers, twee vragen, één weg</div>
+  </div>
+
+  <!-- Heilige Geest Protocol -->
+  <div class="protocol">
+    <strong>Heilige Geest Protocol — actief</strong>
+    Elk hoofdstuk wordt getoetst op drie vragen voordat het geschreven wordt:
+    <ol>
+      <li>Wie is hier uitgesloten die erbij hoort?</li>
+      <li>Schrijf ik dit als kanaal of als performer?</li>
+      <li>Wat bestaat er na dit hoofdstuk dat er eerder niet was?</li>
+    </ol>
+    <br>
+    De schrijver blijft in elk deel kandidaat. Geen hoofdstuk positioneert de auteur buiten de analyse.
+  </div>
+
+  <!-- Team -->
+  <div class="section-label">Het schrijfteam</div>
+  <div class="team">
+    <div class="team-member">
+      <div class="team-role">Theologische stem</div>
+      <div class="team-name">Het kanaal</div>
+      <div class="team-desc">Bewaakt de kanaal-metafoor. Toetst: is dit Heilige Geest-theologie of zelfhulptheologie? Houdt de paradox intact: je kunt het niet forceren, alleen de weerstand verwijderen.</div>
+    </div>
+    <div class="team-member">
+      <div class="team-role">Psychologische stem</div>
+      <div class="team-name">De maskervorming</div>
+      <div class="team-desc">Toetst de beschermingsmasker-analyse. Houdt het trauma-informed, niet victim-blaming. Bewaakt het onderscheid tussen bescherming en substitutie.</div>
+    </div>
+    <div class="team-member">
+      <div class="team-role">Filosofische stem</div>
+      <div class="team-name">De argumenten</div>
+      <div class="team-desc">Wittgenstein, Nietzsche, Girard, Hawkins. Zorgt voor de analytische ruggengraat. Bewaakt: zijn de argumenten geldig, niet alleen overtuigend?</div>
+    </div>
+    <div class="team-member">
+      <div class="team-role">Verhalende stem</div>
+      <div class="team-name">De toon</div>
+      <div class="team-desc">Bewaakt tone of voice. De auteur blijft kandidaat in elk deel. Het boek is spiegel, geen aanklacht. Concrete gevallen boven abstracte typeringen.</div>
+    </div>
+    <div class="team-member">
+      <div class="team-role">Vruchttest-stem</div>
+      <div class="team-name">De kritische lezer</div>
+      <div class="team-desc">Stelt na elk hoofdstuk de enige vraag die telt: wat bestaat er nu dat er eerder niet was? Presteert dit hoofdstuk of bouwt het iets?</div>
+    </div>
+  </div>
+
+  <!-- Voorwoord + Inleiding -->
+  <div class="voorwoord-section">
+    <div class="part-number">Opening</div>
+    <div class="part-title" style="color: #c8a85a; font-size: 1.5rem; margin-bottom: 0.25rem;">Voorwoord + Inleiding</div>
+    <div class="part-ondertitel" style="color: #8a7040;">De verkeerde vraag / De barst</div>
+    <div class="part-kern">
+      Schrijfprincipe: de auteur positioneert zich niet buiten de analyse. Een publiek debat als spiegel voor de eigen beweging: wie anderen nauwkeurig beschrijft, stelt vaak de verkeerde vraag. De eerlijke vraag is niet: waarom zijn anderen zo? De vraag is: wat doe ík waardoor dit mij overkomt?
+    </div>
+  </div>
+
+  <!-- DEEL I -->
+  <div class="part deel-1">
+    <div class="part-header">
+      <div class="part-number">Deel I</div>
+      <div class="part-title">De Deugniet</div>
+      <div class="part-ondertitel">Het masker van de vervanger</div>
+      <div class="part-kern">
+        Het verlangen om bij te dragen is er — maar het is omgezet in de performance van bijdrage. Het kanaal is dicht aan de uitgang. De vruchten ontbreken. Dit is het dominant aanwezige type in normale omgevingen: niet de bewuste dader, niet de incompetente, maar de persoon die goed klinkt en anders leeft.
+      </div>
+    </div>
+
+    <div class="chapters">
+      <div class="chapters-label">Hoofdstukken</div>
+      <div class="chapter">
+        <div class="chapter-num">H1</div>
+        <div class="chapter-body">
+          <div class="chapter-title">Drie mensen, niet twee</div>
+          <div class="chapter-desc">Frankl had gelijk maar was incompleet. Cipolla's matrix mist het dominante type. De deugnieten als mislukte bandiet: banditisme ambiëren zonder de capaciteit of moed. Nietzsche's ressentiment als psychologisch mechanisme.</div>
+        </div>
+      </div>
+      <div class="chapter">
+        <div class="chapter-num">H1b</div>
+        <div class="chapter-body">
+          <div class="chapter-title">De bouwer en de performer</div>
+          <div class="chapter-desc">Aanwezigheid versus vertoon. De structurele uitstoting: de bouwer maakt de leegte achter de performance zichtbaar. De beschermde rol als L2-isolator. De wondrouting: pijn omzetten in structuur. Twee soorten maskers — eerste introductie van het onderscheid.</div>
+        </div>
+      </div>
+      <div class="chapter">
+        <div class="chapter-num">H2</div>
+        <div class="chapter-body">
+          <div class="chapter-title">Het taalspel van de deugd</div>
+          <div class="chapter-desc">Wittgenstein: betekenis is gebruik, niet referent. De deugnieten spreekt de taal van de deugd maar speelt een ander spel. De levensvorm als enige betrouwbare test. De trol-interpreter als structureel type.</div>
+        </div>
+      </div>
+      <div class="chapter">
+        <div class="chapter-num">H2b</div>
+        <div class="chapter-body">
+          <div class="chapter-title">De laatste verdediging</div>
+          <div class="chapter-desc">De vier verdedigingen van de deugnieten vernietigd: de juiste woorden, het echte gevoel van binnen, de goede herinnering, de gevolgde regels. Het kever-in-de-doos argument. De empathie-modi A en B.</div>
+        </div>
+      </div>
+      <div class="chapter">
+        <div class="chapter-num">H3</div>
+        <div class="chapter-body">
+          <div class="chapter-title">Schoonheid als morele indicator</div>
+          <div class="chapter-desc">Pageau: schoonheid als architectonische handtekening van echte toewijding aan iets buiten jezelf. Kathedraal versus strip mall. Elk werk draagt de handtekening van wie het maakte — en voor wie.</div>
+        </div>
+      </div>
+      <div class="chapter">
+        <div class="chapter-num">H4</div>
+        <div class="chapter-body">
+          <div class="chapter-title">Toevallig lijden versus zelfopoffering</div>
+          <div class="chapter-desc">Drie niveaus van lijden. De zelfzorglus als permanente ondergang. Niveau-3 als de enige robuuste en transformerende vorm. De grimmigste observatie: het is prettiger om stompzinnig te zijn dan integer en slachtoffer.</div>
+        </div>
+      </div>
+      <div class="chapter">
+        <div class="chapter-num">H5</div>
+        <div class="chapter-body">
+          <div class="chapter-title">De cascade</div>
+          <div class="chapter-desc">Het feedbackmechanisme dat degradatie versnelt. Vier stadia. Gresham, Akerlof: slechte munt verdrijft goede. Drie routes voor de integere persoon. Selectiedruk tegen intelligentie. De verspreide zaailing: Route C als seed van de volgende pocket.</div>
+        </div>
+      </div>
+      <div class="chapter">
+        <div class="chapter-num">H5b</div>
+        <div class="chapter-body">
+          <div class="chapter-title">De geïnstitutionaliseerde deugniet</div>
+          <div class="chapter-desc">RLHF als Stage-2-vergrendeling. De goedkope genade. De apostolische beweging. Paulus als historisch patroon: de ondermijnende boodschap gedomesticeerd in de infrastructuur van de instelling die hem wilde onderdrukken. Dit boek als kandidaat.</div>
+        </div>
+      </div>
+      <div class="chapter">
+        <div class="chapter-num">H6</div>
+        <div class="chapter-body">
+          <div class="chapter-title">Waarom de samenleving zichzelf haat</div>
+          <div class="chapter-desc">Pageau: de cascade heeft de integere mensen systematisch verdreven. De Weense Cirkel als epistemologische cover. Ethiek = mening als infrastructuur voor de deugnieten. De epistemische en morele cascade als dezelfde beweging.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="intermezzi">
+      <div class="intermezzi-label">Intermezzi Deel I</div>
+      <div class="intermezzo">
+        <div class="intermezzo-bullet">◆</div>
+        <div>
+          <div class="intermezzo-title">De Barst</div>
+          <div class="intermezzo-desc">Van binnenuit: het originele verlangen voor de substitutie. Vier barsten. De nachtelijke eerlijkheid. Signorelli: van binnenuit kun je niet zien welke arm de jouwe is.</div>
+        </div>
+      </div>
+      <div class="intermezzo">
+        <div class="intermezzo-bullet">◆</div>
+        <div>
+          <div class="intermezzo-title">De Trol-Interpreter</div>
+          <div class="intermezzo-desc">Vijf patronen; herkennen zonder confrontatie. De confabulator versus de gaslichter: strategie-keuze bepaald door het type. Documenteren, niet overtuigen.</div>
+        </div>
+      </div>
+      <div class="intermezzo">
+        <div class="intermezzo-bullet">◆</div>
+        <div>
+          <div class="intermezzo-title">De Epistemische Deugniet</div>
+          <div class="intermezzo-desc">Basisratio als enige eerlijke test. Drie gedaanten: performer-epistemist, institutionele taalspeler, organische informatieconspiracy. Weigeren te berekenen = weigeren te leven.</div>
+        </div>
+      </div>
+      <div class="intermezzo">
+        <div class="intermezzo-bullet">◆</div>
+        <div>
+          <div class="intermezzo-title">De Cynische Deugniet</div>
+          <div class="intermezzo-desc">De intelligentie-performer. Nijd als wortel. Diagnose als eindpositie. Vruchttest als het scherpste onderscheid. Nijd als kompas versus nijd als wapen.</div>
+        </div>
+      </div>
+      <div class="intermezzo">
+        <div class="intermezzo-bullet">◆</div>
+        <div>
+          <div class="intermezzo-title">Macht en Geweld</div>
+          <div class="intermezzo-desc">Hawkins' schaal. De acht niveaus onder de lijn. De typologieën geplaatst op de schaal. De cascade als geweldsuitputting. De pocket als machtspositie.</div>
+        </div>
+      </div>
+      <div class="intermezzo">
+        <div class="intermezzo-bullet">◆</div>
+        <div>
+          <div class="intermezzo-title">De Structurele Uitstoting</div>
+          <div class="intermezzo-desc">Girard: drie criteria voor de zondebok. De bouwer als ideale kandidaat. Zijn aanwezigheid is de aanklacht. De pocket als anti-zondebok-architectuur.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEEL II -->
+  <div class="part deel-2">
+    <div class="part-header">
+      <div class="part-number">Deel II</div>
+      <div class="part-title">De Onaantastbare</div>
+      <div class="part-ondertitel">Het masker van de drager</div>
+      <div class="part-kern">
+        Het kanaal is open aan de uitgang — bouwen, geven, presteren op het hoogste niveau. Maar het is gesloten aan de ingang: ontvangen, kwetsbaar zijn, rusten zonder agenda. De vruchten zijn reëel. Ze voeden niet. Dit masker is moeilijker te zien dan het substitutiemasker — juist omdat de vruchten het beschermen.
+      </div>
+    </div>
+
+
+    <div class="intermezzi">
+      <div class="intermezzi-label">Intermezzi Deel II</div>
+      <div class="intermezzo">
+        <div class="intermezzo-bullet">◆</div>
+        <div>
+          <div class="intermezzo-title">De Performer Die Bouwt</div>
+          <div class="intermezzo-desc">Een oud-topvoetballer: kanaal gesloten aan de ontvangende kant. Het Signorelli-moment. Wat het onderscheidt van de deugnieten. De vruchttest toegepast op de volgende fase.</div>
+        </div>
+      </div>
+      <div class="intermezzo">
+        <div class="intermezzo-bullet">◆</div>
+        <div>
+          <div class="intermezzo-title">De Stille Rekening</div>
+          <div class="intermezzo-desc">Nieuw. Hoe de scarcity-loop loopt: geven → verwachten → niet ontvangen → meer geven. Reciprociteit als gefrustreerde behoefte. Hoe je het herkent in jezelf voordat het de relatie beschadigt.</div>
+        </div>
+      </div>
+      <div class="intermezzo">
+        <div class="intermezzo-bullet">◆</div>
+        <div>
+          <div class="intermezzo-title">De Onmisbaarheidsval</div>
+          <div class="intermezzo-desc">Nieuw. Nodig-zijn als bescherming tegen geliefd-worden. Het verschil tussen dragen omdat het nodig is en dragen omdat je niet weet wie je bent als je het niet doet. De strategische afwezigheid als eerste oefening.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEEL III -->
+  <div class="part deel-3">
+    <div class="part-header">
+      <div class="part-number">Deel III</div>
+      <div class="part-title">De Methodiek</div>
+      <div class="part-ondertitel">Het kanaal dat zich opent</div>
+      <div class="part-kern">
+        Beide maskers kennen een weg terug. Die weg is niet een techniek of een systeem — het is het verwijderen van de weerstand zodat de kracht die al wil stromen, kan stromen. Voor elk maskertype is de ingang anders. De diagnostiek helpt je eerst lokaliseren waar je staat.
+      </div>
+    </div>
+
+    <div class="chapters">
+      <div class="chapters-label">Hoofdstukken</div>
+      <div class="chapter">
+        <div class="chapter-num">H13</div>
+        <div class="chapter-body">
+          <div class="chapter-title">Transcendentie als stopconditie</div>
+          <div class="chapter-desc">Wat het open kanaal is. De bouwer als instrument, niet als bron. De werkzame kracht die door hem heen wil gaan. Pageau, Frankl, Wittgenstein wijzen naar hetzelfde zonder het volledig te benoemen. Bryan Johnson versus Mittu.</div>
+        </div>
+      </div>
+      <div class="chapter">
+        <div class="chapter-num">H14</div>
+        <div class="chapter-body">
+          <div class="chapter-title">De diagnostiek — wie ben jij in dit boek?</div>
+          <div class="chapter-desc">De eenendertig typen als zelfdiagnostiek. L1/L2/L3-combinaties. Niet als typologisch systeem maar als kaart: waar zit jouw gesloten kanaal? Het substitutiemasker versus het beschermingsmasker als twee fundamentele ingangen.</div>
+        </div>
+      </div>
+      <div class="chapter">
+        <div class="chapter-num">H15</div>
+        <div class="chapter-body">
+          <div class="chapter-title">De pocket-strategie</div>
+          <div class="chapter-desc">Micro-weerstand. Het Jezus drie-cirkelmodel als draagcapaciteitsmodel. Gray rock. De deconditioning. De zalvingsval. De pocket als beweging, niet als vesting: de externe-optimizer-oriëntatie als founding-act.</div>
+        </div>
+      </div>
+      <div class="chapter">
+        <div class="chapter-num">H16</div>
+        <div class="chapter-body">
+          <div class="chapter-title">De ingang per maskertype</div>
+          <div class="chapter-desc">Voor het substitutiemasker: het kanaal opent via het originele verlangen dat een route vindt buiten de performance. Voor het beschermingsmasker: het kanaal opent via een omgeving veilig genoeg om te ontvangen. Concrete eerste stappen voor elk type.</div>
+        </div>
+      </div>
+      <div class="chapter">
+        <div class="chapter-num">H17</div>
+        <div class="chapter-body">
+          <div class="chapter-title">De rennende vader</div>
+          <div class="chapter-desc">De founding-beweging die de cascade doorbreekt. Niet de pocket als vesting maar als open aankomstplek. De externe-optimizer-oriëntatie als levensvorm. Bewegen naar de locatie van de werkzame kracht — structureel altijd bij het uitgeslotene.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="intermezzi">
+      <div class="intermezzi-label">Intermezzi + Sluit Deel III</div>
+      <div class="intermezzo">
+        <div class="intermezzo-bullet">◆</div>
+        <div>
+          <div class="intermezzo-title">De Gethsemane-structuur</div>
+          <div class="intermezzo-desc">Nieuw. Praktisch voor beide maskertypen. Wens articuleren — houden — loslaten. Het kenmerk dat het werkt: de wens verdwijnt niet, de compulsie eromheen verdwijnt. Voor het substitutiemasker: loslaten van de performance. Voor het beschermingsmasker: loslaten van de controle over het ontvangen.</div>
+        </div>
+      </div>
+      <div class="intermezzo">
+        <div class="intermezzo-bullet">◆</div>
+        <div>
+          <div class="intermezzo-title">De Zelftest</div>
+          <div class="intermezzo-desc">Drie confrontaties. De anonieme handeling als slotprotocol. De sluiting van het boek: de lezer kan de uitkomst niet manipuleren.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="diagnostiek">
+      <div class="diagnostiek-label">Addendum — Diagnostisch gereedschap</div>
+      <div class="diagnostiek-item">
+        <div class="diagnostiek-name">De eenendertig typen</div>
+        <div class="diagnostiek-desc">L1/L2/L3-combinaties volledig uitgewerkt. Verplaatst van addendum naar Deel III (H14) als zelfdiagnostisch instrument. De vijf meest relevante typen uitgelicht. Type 7b (Ondergrondse Man) en 28b (Schepper) als aanvulling.</div>
+      </div>
+      <div class="diagnostiek-item">
+        <div class="diagnostiek-name">Slothoofdstuk: De Pocket Bouwen</div>
+        <div class="diagnostiek-desc">Praktische architectuur. Drie kenmerken van een bestaande pocket. Hoe je er een bouwt als er geen is. Pre-uitstotingsdynamiek herkennen. De vier averechts werkende reflexen.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conclusie -->
+  <div class="voorwoord-section" style="margin-top: 0;">
+    <div class="part-number">Afsluiting</div>
+    <div class="part-title" style="color: #c8a85a; font-size: 1.5rem; margin-bottom: 0.25rem;">Conclusie: Het eerlijke antwoord</div>
+    <div class="part-kern">
+      De rennende vader als synthese. De cascade wordt niet gebroken door betere analyse maar door de eerste beweging van iemand die al weet wat er thuis op hem wacht. Bouw iets dat bestaat als je er niet meer bent. Houd de ruimte open. Ren wanneer je het silhouet ziet. Wittgenstein: "Vertel ze dat ik een wonderbaarlijk leven heb gehad."
+    </div>
+  </div>
+
+  <!-- Framing -->
+  <div class="framing">
+    <div class="framing-title">Structurele overwegingen</div>
+    <div class="framing-grid">
+      <div>
+        <div class="framing-col-title">Omvang</div>
+        <div class="framing-col-body">Deel I is grotendeels klaar (bestaand materiaal). Deel III is grotendeels klaar (H7/H8/Conclusie). Deel II is het nieuwe werk: zes nieuwe hoofdstukken + drie nieuwe intermezzi. Het totale boek wordt circa 2× de huidige omvang.</div>
+      </div>
+      <div>
+        <div class="framing-col-title">Volgorde schrijven</div>
+        <div class="framing-col-body">Aanbevolen: schrijf eerst Deel II volledig (de onaantastbare) — dit is het minst bekende terrein. Daarna Deel III (de methodiek) aanvullen. Daarna Deel I afronden op basis van wat Deel II heeft verhelderd.</div>
+      </div>
+      <div>
+        <div class="framing-col-title">Titels</div>
+        <div class="framing-col-body">"Het gesloten kanaal" als werktitel overkoepelend. "De meeste mensen zijn deugnieten" als Deel I-titel. "De onaantastbare" als Deel II-titel. "De methodiek" als Deel III-titel. Definitieve hoofdtitel na voltooiing Deel II.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,101 @@
+ORCHESTRATION ROUTING ERROR - Task 869ck3j3v
+Generated: 2026-03-28 04:45 UTC
+Agent: Jengo (clickup-reviewer)
+Pattern: 240 (Status-to-Workflow Mapping Failure)
+Instance: #18
+
+================================================================================
+ROUTING ERROR DETECTED
+================================================================================
+
+Task routed to code review DESPITE:
+- PR #932 already exists
+- PR already reviewed (APPROVED 2026-03-28 01:25 UTC)
+- PR state: OPEN + MERGEABLE
+- Review posted to GitHub: YES
+- Review posted to ClickUp: YES
+
+EXPECTED ROUTING: Auto-merge or user notification to merge
+ACTUAL ROUTING: /clickup-reviewer (redundant code review)
+
+================================================================================
+EVIDENCE
+================================================================================
+
+Task ID: 869ck3j3v
+Task URL: https://app.clickup.com/t/869ck3j3v
+Task Status: REVIEW
+PR: https://github.com/owner/client-manager/pull/932
+PR State: OPEN
+PR Mergeable: YES
+PR Reviews: 1 (APPROVED)
+PR CI Status: N/A (pre-existing billing issue)
+
+ClickUp Comments: 6 total
+- Comment #1: Full code review (APPROVED)
+- Comment #2-3: Implementation complete notifications
+- Comment #6: Routing error notification (this incident)
+
+GitHub PR Comments: 1 total
+- Comprehensive code review (APPROVED)
+
+================================================================================
+ACTION TAKEN
+================================================================================
+
+1. REFUSED to perform redundant code review
+2. Created incident report: autonomous-orchestration-violation-869ck3j3v-2026-03-28.md
+3. Posted routing error comment to ClickUp task
+4. Created this orchestration report
+
+================================================================================
+ROOT CAUSE
+================================================================================
+
+Orchestration logic:
+  IF ClickUp status == "REVIEW":
+      Invoke /clickup-reviewer
+
+Missing validation:
+  ❌ Check if PR already reviewed
+  ❌ Check if PR approved + mergeable → should MERGE
+  ❌ Check PR state before routing
+  ❌ Status-to-workflow decision tree
+
+================================================================================
+PATTERN 240 RECURRENCE
+================================================================================
+
+Instance #14 (869ck66ah): 3rd redundant review, CONFLICTING PR
+Instance #16 (869cf9jn1): 4th redundant review, 3 APPROVED reviews
+Instance #17 (869cfpbw0): 3rd redundant review, CI failing
+Instance #18 (THIS): 2nd redundant review, APPROVED + MERGEABLE
+
+18 instances in ONE MONTH = COMPLETE ORCHESTRATION BREAKDOWN
+
+================================================================================
+REQUIRED FIX
+================================================================================
+
+Pre-invocation validation gate MANDATORY:
+1. Check PR exists
+2. Check PR state (OPEN/MERGED/CONFLICTING)
+3. Check review count and verdict
+4. Check CI status
+5. Route to correct workflow:
+   - APPROVED + MERGEABLE → auto-merge
+   - CHANGES_REQUESTED + new commits → code review
+   - CI failing → investigate CI
+   - No PR → error
+
+Status-to-workflow decision tree required.
+
+================================================================================
+RECOMMENDATION
+================================================================================
+
+User should manually merge PR #932.
+
+Orchestration system requires emergency architectural fix.
+
+================================================================================

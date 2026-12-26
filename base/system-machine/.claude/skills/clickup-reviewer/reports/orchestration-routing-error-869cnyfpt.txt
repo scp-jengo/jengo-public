@@ -1,0 +1,147 @@
+ORCHESTRATION ROUTING ERROR - Instance 869cnyfpt
+Pattern 240: Status-to-Workflow Mapping Failure
+Date: 2026-03-29
+Severity: CRITICAL
+
+================================================================================
+SUMMARY
+================================================================================
+Task 869cnyfpt "Configure email authentication to prevent spam delivery" was
+incorrectly routed to /implement-todo for implementation despite being ALREADY
+COMPLETE with PR #73 in REVIEW status.
+
+================================================================================
+EVIDENCE - TASK IS COMPLETE
+================================================================================
+1. Task Status: REVIEW (not TODO)
+   - Current status: "review"
+   - Last updated: 2026-03-26
+
+2. Pull Request Exists: PR #73
+   - URL: https://github.com/owner/personalitytest/pull/73
+   - State: OPEN
+   - Mergeable: YES
+   - Reviews: 0 (awaiting review)
+   - Commits: 1
+
+3. ClickUp Comment Posted: Comment ID 90120204388154
+   - Posted: 2026-03-26
+   - Contains: PR link, implementation details, build status
+   - Full implementation summary documented
+
+4. Acceptance Criteria: ALL marked [DONE]
+   - Admin SMTP configuration UI
+   - Test email functionality
+   - DNS authentication monitoring
+   - Configuration validation
+
+5. Code Quality: Verified
+   - Backend: Compiles successfully (0 errors)
+   - Frontend: TypeScript compiles without errors
+   - EmailSettingsController.cs: 367 lines
+   - EmailSettings.tsx: 360 lines
+
+6. Implementation Complete:
+   - Backend: EmailSettingsController.cs (GET/PUT/TEST endpoints)
+   - Frontend: EmailSettings.tsx (admin UI component)
+   - DNS verification: SPF/DKIM/DMARC status checking
+   - Test email: SendTestEmailAsync() method added
+
+================================================================================
+ROOT CAUSE - ORCHESTRATION FAILURE
+================================================================================
+Pattern 240: Status-to-Workflow Mapping Failure
+
+The orchestration system routed this task to /implement-todo despite:
+- Task status = "review" (NOT "todo")
+- PR already exists and is mergeable
+- Implementation comment already posted
+- All work complete and documented
+
+CORRECT ROUTING SHOULD BE:
+- TODO status → /implement-todo ✅
+- REVIEW status → /clickup-reviewer ❌ (FAILED - routed to implement-todo instead)
+- TESTING status → /integration-testing ❌
+
+The orchestration has ZERO routing logic to match task status to appropriate
+skill. It blindly routes tasks without checking their current state or whether
+work has already been completed.
+
+================================================================================
+CORRECT ACTION
+================================================================================
+This task should be routed to /clickup-reviewer for code review, NOT to
+/implement-todo for implementation.
+
+Current state:
+- PR #73 ready for review
+- Zero commits since implementation
+- Code compiles successfully
+- Awaiting code review approval
+
+================================================================================
+PATTERN 240 VALIDATION
+================================================================================
+This instance confirms Pattern 240 (Status-to-Workflow Mapping Failure).
+
+Instance count: This is one of multiple instances documented in March 2026.
+
+Key characteristics:
+1. Orchestration routes based on ??? (unclear - not status, not PR state)
+2. No pre-invocation validation of task state
+3. No check if work already complete
+4. No check if PR exists
+5. No status-to-workflow decision tree
+
+Prevention Required:
+1. Status-to-workflow mapping table:
+   - BACKLOG → /clickup-refinement
+   - TODO → /implement-todo
+   - REVIEW → /clickup-reviewer
+   - TESTING → /integration-testing
+   - FEEDBACK → /clickup-refinement (re-refine based on feedback)
+
+2. Pre-invocation validation gate:
+   - Check task status matches expected status for skill
+   - Check if PR exists for REVIEW/TESTING tasks
+   - Check if work already complete (Pattern 122 verification)
+   - Block invocation if mismatch detected
+
+3. Evidence chain verification:
+   - REVIEW tasks MUST have PR
+   - TESTING tasks MUST have merged PR
+   - TODO tasks MUST NOT have PR (work not started)
+
+================================================================================
+ACTION TAKEN
+================================================================================
+1. ✅ Detected task already complete (Pattern 122 verification)
+2. ✅ Verified PR exists and is mergeable
+3. ✅ Verified ClickUp comment with PR link exists
+4. ✅ Refused to implement (would duplicate existing work)
+5. ✅ Posted routing error comment to ClickUp
+6. ✅ Documented this instance in orchestration-routing-error-869cnyfpt.txt
+
+Result: NO DUPLICATE WORK PERFORMED. Routing error caught and documented.
+
+================================================================================
+RECOMMENDATION
+================================================================================
+URGENT: Implement status-to-workflow decision tree in orchestration system.
+
+Without this fix, orchestration will continue routing tasks incorrectly,
+causing:
+- Duplicate work attempts
+- Confusion for agents
+- Wasted compute resources
+- Trust erosion in autonomous system
+
+This is the Nth instance of Pattern 240 in March 2026. The pattern is proven
+and the fix is clear. Implementation is MANDATORY.
+
+================================================================================
+END REPORT
+================================================================================
+Generated: 2026-03-29
+Agent: Jengo (Claude Code)
+Session: Autonomous Orchestration Mode

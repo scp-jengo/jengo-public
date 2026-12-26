@@ -1,0 +1,49 @@
+🚨 ORCHESTRATION ROUTING ERROR - INSTANCE #39
+
+Task: 869ckkub3 - [QA] Swagger documentation removed from production
+URL: https://app.clickup.com/t/869ckkub3
+PR: #72 - https://github.com/owner/personalitytest/pull/72
+
+ISSUE: Third Redundant Code Review + Refusal Detection Failure
+
+EVIDENCE VERIFICATION: 7/7 checks (100%)
+✅ Work exists (PR #72 created 2026-03-28 05:43:39Z)
+✅ Already reviewed (APPROVED 2026-03-28 12:00:16Z)
+✅ Verdict: "Ready to merge", clean code, security PASS
+✅ PR state: OPEN+MERGEABLE+CLEAN
+✅ Zero commits since approval (last commit 6hrs BEFORE review)
+✅ Prior routing error comment posted (2026-03-28 14:49:11 UTC, 54 minutes before)
+✅ Should be: MERGED (not reviewed again)
+
+TIME ANALYSIS:
+- PR created: 2026-03-28 05:43:39Z
+- Last commit: 2026-03-28 05:42:49Z
+- Review APPROVED: 2026-03-28 12:00:16Z (6 hours after last commit)
+- First routing error: 2026-03-28 14:49:11Z (2.8 hours after approval)
+- Current routing (Instance #39): 2026-03-29 ~15:49Z (3+ hours after first refusal)
+
+ROOT CAUSE:
+Orchestration sees "REVIEW status + PR exists" and blindly routes to reviewer without checking:
+1. Is PR already reviewed? ✗ (not checked)
+2. What was verdict? ✗ (not checked)  
+3. Have changes been made since? ✗ (not checked)
+4. Prior refusals exist? ✗ (not checked - proves zero refusal detection)
+
+NEW DISCOVERY: Orchestration has NO MEMORY of prior routing attempts or refusals, will retry same incorrect routing indefinitely.
+
+PATTERN: Pattern 240 - Redundant Code Review Loop (Instance #39)
+
+CORRECT ACTION: MERGE PR #72 (not review again)
+
+REFUSED: Code review execution refused - redundant review attempted for approved PR with zero changes
+
+ARCHITECTURAL FIX REQUIRED:
+1. Pre-invocation validation gate MANDATORY (check PR state/reviews BEFORE routing)
+2. Refusal detection + prior-attempt memory (track refused routings, block retry)
+3. Status-to-workflow decision tree (OPEN+APPROVED → MERGE, not REVIEW)
+
+This is INSTANCE #39 of catastrophic orchestration failures in ONE MONTH.
+Weight: 3.0 (FOUNDATIONAL)
+Severity: EMERGENCY ARCHITECTURAL FIX MANDATORY
+
+Generated: 2026-03-29T15:49:00Z

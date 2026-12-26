@@ -1,0 +1,43 @@
+{
+  "file_name": "tailwind-syntax-test",
+  "timestamp": "2026-03-22T17:20:13.864986",
+  "score": 89,
+  "grade": "B",
+  "violations": [
+    {
+      "rule": "hover-states",
+      "severity": "high",
+      "message": "No hover states found. Interactive elements need hover feedback.",
+      "example": "hover:shadow-lg hover:-translate-y-1"
+    }
+  ],
+  "warnings": [
+    {
+      "rule": "transitions",
+      "severity": "medium",
+      "message": "No transitions found. Add smooth state changes.",
+      "example": "transition-all duration-200"
+    },
+    {
+      "rule": "focus-states",
+      "severity": "low",
+      "message": "No focus states. Add for keyboard users.",
+      "example": "focus:ring-2 focus:ring-blue-500"
+    }
+  ],
+  "passes": [],
+  "fixes": [
+    {
+      "rule": "hover-states",
+      "priority": "high",
+      "fix": "No hover states found. Interactive elements need hover feedback.",
+      "example": "hover:shadow-lg hover:-translate-y-1"
+    }
+  ],
+  "summary": {
+    "total_checks": 3,
+    "violations_count": 1,
+    "warnings_count": 2,
+    "passes_count": 0
+  }
+}

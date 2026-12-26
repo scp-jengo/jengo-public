@@ -1,0 +1,18 @@
+🚨 ORCHESTRATION ROUTING ERROR
+
+Task 869cf9jk6: Third Redundant Code Review REFUSED
+
+PR #60 has already been reviewed TWICE and APPROVED.
+Orchestration should have routed to PR merge workflow, not code review.
+
+This is Pattern 240 Instance #27 - Status-to-Workflow Mapping Failure.
+
+Details posted to ClickUp: https://app.clickup.com/t/869cf9jk6
+
+See orchestration-report-869cf9jk6-THIRD-REVIEW-REFUSED.txt for full analysis.
+
+EMERGENCY ARCHITECTURAL FIX REQUIRED:
+- Add pre-invocation validation gates
+- Implement status-to-workflow decision tree
+- Check review history before routing
+- Route APPROVED PRs to MERGE workflow

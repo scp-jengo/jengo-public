@@ -1,0 +1,40 @@
+{
+  "file_name": "Dark theme landing page for AI platform-final",
+  "timestamp": "2026-03-22T17:02:59.708321",
+  "score": 98,
+  "grade": "A",
+  "violations": [],
+  "warnings": [
+    {
+      "rule": "focus-states",
+      "severity": "low",
+      "message": "No focus states. Add for keyboard users.",
+      "example": "focus:ring-2 focus:ring-blue-500"
+    }
+  ],
+  "passes": [
+    {
+      "rule": "hover-states",
+      "message": "Hover states present"
+    },
+    {
+      "rule": "transitions",
+      "message": "Transitions used"
+    },
+    {
+      "rule": "animation-performance",
+      "message": "GPU-accelerated animations"
+    },
+    {
+      "rule": "animation-duration",
+      "message": "Good duration: ~260ms"
+    }
+  ],
+  "fixes": [],
+  "summary": {
+    "total_checks": 5,
+    "violations_count": 0,
+    "warnings_count": 1,
+    "passes_count": 4
+  }
+}

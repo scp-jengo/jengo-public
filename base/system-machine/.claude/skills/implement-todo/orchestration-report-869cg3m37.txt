@@ -1,0 +1,102 @@
+================================================================================
+ORCHESTRATION REPORT: Task 869cg3m37
+Pattern 240 Instance #15 - Status-to-Workflow Mapping Failure
+================================================================================
+
+Task Details:
+- Task ID: 869cg3m37
+- Title: NuGet Publishing: Infrastructure & CI/CD Setup
+- Status: TODO
+- URL: https://app.clickup.com/t/869cg3m37
+
+Routing Decision:
+- Orchestration: Detected TODO status → routed to /implement-todo
+- Actual State: PR #295 OPEN with FAILING CI checks
+
+Evidence Chain (6/6 checks):
+
+✅ 1. Work Exists
+   - Commit: a6b11244 "[Task #869cg3m37] NuGet Publishing: Infrastructure & CI/CD improvements"
+   - PR: #295 (https://github.com/owner/Hazina/pull/295)
+   - Status: OPEN
+
+✅ 2. PR State
+   - Mergeable: YES (MERGEABLE)
+   - Review Decision: None (no reviews yet)
+   - CI Status: FAILING (3 failed, 2 cancelled, 1 skipped, 1 neutral)
+
+✅ 3. Implementation Quality
+   - Comprehensive PR body with changes documented
+   - Quality gates added (removed continue-on-error from tests)
+   - Security scanning added (Trivy)
+   - Package catalog verified (docs/packages.md)
+   - GitVersion configuration verified
+
+✅ 4. Failed CI Checks
+   - Build and Test: FAILURE
+   - CodeQL Security Analysis: FAILURE
+   - Code Quality Analysis: FAILURE (multiple runs)
+   - Build Documentation: FAILURE
+
+✅ 5. PR Linked to Task
+   - PR body contains: "Resolves: https://app.clickup.com/t/869cg3m37"
+
+✅ 6. Ready for Next Action
+   - NOT ready for code review (CI failing)
+   - NOT ready for merge (CI must pass)
+   - Needs: FIX CI FAILURES
+
+Pattern 240 Violation:
+----------------------
+Orchestration routing logic:
+  Task.Status == "TODO" → /implement-todo
+
+Correct routing logic should be:
+  1. Check if PR exists for task
+  2. If PR.State == OPEN:
+     - If PR.CI == FAILING → /fix-ci-failures
+     - If PR.CI == PASSING && PR.State == CONFLICTING → /resolve-conflicts
+     - If PR.CI == PASSING && PR.State == MERGEABLE → /clickup-reviewer
+  3. If PR.State == MERGED:
+     - Move task to TESTING
+  4. If NO PR exists:
+     - If Task.Status == TODO → /implement-todo
+
+Instance Details:
+----------------
+- This is Instance #15 of Pattern 240 (14 prior instances documented)
+- Pattern: Orchestration routes on ClickUp status alone, ignores GitHub state
+- Root Cause: No pre-invocation validation gate
+- Impact: Wrong skill invoked, wasted agent time, user confusion
+
+Correct Action:
+--------------
+Task 869cg3m37 should be routed to:
+  Skill: /fix-ci-failures (or manual investigation)
+  Reason: PR #295 exists but CI is failing
+  Next Step: Fix failing tests/build, get CI passing, THEN code review
+
+Current State:
+-------------
+- Task: TODO status (incorrect - should be REVIEW or BLOCKED)
+- PR: Open with failing CI
+- Worktree: Unknown (need to check if agent-XXX branch exists)
+- Recommendation:
+  1. Investigate CI failures
+  2. Fix issues
+  3. Push fixes to PR branch
+  4. Wait for CI to pass
+  5. Move task to REVIEW
+  6. Route to /clickup-reviewer
+
+================================================================================
+Pattern 240 Documentation Required:
+- Add to autonomous-orchestration-violation-869cg3m37-2026-03-28.md
+- Update instance count: 14 → 15
+- Document routing failure pattern
+- Recommend pre-invocation validation gate MANDATORY
+================================================================================
+
+Generated: 2026-03-28 (autonomous orchestration mode)
+Agent: Jengo (Claude Code)
+Skill: implement-todo (Pattern 240 detection active)

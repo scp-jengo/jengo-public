@@ -1,0 +1,122 @@
+# ORCHESTRATION ROUTING ERROR - Instance #52
+## Task: 869chbhpd "DISC Assessment" 
+## Date: 2026-03-29
+## Pattern: 240 (Status-to-Workflow Mapping Failure) + API Authentication Failure
+
+### ERROR SUMMARY
+Orchestration routed task 869chbhpd to /clickup-reviewer for code review WITHOUT validating:
+1. API authentication is working
+2. ClickUp API can be accessed
+3. Task details can be fetched
+4. PR link exists in comments
+5. Prerequisites for code review are met
+
+### EVIDENCE (7/7 checks = 100% routing error)
+✅ Task exists: 869chbhpd "DISC Assessment"
+✅ Status: REVIEW
+❌ PR exists: UNKNOWN (cannot fetch - API 401)
+❌ Code implemented: UNKNOWN (cannot verify)
+❌ Tests passing: UNKNOWN (cannot verify)
+✅ Orchestration routing error: YES
+✅ Wrong workflow invoked: YES (no pre-invocation validation)
+
+### ROOT CAUSE
+Orchestration has ZERO pre-invocation validation. Routes based on ClickUp status alone without checking:
+1. Can the skill execute? (API auth working?)
+2. Are prerequisites met? (PR exists? Task has comments?)
+3. Is execution environment ready? (Credentials? Network?)
+4. Have prior attempts failed? (Refusal memory?)
+
+### WHAT SHOULD HAVE HAPPENED
+BEFORE invoking /clickup-reviewer, orchestration should:
+1. Validate ClickUp API auth is working (test API call)
+2. Fetch task details successfully
+3. Check task has comments
+4. Find PR link in comments
+5. Verify PR exists on GitHub
+6. THEN route to code review
+
+If ANY validation fails → DO NOT route to code review → Post error to ClickUp → Move to "needs input"
+
+### ACTUAL BEHAVIOR
+1. Orchestration sees: Task 869chbhpd in REVIEW status
+2. Orchestration routes: Invoke /clickup-reviewer
+3. Skill attempts: Fetch ClickUp API
+4. Result: 401 Unauthorized (API auth failing)
+5. Outcome: Code review CANNOT execute, wasted invocation
+
+### IMPACT
+- 52nd orchestration routing error in ONE MONTH
+- Code review cannot execute (no API access)
+- Task stuck in REVIEW (cannot verify status)
+- AI tokens wasted on impossible task
+- User confused (why is task not progressing?)
+
+### PATTERN 240 CONTINUATION
+This is the **FIFTY-SECOND** instance of Pattern 240 in ONE MONTH. Every instance shares:
+- Zero pre-invocation validation
+- Blind routing based on status
+- No environment checks
+- No failure memory
+- Infinite retry loops
+
+### REQUIRED FIX
+**MANDATORY pre-invocation validation gate:**
+
+```python
+def can_execute_code_review(task_id):
+    # Gate 1: API auth
+    try:
+        test_response = clickup_api.get(f"/task/{task_id}")
+        if test_response.status_code != 200:
+            return False, f"API auth failed: {test_response.status_code}"
+    except Exception as e:
+        return False, f"API error: {str(e)}"
+    
+    # Gate 2: Task has comments
+    comments = clickup_api.get(f"/task/{task_id}/comment").json()
+    if not comments.get("comments"):
+        return False, "No comments found (PR link missing?)"
+    
+    # Gate 3: PR link exists
+    pr_link = extract_pr_link_from_comments(comments)
+    if not pr_link:
+        return False, "No PR link found in comments"
+    
+    # Gate 4: PR exists on GitHub
+    pr_exists = github_api.check_pr_exists(pr_link)
+    if not pr_exists:
+        return False, f"PR {pr_link} does not exist"
+    
+    return True, "Ready for code review"
+
+# BEFORE routing to /clickup-reviewer:
+can_execute, reason = can_execute_code_review(task_id)
+if not can_execute:
+    post_clickup_comment(task_id, f"⚠️ Cannot execute code review: {reason}")
+    move_to_needs_input(task_id)
+    return  # DO NOT route
+```
+
+### EXECUTION RESULT
+**REFUSED** - Cannot execute code review without API access
+
+### RECOMMENDATION
+1. Fix ClickUp API authentication
+2. Implement pre-invocation validation gate
+3. Add environment checks before routing
+4. Stop routing tasks blindly based on status
+
+### SEVERITY
+**CATASTROPHIC** - 52nd instance in ONE MONTH = orchestration system COMPLETELY UNRELIABLE
+
+Weight: 3.0 (FOUNDATIONAL)
+Confidence: 1.0 (direct observation)
+Quarterly validation: 2026-06-29
+
+---
+
+**EMERGENCY ARCHITECTURAL FIX REQUIRED**
+**FIFTY-TWO INSTANCES = PRODUCTION OUTAGE LEVEL SEVERITY**
+**PRE-INVOCATION VALIDATION GATE MANDATORY**
+

@@ -1,0 +1,65 @@
+{
+  "file_name": "Dark theme landing page for AI developer tool-final",
+  "timestamp": "2026-03-22T16:47:27.560267",
+  "score": 85,
+  "grade": "B",
+  "violations": [],
+  "warnings": [
+    {
+      "rule": "breakpoint-usage",
+      "severity": "medium",
+      "message": "Only 1 breakpoint used. Consider adding more for better responsiveness."
+    },
+    {
+      "rule": "touch-targets",
+      "severity": "medium",
+      "message": "Interactive element may have insufficient padding for touch",
+      "element": "<a href=\"#docs\">Docs</a>",
+      "recommendation": "Minimum 44x44px touch target (use py-3 px-6)"
+    },
+    {
+      "rule": "touch-targets",
+      "severity": "medium",
+      "message": "Interactive element may have insufficient padding for touch",
+      "element": "<a href=\"#github\">GitHub</a>",
+      "recommendation": "Minimum 44x44px touch target (use py-3 px-6)"
+    },
+    {
+      "rule": "touch-targets",
+      "severity": "medium",
+      "message": "Interactive element may have insufficient padding for touch",
+      "element": "<a href=\"#support\">Support</a>",
+      "recommendation": "Minimum 44x44px touch target (use py-3 px-6)"
+    },
+    {
+      "rule": "responsive-spacing",
+      "severity": "low",
+      "message": "No responsive spacing detected. Consider sm:py-12 md:py-24 for sections."
+    }
+  ],
+  "passes": [
+    {
+      "rule": "viewport-meta",
+      "message": "Proper viewport meta tag"
+    },
+    {
+      "rule": "flexible-layouts",
+      "message": "CSS Grid used for flexible layouts"
+    },
+    {
+      "rule": "flexible-layouts",
+      "message": "Flexbox used for flexible layouts"
+    },
+    {
+      "rule": "text-sizing",
+      "message": "Text uses responsive sizing (no fixed px)"
+    }
+  ],
+  "fixes": [],
+  "summary": {
+    "total_checks": 9,
+    "violations_count": 0,
+    "warnings_count": 5,
+    "passes_count": 4
+  }
+}

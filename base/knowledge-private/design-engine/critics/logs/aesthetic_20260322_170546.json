@@ -1,0 +1,38 @@
+{
+  "file_name": "Dark theme landing page for AI platform-cycle1-variant4",
+  "timestamp": "2026-03-22T17:05:46.974373",
+  "score": 99,
+  "grade": "A",
+  "violations": [],
+  "warnings": [
+    {
+      "rule": "depth-shadows",
+      "severity": "low",
+      "message": "Only one shadow level. Use multiple (sm, md, lg) for depth hierarchy."
+    }
+  ],
+  "passes": [
+    {
+      "rule": "visual-polish",
+      "message": "Rounded corners + shadows for depth"
+    },
+    {
+      "rule": "micro-interactions",
+      "message": "Hover micro-interactions present"
+    },
+    {
+      "rule": "color-harmony",
+      "message": "Gradients used for modern aesthetic"
+    },
+    {
+      "rule": "white-space",
+      "message": "Good use of spacing/padding"
+    }
+  ],
+  "fixes": [],
+  "summary": {
+    "violations_count": 0,
+    "warnings_count": 1,
+    "passes_count": 4
+  }
+}

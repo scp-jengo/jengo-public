@@ -1,0 +1,139 @@
+@page {
+  size: A5;
+  margin: 18mm 16mm 20mm 16mm;
+  @bottom-center {
+    content: counter(page);
+    font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+    font-size: 9pt;
+    color: #666;
+  }
+}
+
+@page :first {
+  @bottom-center { content: ""; }
+}
+
+body {
+  font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  font-size: 10pt;
+  line-height: 1.45;
+  color: #1a1a1a;
+  text-align: justify;
+  hyphens: auto;
+}
+
+h1 {
+  font-size: 24pt;
+  font-weight: normal;
+  letter-spacing: 0.02em;
+  text-align: center;
+  margin-top: 4em;
+  margin-bottom: 0.5em;
+  page-break-before: always;
+  page-break-after: avoid;
+}
+
+h1:first-of-type {
+  page-break-before: avoid;
+}
+
+h2 {
+  font-size: 14pt;
+  font-weight: normal;
+  letter-spacing: 0.01em;
+  margin-top: 2.5em;
+  margin-bottom: 0.8em;
+  page-break-after: avoid;
+  page-break-before: auto;
+}
+
+h3 {
+  font-size: 11pt;
+  font-weight: bold;
+  margin-top: 1.6em;
+  margin-bottom: 0.4em;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-size: 10pt;
+  font-weight: bold;
+  font-style: italic;
+  margin-top: 1.2em;
+  margin-bottom: 0.3em;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 0.6em 0;
+  text-indent: 0;
+  orphans: 2;
+  widows: 2;
+}
+
+p + p {
+  text-indent: 1.2em;
+  margin-top: 0;
+}
+
+hr {
+  border: none;
+  text-align: center;
+  margin: 1.5em 0;
+}
+
+hr:after {
+  content: "* * *";
+  letter-spacing: 0.5em;
+  color: #888;
+}
+
+em, i {
+  font-style: italic;
+}
+
+strong, b {
+  font-weight: bold;
+}
+
+blockquote {
+  margin: 1em 1.5em;
+  font-style: italic;
+  color: #444;
+  border-left: 2px solid #888;
+  padding-left: 1em;
+}
+
+table {
+  border-collapse: collapse;
+  margin: 1em auto;
+  font-size: 9pt;
+}
+
+th, td {
+  padding: 4px 8px;
+  border-bottom: 1px solid #aaa;
+  text-align: left;
+}
+
+th {
+  font-weight: bold;
+  border-bottom: 2px solid #444;
+}
+
+ul, ol {
+  margin: 0.4em 0;
+  padding-left: 1.5em;
+}
+
+li {
+  margin: 0.2em 0;
+}
+
+code {
+  font-family: Consolas, Monaco, monospace;
+  font-size: 9pt;
+  background: #f0f0f0;
+  padding: 1px 3px;
+  border-radius: 2px;
+}

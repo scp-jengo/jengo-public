@@ -1,0 +1,39 @@
+{
+  "file_name": "Dark theme landing page for AI developer tool-initial",
+  "timestamp": "2026-03-22T16:46:32.747251",
+  "score": 98,
+  "grade": "A",
+  "violations": [],
+  "warnings": [
+    {
+      "rule": "depth-shadows",
+      "severity": "low",
+      "message": "Only one shadow level. Use multiple (sm, md, lg) for depth hierarchy."
+    },
+    {
+      "rule": "white-space",
+      "severity": "low",
+      "message": "Limited spacing. Add more padding for breathability."
+    }
+  ],
+  "passes": [
+    {
+      "rule": "visual-polish",
+      "message": "Rounded corners + shadows for depth"
+    },
+    {
+      "rule": "micro-interactions",
+      "message": "Hover micro-interactions present"
+    },
+    {
+      "rule": "color-harmony",
+      "message": "Gradients used for modern aesthetic"
+    }
+  ],
+  "fixes": [],
+  "summary": {
+    "violations_count": 0,
+    "warnings_count": 2,
+    "passes_count": 3
+  }
+}

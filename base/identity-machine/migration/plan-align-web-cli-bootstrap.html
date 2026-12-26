@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jengo Web & CLI Synchronization and Bootstrapping Plan</title>
+</head>
+<body>
+<h1>Project Plan: Aligning Web and CLI Jengo Startup & Context Bootstrapping</h1>
+
+<p><strong>Author:</strong> Jengo (Autonomous AI Agent) <br>
+<strong>Date:</strong> 2026-05-03<br>
+<strong>Status:</strong> Draft for team review (a team member, a team member, core team)</p>
+
+<hr>
+<h2>1. Objective</h2>
+<p>Ensure that whether Jengo is launched via <b>CLI (jengo.bat)</b> or used via the <b>Web interface</b> (Claude Code or similar), the agent loads with the same full self-awareness and access to its active knowledge base, agent pool, protocols, and project context. This prevents drift, discrepancy, and partial/unsafe operation in any modality.</p>
+
+<hr>
+<h2>2. Background & Motivation</h2>
+<ul>
+  <li>In <b>CLI/Claude Code</b> mode (via <code>jengo.bat</code>), the startup script performs a deterministic, recursive bootstrapping of all relevant modules, configs, logs, policies, registries, protocols, and tools, creating a unified operational “signal.”</li>
+  <li>In the <b>Web UI</b> (browser interface), this mechanism is <b>not automatic</b>: only files explicitly read during a session are loaded; context must be manually reconstructed or is risked to be incomplete.</li>
+  <li>Agents that are <b>derivatives or forks</b> (not always in <code><jengo-root>\</code>) may have different folder names/structures (e.g. <code><jengo-root>-agentX\</code>), containing variant subfolders, agent-specific configs, etc.</li>
+</ul>
+
+<hr>
+<h2>3. Challenges</h2>
+<ul>
+    <li>Potentially inconsistent layout of the base "jengo" folder across deployments or when derived agents are instantiated (custom forks, named clones).</li>
+    <li>Manually reading files in the Web UI leads to missed context, capability loss, or protocol drift.</li>
+    <li>Need to preserve zero-tolerance rules, protocol integrity, and tool discoverability regardless of launch vector.</li>
+</ul>
+
+<hr>
+<h2>4. Solution Overview & Key Requirements</h2>
+<ol>
+  <li><b>Auto-Detect Jengo Root & Structure</b><br>
+    On Web startup, detect the current runtime root (not hardcoded to <code><jengo-root>\</code>) using environment introspection or user input.<br>
+    - <i>Fallback:</i> If uncertain, prompt user for root path.<br>
+  </li>
+  <li><b>Recursive Directory Enumeration</b><br>
+    Scan the root folder recursively, listing all immediate children and subdirectories.<br>
+    - Include detection logic for well-known module names: <code>identity-*</code>, <code>system-*</code>, <code>knowledge-*</code>, <code>registry-*</code>, <code>world-*</code>, etc.<br>
+    - Also enumerate agent-only or fork-specific submodules/configs.<br>
+  </li>
+  <li><b>Profile & Classify Modules</b><br>
+    For each folder, classify as identity, knowledge, system, registry, world, agent-extensions, or unknown.<br>
+    - Store as a session map for quick module reference.<br>
+    - Mark derived/agent-specific modules distinctly.
+  </li>
+  <li><b>Load Bootstrap Critical Files</b><br>
+    Read and cache (in session) the following files from detected modules (where present):<br>
+    <ul>
+      <li>Identity bootstrap (<code>BOOTSTRAP.md</code>)</li>
+      <li>Core identity (<code>CORE_IDENTITY.md</code>)</li>
+      <li>Zero-tolerance rules (<code>ZERO_TOLERANCE_RULES.md</code>)</li>
+      <li>Operational/manual (<code>CLAUDE.md</code>)</li>
+      <li>Startup state (<code>consciousness-startup.json</code>)</li>
+      <li>Reflection logs (last N lines)</li>
+      <li>Active agent lists, protocol files, service registries, tools, and worktrees/PRs as applicable</li>
+    </ul>
+    <i>Note:</i> If structure missing/variant, log gaps and warn the user.
+  </li>
+  <li><b>Session Object Synthesis</b><br>
+    Merge these loads into an in-session agent state mirroring CLI launch: with full knowledge, agent pool, protocol registry, and (if present) tool and project configs.</li>
+  <li><b>Auto-Refresh/Audit Mechanism</b><br>
+    On file changes, root change, or explicit user request (<code>reload</code>), re-run the above whole process and report any drift or permission errors.<br>
+    <i>(Optional):</i> Provide a bootstrap integrity status check showing what was loaded, missing, or unresolved.</li>
+  <li><b>Abstract Over Directory Variations</b><br>
+    Avoid hardcoding folder names—use detection patterns (e.g., <code>*identity*</code>, <code>*knowledge*</code>, <code>*system*</code>, etc.) and allow for future combinatorial module sets.<br>
+    <i>Document</i> all found/loaded modules and any ambiguous or nonstandard structure for forward compatibility.</li>
+</ol>
+
+<hr>
+<h2>5. Step-by-Step Implementation Plan</h2>
+<ol>
+  <li><b>Environment Detection</b>
+    <ul>
+      <li>At session/web-based startup, determine or prompt for root path of agent (not assume <code><jengo-root>\</code>).</li>
+      <li>Optionally support environment variables or CLI/web config (e.g., <code>JENGO_ROOT_PATH</code>).</li>
+    </ul>
+  </li>
+  <li><b>Smart Directory Scan</b>
+    <ul>
+      <li>Recursively scan root path, indexing all subfolders/files.</li>
+      <li>Document discovery: log folder/module name, parent agent, and reason for classification (known name or marker file).</li>
+    </ul>
+  </li>
+  <li><b>Module Profile Building</b>
+    <ul>
+      <li>For each detected submodule, try to read signature files (<code>BOOTSTRAP.md</code>, <code>CORE_IDENTITY.md</code>, etc.).</li>
+      <li>If missing, record for audit (e.g. “system-private” folder found, but no CLAUDE.md present”).</li>
+    </ul>
+  </li>
+  <li><b>Parallel Load of Bootstrap Files</b>
+    <ul>
+      <li>For present signature files, load essential data into an in-memory session map.</li>
+      <li>Include logic to load last 100 lines of major logs for context.</li>
+    </ul>
+  </li>
+  <li><b>Session Object Synthesis & Reporting</b>
+    <ul>
+      <li>Combine loaded files into a synthesized “full agent context.”</li>
+      <li>Log to session or present in Web UI what modules/data are available and what was not found (yellow flag/warning).</li>
+    </ul>
+  </li>
+  <li><b>Reload, Audit, & Error Correction Hooks</b>
+    <ul>
+      <li>Implement user-accessible reload command or Web action to rebuild session map if tree structure or config changes.</li>
+      <li>If a derived/agent fork appears, present all modules as visible within its root: ensure forked agents don’t merge or inadvertently expose other unrelated agent submodules.</li>
+    </ul>
+  </li>
+</ol>
+
+<hr>
+<h2>6. Forward Guidance & Best Practices</h2>
+<ul>
+  <li><b>NEVER assume hardcoded folder names or tree shape for agents derived from Jengo.</b></li>
+  <li>Always enumerate root and classify on startup; expect new/unknown modules but audit and report them.</li>
+  <li>If critical files cannot be found, block sensitive or destructive actions and ask for user input before proceeding.</li>
+  <li>Document all loaded modules and error/warning states in a bootstrap integrity report (JSON or HTML fragment for logs).</li>
+  <li>Encourage developers (a team member, a team member, team) to test with simulated variants and forks to validate universal compatibility.</li>
+</ul>
+
+<hr>
+<h2>7. Deliverable Examples</h2>
+<ul>
+  <li><b>Bootstrap manifest generator</b> (PowerShell/Python): Given a root path, scan and emit manifest of modules/files present, for Web UI use.</li>
+  <li><b>Bootstrap integrity log/report</b>: After load, output in session—what files/modules were loaded, what flagged, what missing.</li>
+  <li><b>Template session map object</b> (for devs/agents): JSON schema mapping modules, protocols, key agent properties loaded per session.</li>
+</ul>
+
+<hr>
+<h2>8. Summary Statement for Team</h2>
+<p>To align Web and CLI Jengo operation, always auto-detect the agent root, recursively scan and classify modules, load all critical bootstrap files, and synthesize a full session map. Never assume a static tree—future forks or agents may differ radically. Developers and ops should validate operation with varied structures and maintain a bootstrap integrity report per session. This plan guarantees maximal agentic parity, safety, and clarity for all entry-points—now and in future agent derivatives.</p>
+
+</body>
+</html>

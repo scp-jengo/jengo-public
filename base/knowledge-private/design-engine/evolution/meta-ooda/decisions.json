@@ -1,0 +1,452 @@
+[
+  {
+    "generation": 1,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.2,
+    "new_value": 0.30000000000000004,
+    "reasoning": "High score (85) but low diversity (0.08). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 2,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.30000000000000004,
+    "new_value": 0.4,
+    "reasoning": "High score (85) but low diversity (0.08). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 3,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (85) but low diversity (0.07). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 4,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (85) but low diversity (0.09). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 5,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (85) but low diversity (0.12). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 6,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (85) but low diversity (0.12). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 7,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (85) but low diversity (0.09). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 8,
+    "trigger": "plateau",
+    "action": "increase_mutation",
+    "old_value": 0.15,
+    "new_value": 0.22499999999999998,
+    "reasoning": "Plateau detected (7 generations). Increasing mutation to explore.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 9,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (85) but low diversity (0.05). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 10,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (87) but low diversity (0.02). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 11,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (87) but low diversity (0.02). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 12,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (87) but low diversity (0.01). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 13,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (87) but low diversity (0.02). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 14,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (87) but low diversity (0.02). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 15,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (87) but low diversity (0.01). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 16,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (87) but low diversity (0.03). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 17,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (87) but low diversity (0.02). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 18,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (87) but low diversity (0.02). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 19,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (87) but low diversity (0.01). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 20,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (88) but low diversity (0.01). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 21,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (88) but low diversity (0.01). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 22,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (88) but low diversity (0.01). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 23,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (88) but low diversity (0.01). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 24,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (88) but low diversity (0.01). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 25,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (88) but low diversity (0.01). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 26,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (88) but low diversity (0.01). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 27,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (88) but low diversity (0.01). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 28,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (88) but low diversity (0.01). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 29,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (88) but low diversity (0.01). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 30,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (90) but low diversity (0.07). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 31,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (90) but low diversity (0.07). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 32,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (90) but low diversity (0.06). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.147634"
+  },
+  {
+    "generation": 33,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (90) but low diversity (0.05). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.148633"
+  },
+  {
+    "generation": 34,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (90) but low diversity (0.05). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.148633"
+  },
+  {
+    "generation": 35,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (90) but low diversity (0.06). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.148633"
+  },
+  {
+    "generation": 36,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (90) but low diversity (0.06). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.148633"
+  },
+  {
+    "generation": 37,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (90) but low diversity (0.05). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.148633"
+  },
+  {
+    "generation": 38,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (90) but low diversity (0.06). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.148633"
+  },
+  {
+    "generation": 39,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (90) but low diversity (0.06). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.148633"
+  },
+  {
+    "generation": 40,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (91) but low diversity (0.02). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.148633"
+  },
+  {
+    "generation": 41,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (91) but low diversity (0.02). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.148633"
+  },
+  {
+    "generation": 42,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (91) but low diversity (0.02). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.148633"
+  },
+  {
+    "generation": 43,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (91) but low diversity (0.02). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.148633"
+  },
+  {
+    "generation": 44,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (91) but low diversity (0.02). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.148633"
+  },
+  {
+    "generation": 45,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (91) but low diversity (0.01). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.148633"
+  },
+  {
+    "generation": 46,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (91) but low diversity (0.02). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.148633"
+  },
+  {
+    "generation": 47,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (91) but low diversity (0.02). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.148633"
+  },
+  {
+    "generation": 48,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (91) but low diversity (0.02). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.148633"
+  },
+  {
+    "generation": 49,
+    "trigger": "premature_convergence",
+    "action": "decrease_selection_pressure",
+    "old_value": 0.4,
+    "new_value": 0.4,
+    "reasoning": "High score (91) but low diversity (0.01). Keeping more individuals.",
+    "timestamp": "2026-03-22T14:30:05.148633"
+  },
+  {
+    "generation": 50,
+    "trigger": "stagnation",
+    "action": "increase_mutation",
+    "old_value": 0.22499999999999998,
+    "new_value": 0.44999999999999996,
+    "reasoning": "No improvement for 10 generations. Doubling mutation to escape local optimum.",
+    "timestamp": "2026-03-22T14:30:05.148633"
+  }
+]

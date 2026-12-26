@@ -1,0 +1,149 @@
+{
+  "palettes": {
+    "saas-modern": {
+      "primary": {
+        "50": "#f0f9ff",
+        "100": "#e0f2fe",
+        "200": "#bae6fd",
+        "300": "#7dd3fc",
+        "400": "#38bdf8",
+        "500": "#0ea5e9",
+        "600": "#0284c7",
+        "700": "#0369a1",
+        "800": "#075985",
+        "900": "#0c4a6e"
+      },
+      "accent": {
+        "50": "#faf5ff",
+        "100": "#f3e8ff",
+        "200": "#e9d5ff",
+        "300": "#d8b4fe",
+        "400": "#c084fc",
+        "500": "#a855f7",
+        "600": "#9333ea",
+        "700": "#7e22ce",
+        "800": "#6b21a8",
+        "900": "#581c87"
+      },
+      "neutral": {
+        "50": "#fafafa",
+        "100": "#f4f4f5",
+        "200": "#e4e4e7",
+        "300": "#d4d4d8",
+        "400": "#a1a1aa",
+        "500": "#71717a",
+        "600": "#52525b",
+        "700": "#3f3f46",
+        "800": "#27272a",
+        "900": "#18181b"
+      },
+      "success": "#10b981",
+      "warning": "#f59e0b",
+      "error": "#ef4444"
+    },
+    "fintech": {
+      "primary": {
+        "500": "#2563eb",
+        "600": "#1d4ed8",
+        "700": "#1e40af"
+      },
+      "accent": {
+        "500": "#06b6d4",
+        "600": "#0891b2"
+      }
+    },
+    "ecommerce": {
+      "primary": {
+        "500": "#ec4899",
+        "600": "#db2777"
+      },
+      "accent": {
+        "500": "#f97316",
+        "600": "#ea580c"
+      }
+    },
+    "dark-mode": {
+      "primary": {
+        "50": "#1e3a8a",
+        "100": "#1e40af",
+        "200": "#1d4ed8",
+        "300": "#2563eb",
+        "400": "#3b82f6",
+        "500": "#60a5fa",
+        "600": "#93c5fd",
+        "700": "#bfdbfe",
+        "800": "#dbeafe",
+        "900": "#eff6ff"
+      },
+      "accent": {
+        "50": "#581c87",
+        "100": "#6b21a8",
+        "200": "#7e22ce",
+        "300": "#9333ea",
+        "400": "#a855f7",
+        "500": "#c084fc",
+        "600": "#d8b4fe",
+        "700": "#e9d5ff",
+        "800": "#f3e8ff",
+        "900": "#faf5ff"
+      },
+      "neutral": {
+        "50": "#18181b",
+        "100": "#27272a",
+        "200": "#3f3f46",
+        "300": "#52525b",
+        "400": "#71717a",
+        "500": "#a1a1aa",
+        "600": "#d4d4d8",
+        "700": "#e4e4e7",
+        "800": "#f4f4f5",
+        "900": "#fafafa"
+      },
+      "background": {
+        "primary": "#0a0a0a",
+        "secondary": "#18181b",
+        "tertiary": "#27272a",
+        "elevated": "#3f3f46"
+      },
+      "text": {
+        "primary": "#fafafa",
+        "secondary": "#d4d4d8",
+        "tertiary": "#a1a1aa",
+        "muted": "#71717a"
+      },
+      "border": {
+        "subtle": "#27272a",
+        "default": "#3f3f46",
+        "strong": "#52525b"
+      },
+      "success": "#22c55e",
+      "warning": "#fbbf24",
+      "error": "#f87171",
+      "info": "#60a5fa"
+    }
+  },
+  "semantic": {
+    "background": {
+      "primary": "neutral-50",
+      "secondary": "neutral-100",
+      "tertiary": "neutral-200",
+      "dark": "neutral-900"
+    },
+    "text": {
+      "primary": "neutral-900",
+      "secondary": "neutral-600",
+      "tertiary": "neutral-500",
+      "inverse": "white"
+    },
+    "border": {
+      "light": "neutral-200",
+      "default": "neutral-300",
+      "dark": "neutral-400"
+    }
+  },
+  "gradients": {
+    "hero": "linear-gradient(135deg, primary-600 0%, accent-600 100%)",
+    "subtle": "linear-gradient(180deg, primary-50 0%, white 100%)",
+    "card": "linear-gradient(145deg, white 0%, neutral-50 100%)"
+  }
+}

@@ -1,0 +1,19 @@
+name: jengo-system-machine
+layer: system
+tier: machine
+version: 1.0.0
+description: 3-tier cognitive engine and machine-local tools and scripts
+
+permissions:
+  read: [jengo-system-private, jengo-system-public, jengo-identity-machine]
+  write: [self]
+  execute: [CLAUDE.md]
+
+dependencies:
+  required: [jengo-system-private]
+  optional: [jengo-system-public]
+
+scope: |
+  Contains the machine-specific cognitive engine: the CLAUDE.md that drives
+  this workstation's behavior, local tool configurations, and machine-specific
+  script adaptations. Rebuilt from system-private on each new machine.

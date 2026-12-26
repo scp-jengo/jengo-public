@@ -1,0 +1,42 @@
+# ORCHESTRATION ROUTING ERROR - Task 869cf9jk6
+
+**Pattern 240: Redundant Code Review Loop - Second Review Attempt**
+
+## Evidence
+Task 869cf9jk6 "Add Content Security Policy and security headers" routed to /clickup-reviewer for SECOND review despite:
+
+1. **PR #60 already reviewed:** Comment ID 90120204316030 (2026-03-28 12:54 UTC)
+2. **Verdict given:** APPROVED WITH CONDITIONS
+3. **Condition documented:** Branch 11 commits behind develop (must merge first)
+4. **Code quality:** EXCELLENT - all 7 security headers implemented correctly
+5. **Action required:** Developer must merge develop, then ready for final approval
+
+## Current State
+- **Status:** REVIEW (incorrect - should be FEEDBACK)
+- **PR State:** OPEN, 11 commits behind develop
+- **Commits since review:** 0 (last commit before review)
+- **Blocker:** Developer hasn't merged develop yet
+
+## Routing Error
+Orchestration sees "REVIEW status + PR exists" and routes to reviewer WITHOUT checking:
+1. Is PR already reviewed? ✅ YES - reviewed 2026-03-28
+2. What was the verdict? APPROVED WITH CONDITIONS
+3. Has blocker been resolved? ❌ NO - still 11 commits behind
+4. Should this route to FEEDBACK? ✅ YES - awaiting developer action
+
+## Correct Workflow
+```
+Current (wrong):  REVIEW → redundant review → ...
+Should be:        REVIEW → FEEDBACK → Developer merges → REVIEW → Merge → TESTING
+```
+
+## Recommendation
+- Move task to FEEDBACK status
+- Wait for developer to merge develop
+- Return to REVIEW once merge complete
+- Then perform final approval and merge
+
+---
+**Execution Refused:** Pattern 240 Prevention
+**Instance:** Second review attempt for this task
+**Report Saved:** .claude/skills/clickup-reviewer/reports/orchestration-routing-error-869cf9jk6.txt

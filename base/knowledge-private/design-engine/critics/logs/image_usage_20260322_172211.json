@@ -1,0 +1,82 @@
+{
+  "file_name": "Dark theme landing page for AI platform-gen12-v4",
+  "timestamp": "2026-03-22T17:22:11.970947",
+  "score": 43,
+  "grade": "F",
+  "image_quality_score": 30,
+  "violations": [
+    {
+      "rule": "image-presence",
+      "severity": "high",
+      "message": "Insufficient images (1). Minimum 3 required.",
+      "impact": "UI lacks visual richness"
+    },
+    {
+      "rule": "gradient-overlays",
+      "severity": "critical",
+      "message": "No gradient overlays found. MANDATORY for image backgrounds.",
+      "example": "background: linear-gradient(135deg, rgba(99, 102, 241, 0.85), rgba(168, 85, 247, 0.75))"
+    },
+    {
+      "rule": "alpha-transparency-quality",
+      "severity": "high",
+      "message": "No rgba alpha transparency found. MANDATORY for gradient overlays."
+    }
+  ],
+  "warnings": [
+    {
+      "rule": "glassmorphism",
+      "severity": "medium",
+      "message": "No glassmorphism detected. Consider adding backdrop-filter: blur(20px) with rgba backgrounds."
+    },
+    {
+      "rule": "texture-backgrounds",
+      "severity": "low",
+      "message": "Consider adding subtle image textures to cards (opacity: 0.03-0.06)"
+    },
+    {
+      "rule": "blend-modes",
+      "severity": "low",
+      "message": "Consider background-blend-mode: overlay for texture patterns"
+    }
+  ],
+  "passes": [
+    {
+      "rule": "hero-background-image",
+      "message": "Hero has background image"
+    },
+    {
+      "rule": "unsplash-usage",
+      "message": "Using Unsplash for high-quality images"
+    }
+  ],
+  "fixes": [
+    {
+      "rule": "image-presence",
+      "priority": "critical",
+      "fix": "Add images throughout UI - hero background, feature cards, testimonials",
+      "example": "background-image: url(\"https://images.unsplash.com/photo-1639322537228-f710d846310a\")",
+      "count": 1
+    },
+    {
+      "rule": "gradient-overlays",
+      "priority": "critical",
+      "fix": "Add gradient overlays to all image backgrounds",
+      "example": "linear-gradient(135deg, rgba(99,102,241,0.85) 0%, rgba(168,85,247,0.75) 100%)",
+      "count": 1
+    },
+    {
+      "rule": "alpha-transparency-quality",
+      "priority": "high",
+      "fix": "Adjust alpha transparency to proper ranges",
+      "example": "Hero overlays: 0.75-0.92, Glassmorphism: 0.15-0.3, Textures: 0.03-0.06",
+      "count": 1
+    }
+  ],
+  "summary": {
+    "total_checks": 8,
+    "violations_count": 3,
+    "warnings_count": 3,
+    "passes_count": 2
+  }
+}

@@ -1,0 +1,63 @@
+=== ORCHESTRATION ROUTING ERROR - INSTANCE #50 ===
+Task: 869cf93hd - Build user management for admin
+Date: 2026-03-29
+Severity: CATASTROPHIC
+Pattern: 240 (Status-to-Workflow Mapping Failure) - SIXTH Redundant Code Review
+
+DETECTION:
+Task routed to /clickup-reviewer for SIXTH code review despite:
+- PR #52 already reviewed FOUR TIMES (all APPROVED)
+- PR state: CONFLICTING (merge conflicts)
+- ZERO commits since last review (2 days ago)
+- ONE prior refusal documented (Instance #17, 7 hours ago)
+
+EVIDENCE VERIFICATION (7/7 checks):
+✅ Work exists: PR #52 created 2026-03-27 02:01:43Z
+✅ PR reviewed: 4 prior reviews (all APPROVED)
+✅ PR state: CONFLICTING (merge conflicts prevent merge)
+✅ Zero commits: Last commit 2 days ago
+✅ Prior refusal: Instance #17 (7 hours earlier)
+✅ Task status: REVIEW (incorrect - should be BLOCKED awaiting conflict resolution)
+✅ Correct action: Resolve conflicts, NOT sixth review
+
+ROOT CAUSE:
+Orchestration has ZERO MEMORY of:
+- Prior routing attempts (ignored 4 prior reviews + 1 refusal)
+- ClickUp comment history (didn't read prior refusal comment)
+- PR state (CONFLICTING vs MERGEABLE)
+- PR review history (ignored 4 APPROVED verdicts)
+- Commit timeline (ignored zero commits since last review)
+
+PATTERN 240: Orchestration routes on ClickUp status alone, has no:
+1. Pre-invocation validation (check PR state BEFORE routing)
+2. Prior-review detection (don't re-review approved PR)
+3. Refusal detection (don't retry after explicit error)
+4. Conflict-state awareness (CONFLICTING → conflict-resolution, not review)
+5. Status-to-workflow decision tree
+
+CORRECT WORKFLOW:
+Current: REVIEW + CONFLICTING → route to code review (WRONG)
+Correct: REVIEW + CONFLICTING → resolve conflicts → re-validate → THEN consider review if changes made
+
+REFUSAL REASON:
+Cannot perform sixth code review for PR already APPROVED 4 times with unresolved merge conflicts.
+PR needs conflict resolution, not another review.
+
+ACTION TAKEN:
+- Execution REFUSED
+- Routing error documented (Instance #50)
+- Will post comment to ClickUp explaining error
+
+INSTANCE COUNT: 50 routing errors in ONE MONTH
+SEVERITY: PRODUCTION OUTAGE LEVEL - System is completely unreliable
+
+EMERGENCY FIX REQUIRED:
+1. Pre-invocation validation gate (check PR state + reviews + refusals BEFORE routing)
+2. Status-to-workflow decision tree (CONFLICTING → conflict-resolution, not review)
+3. Refusal detection + exponential backoff (don't retry same error)
+4. Prior-attempt memory (track routing attempts per task)
+5. Orchestration shutdown until fixes deployed
+
+Weight: 3.0 (FOUNDATIONAL)
+Confidence: 1.0 (complete evidence)
+Quarterly validation: 2026-06-29

@@ -1,0 +1,72 @@
+ORCHESTRATION ROUTING ERROR - Instance #44
+===========================================
+
+Date: 2026-03-28
+Task: 869ck6640 "Suggestion Chips After AI Responses"
+PR: #915 (https://github.com/owner/client-manager/pull/915)
+Pattern: 240 (Status-to-Workflow Mapping Failure + Infinite Retry Loop)
+
+EVIDENCE
+--------
+✅ PR exists: #915
+✅ Already reviewed: 3 times (all CHANGES_REQUESTED 2026-03-26 to 2026-03-27)
+✅ Zero commits since: Last commit 2026-03-15 (13 DAYS AGO)
+✅ PR state: CONFLICTING (merge conflicts)
+✅ Scope creep: 202 files (vs isolated feature)
+✅ Prior routing error: Instance #38 posted 45 minutes before
+
+TIMELINE
+--------
+2026-03-15: Last commit
+2026-03-26: Review #1 CHANGES_REQUESTED
+2026-03-27: Review #2 CHANGES_REQUESTED
+2026-03-27: Review #3 CHANGES_REQUESTED
+2026-03-28 17:11 UTC: Instance #38 - Routing error documented
+2026-03-28 17:56 UTC: Instance #44 - RETRIED SAME ERROR (45-minute cycle)
+
+NEW DISCOVERY: INFINITE RETRY LOOPS
+-----------------------------------
+Orchestration has ZERO MEMORY of:
+- Prior routing attempts (ignored Instance #38)
+- Prior refusals (ignored explicit error 45 min ago)
+- ClickUp comment history (didn't read routing error)
+- PR review state (ignored 3 CHANGES_REQUESTED)
+- Commit timeline (ignored 13 days stale)
+- PR mergeable state (ignored CONFLICTING)
+
+ROOT CAUSE
+----------
+Orchestration sees "REVIEW status + PR exists" and blindly routes to reviewer without checking:
+1. Is PR already reviewed?
+2. How many times?
+3. What was verdict?
+4. Have changes been made since review?
+5. Prior refusals exist?
+6. Is PR in reviewable state (not CONFLICTING)?
+
+CORRECT ACTION
+--------------
+Task should remain in REVIEW awaiting developer to:
+1. Resolve merge conflicts
+2. Address 3 prior CHANGES_REQUESTED reviews  
+3. Push new commits
+4. THEN request re-review
+
+SEVERITY
+--------
+CATASTROPHIC - Instance #44 in ONE MONTH
+- Proves infinite retry loops (45-minute cycle)
+- Zero refusal detection
+- Zero learning from prior errors
+- Complete orchestration breakdown
+
+REQUIRED FIXES
+--------------
+1. Pre-invocation validation gate (check ALL state before routing)
+2. Refusal detection (read comment history for routing errors)
+3. Exponential backoff (don't retry refused routing)
+4. Prior-attempt memory (track routing attempts per task)
+5. PR state awareness (check CONFLICTING/MERGEABLE/MERGED)
+6. Commit timeline check (don't review unchanged code)
+
+STATUS: EXECUTION REFUSED

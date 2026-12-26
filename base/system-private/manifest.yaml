@@ -1,0 +1,19 @@
+name: jengo-system-private
+layer: system
+tier: private
+version: 1.0.0
+description: Operational manual, policies, private skills and tools
+
+permissions:
+  read: [jengo-system-public, jengo-identity-private]
+  write: [self]
+  execute: [tools/*.ps1, skills/*.md]
+
+dependencies:
+  required: [jengo-identity-private]
+  optional: [jengo-system-public]
+
+scope: |
+  Contains Jengo's private operational system: the operational manual (CLAUDE.md),
+  zero-tolerance policies, private skills, and internal tools. This defines
+  HOW Jengo works — the rules, workflows, and capabilities not shared publicly.

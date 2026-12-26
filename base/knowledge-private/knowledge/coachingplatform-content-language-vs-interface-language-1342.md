@@ -1,0 +1,20 @@
+---
+name: coachingplatform-content-language-vs-interface-language-1342
+description: coachingplatform generated test/lesson content follows the coach's interface language instead of the course's target language, because two separate generation code paths each drop the target-language signal in a different way
+metadata:
+  type: project
+---
+
+# Content language vs. interface language, coachingplatform (task 1342, 2026-09-03)
+
+**Symptom (live demo, meeting FS3VJT):** the owner typed a topic on the standalone AI test builder asking for "a simple test to teach a team member and a team member some German" — the generated question text came back in Dutch, not German.
+
+**Root cause, split across two independent code paths — both need the same fix pattern:**
+
+1. `POST /api/toetsen/ai-genereer` (`Endpoints/ToetsAiEndpoints.cs`, called from `Toetsen.tsx`'s standalone "Genereer test" — a free-text-topic self-reflection test builder with no course link at all). Its system prompt is built from `tenant.Persona()` called with **no** `gebruikerTaal` argument, so `PersonaHulp.Persona`/`PersonaHulp.Taal` falls back to `InstellingenData.Taal` — the tenant's own interface/default language — and bakes in `TaalInstructie(taal)` ("Antwoord in het Nederlands..."). That instruction outranks whatever language the free-text topic implies. There is no language field anywhere on `Toets`/`GenereerVerzoek` to override it with.
+
+2. `Endpoints/CursusAiEndpoints.cs` (`genereer-opzet`, lesson-content generation, `genereer-toets`) DOES thread the course's own `cursus.Taal` field through correctly — but a local private helper, `TaalNaam(string code) => code == "nl" ? "Dutch" : "English"`, silently maps every non-Dutch code (including a hypothetical `"de"`) to English. And upstream of that, `CursussenBeheer.tsx`'s course-language `<select>` (~line 420) only ever offers `en`/`nl` as options — so a course's target language can't actually be set to German in the first place, even though the backend model comment on `Cursus.Taal` doesn't restrict it to two values.
+
+**The reusable insight:** `Services/PersonaHulp.cs` already has the correct general-purpose building blocks for exactly this class of "content must be in language X regardless of the assistant's own default language" problem — `TaalNamen` (a dict already covering nl/en/de/fr/es) and `SchrijfInTaal(taal)` (an explicit "write the ENTIRE text in X, even though these instructions are in Dutch" override, docstring literally says it exists to "win" over the language the instruction itself is written in). Neither `ToetsAiEndpoints` nor `CursusAiEndpoints` uses `SchrijfInTaal` — each rolled its own narrower, in one case entirely-missing, language handling instead. Any future coachingplatform generation endpoint that needs learner-facing content in a specific language should reuse `PersonaHulp.SchrijfInTaal`/`TaalNamen` rather than re-deriving language-selection logic locally — that's exactly the kind of drift that produced this bug (a generic "answer in my language" persona instruction silently overriding domain-specific content-language intent).
+
+**Diagnostic technique that resolved ambiguity fast:** the ClickUp ticket described the demo narratively but didn't say which UI button was clicked. Grepping the actual meeting transcript (`C:\meeting\transcripts\meeting-FS3VJT-2026-09-03.md`, findable via the task's own `Source: meeting FS3VJT` footer) for the demo's timestamp window surfaced the owner's literal Dutch phrasing typed into the AI: "Wat zou de test zijn over een erg eenvoudige test voor a team member en a team member om hen een beetje Duits te leren?" — that sentence shape (a single free-text prompt, not a course-scoped form) matched `genereerToetsAi(onderwerp)`'s single-argument signature exactly, letting the code-path identification skip straight to `ToetsAiEndpoints.cs` instead of guessing between it and the course-linked generator. See `[[jengowork-agenda-item-trace-to-source-meeting-transcript-865]]` for the general pattern of tracing a JengoWork ticket back to its source transcript.

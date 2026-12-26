@@ -1,0 +1,162 @@
+================================================================================
+ORCHESTRATION REPORT — Task 869ck134t
+================================================================================
+
+Task: RENAME-003: Neutralize remaining customer-specific identifiers
+URL: https://app.clickup.com/t/869ck134t
+PR: #193 (https://github.com/owner/real-estate-agency-ai/pull/193)
+
+VERDICT: REQUEST CHANGES (CRITICAL ISSUES)
+Timestamp: 2026-03-28 09:30:22 UTC
+
+================================================================================
+EXECUTIVE SUMMARY
+================================================================================
+
+The PR addresses PART of RENAME-003 requirements but has FOUR CRITICAL BLOCKERS:
+
+1. [FIXED BUT UNCOMMITTED] Hardcoded strings in 8 files — changes exist locally but NOT COMMITTED/PUSHED
+2. [CRITICAL] 57 namespace violations — entire Building/Analytics/Device/Visitor subsystem still uses `namespace Customer.*`
+3. [CRITICAL] PdfBrochureService.cs lines 41-42 still have hardcoded "Customer Name" and "user@example.com"
+4. [BLOCKER] PR has merge conflicts (mergeStateStatus: DIRTY)
+
+================================================================================
+DETAILED FINDINGS
+================================================================================
+
+ISSUE 1: Uncommitted Changes (8 files)
+---------------------------------------
+The following files have LOCAL changes that fix hardcoded "Customer" strings but are NOT in the PR:
+
+- AuthController.cs: JWT fallbacks CustomerAPI → RealEstateAgencyAPI, CustomerClient → RealEstateAgencyClient
+- NotificationService.cs: 5 emails user@example.com → user@example.com, user@example.com → user@example.com
+- BrochureService.cs: "Customer Name" → "Real Estate Agency"
+- MessageService.cs: "Customer Name" → "Real Estate Agency"
+- SettingsController.cs: "Customer Name" → "Real Estate Agency", blob URL neutralized
+- CalendarService.cs: customer-site.example → real-estate-agency.local (2 locations)
+- MessageSimulatorBackgroundWorker.cs: user@example.com → user@example.com
+- RealEstateAgencyAPI.http: (minor changes)
+
+ACTION: Commit and push these 8 files to PR.
+
+ISSUE 2: Namespace Violations (57 occurrences)
+-----------------------------------------------
+**21 namespace declarations** still use `namespace Customer.*`:
+- src/RealEstateAgency.Application/Services/IBuildingAnalyticsService.cs:3
+- src/RealEstateAgency.Application/Services/IBuildingDeviceService.cs:4
+- src/RealEstateAgency.Application/Services/IBuildingIamService.cs:3
+- src/RealEstateAgency.Application/Services/IBuildingVisitorService.cs:3
+- src/RealEstateAgency.Domain/Entities/BuildingAccessRequest.cs:5
+- src/RealEstateAgency.Domain/Entities/BuildingAccessRole.cs:5
+- src/RealEstateAgency.Domain/Entities/BuildingAnalyticsSnapshot.cs:4
+- src/RealEstateAgency.Domain/Entities/BuildingDevice.cs:6
+- src/RealEstateAgency.Domain/Entities/BuildingVisitor.cs:6
+- src/RealEstateAgency.Domain/Entities/DeviceTelemetry.cs:4
+- src/RealEstateAgency.Domain/Entities/FloorPlan.cs:4
+- src/RealEstateAgency.Domain/Entities/RoomLayout.cs:4
+- src/RealEstateAgency.Domain/Enums/DeviceStatus.cs:1
+- src/RealEstateAgency.Domain/Enums/DeviceType.cs:1
+- src/RealEstateAgency.Domain/Enums/RoomAccessLevel.cs:1
+- src/RealEstateAgency.Domain/Enums/RoomType.cs:1
+- src/RealEstateAgency.Domain/Enums/VisitorStatus.cs:1
+- src/RealEstateAgency.Infrastructure/Services/BuildingAnalyticsService.cs:6
+- (and 3 more in Infrastructure/Services)
+
+**36 using statements** still use `using Customer.*`:
+- BuildingAnalyticsController.cs, BuildingDeviceController.cs, BuildingIamController.cs, BuildingVisitorController.cs
+- (and 32 more across domain/infrastructure layers)
+
+**These are NOT dead code** — 4 active controllers use these classes.
+
+ACTION: Global find-replace:
+- namespace Customer.Application → namespace RealEstateAgency.Application
+- namespace Customer.Domain → namespace RealEstateAgency.Domain
+- namespace Customer.Infrastructure → namespace RealEstateAgency.Infrastructure
+- using Customer.Application → using RealEstateAgency.Application
+- using Customer.Domain → using RealEstateAgency.Domain
+- using Customer.Infrastructure → using RealEstateAgency.Infrastructure
+
+ISSUE 3: PdfBrochureService Hardcoded Strings
+----------------------------------------------
+File: src/RealEstateAgencyAPI/Services/PdfBrochureService.cs
+Lines 41-42:
+
+    var agencyName = "Customer Name"; // TODO: Get from settings
+    var agencyContact = "user@example.com"; // TODO: Get from settings
+
+ACTION: Replace with:
+
+    var agencyName = "Real Estate Agency"; // TODO: Get from settings
+    var agencyContact = "user@example.com"; // TODO: Get from settings
+
+ISSUE 4: Merge Conflicts
+-------------------------
+PR merge status: DIRTY (has conflicts with develop branch)
+
+ACTION: Merge develop into agent-001-fix-and-features and resolve conflicts.
+
+================================================================================
+VERIFICATION COMMANDS
+================================================================================
+
+After fixes, run these commands (must all return 0):
+
+# Zero namespace violations
+grep -rn "namespace Customer" src/ --include="*.cs" | wc -l
+
+# Zero using statement violations
+grep -rn "using Customer" src/ --include="*.cs" | wc -l
+
+# Zero hardcoded strings
+grep -rn "@customer\|Customer Name\|Customer Name\|customer-real-estate" src/ --include="*.cs" | grep -v "// Old:" | wc -l
+
+# Build passes
+dotnet build src/RealEstateAgencyAPI/RealEstateAgencyAPI.csproj
+
+================================================================================
+CURRENT STATE
+================================================================================
+
+What's Working:
+- ✅ Main Property/Lead/Message domain fully renamed (from prior work)
+- ✅ Frontend 100% clean (0 Customer references)
+- ✅ Fixes exist locally for 8 backend files (but uncommitted)
+- ✅ appsettings.json updated correctly (customer_dev → realestate_dev)
+
+What's Broken:
+- ❌ 57 namespace violations in Building/Analytics/Device subsystem
+- ❌ 1 hardcoded string location (PdfBrochureService)
+- ❌ 8 fixed files not committed/pushed to PR
+- ❌ Merge conflicts with develop
+
+Completion: 85% (missing 15% in Building subsystem + uncommitted fixes)
+
+================================================================================
+RECOMMENDATION
+================================================================================
+
+Fix all 4 issues in order:
+
+1. Commit and push the 8 uncommitted files (5 minutes)
+2. Global namespace replace in Building subsystem (10 minutes)
+3. Fix PdfBrochureService hardcoded strings (2 minutes)
+4. Merge develop and resolve conflicts (3 minutes)
+5. Verify all grep commands return 0
+6. Re-request review
+
+Estimated total fix time: ~20 minutes
+
+The rename is 85% complete and architecturally sound. Just needs finishing.
+
+================================================================================
+ACTIONS TAKEN
+================================================================================
+
+1. ✅ Posted comprehensive code review to ClickUp task 869ck134t
+2. ✅ Documented all 4 critical blockers with specific line numbers
+3. ✅ Provided verification commands for self-validation
+4. ✅ Estimated fix time for planning
+
+Next step: Wait for developer to fix issues and re-request review.
+
+================================================================================

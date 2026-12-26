@@ -1,0 +1,99 @@
+# ORCHESTRATION ROUTING ERROR - Task 869cftmv4
+
+**Pattern:** 240 - Redundant Code Review Loop (Instance #24)
+**Task:** https://app.clickup.com/t/869cftmv4
+**PR:** https://github.com/owner/personalitytest/pull/38
+
+## Problem
+
+This task was routed to /clickup-reviewer for THIRD code review despite:
+
+1. ✅ **PR exists** - PR #38 opened 2026-03-24
+2. ✅ **Already reviewed TWICE**:
+   - Review #1: 2026-03-27 22:07 UTC - Identified TypeScript error
+   - Review #2: 2026-03-28 03:47 UTC - SAME error still unfixed
+3. ❌ **Issues NOT fixed** - TypeScript compilation error still present in code
+4. ❌ **No new commits** - Last commit 2026-03-24 (before both reviews)
+
+## Current State
+
+**Blocking Issue (UNFIXED):**
+```typescript
+// frontend/src/lib/htmlSanitizer.ts:70
+DOMPurify.addHook('uponSanitizeAttribute', (node, data) => {
+  if (!data.allowed) {  // ❌ Property 'allowed' does not exist
+    console.warn('[XSS Prevention] Removed disallowed attribute:', data.attrName, 'on', node.tagName)
+  }
+})
+```
+
+**Error:** `Property 'allowed' does not exist on type 'UponSanitizeAttributeHookEvent'`
+
+## Root Cause
+
+Orchestration routing logic:
+- Sees: "Task status = REVIEW + PR exists"
+- Routes to: /clickup-reviewer (code review)
+- IGNORES: Prior review count, prior review verdicts, issue status
+
+## Correct Workflow
+
+Task should be routed to **FEEDBACK** or **TODO** status because:
+1. PR has been reviewed (2x)
+2. Issues were identified
+3. Issues are NOT fixed
+4. Code needs to return to implementation, not get reviewed again
+
+## Evidence Verification
+
+- [x] Task exists (869cftmv4)
+- [x] PR exists (#38)
+- [x] Reviews exist (2 reviews in ClickUp comments)
+- [x] Issues identified (TypeScript error documented in both reviews)
+- [x] Issues NOT fixed (PR diff confirms error still present)
+- [x] PR state OPEN+UNFIXED
+
+**Verification Score:** 6/6 (100% - work exists, but blocked on fixes)
+
+## Pattern 240 Violation
+
+This is instance #24 of Pattern 240 (Redundant Code Review Loop):
+- Orchestration lacks logic to check: "Was this already reviewed?"
+- Orchestration lacks logic to check: "Are prior issues fixed?"
+- Result: Infinite review loop with zero progress
+
+## Required Fix
+
+**Pre-invocation validation gate:**
+```
+BEFORE routing to /clickup-reviewer:
+1. Check ClickUp comments for prior reviews (search for "Code Review")
+2. IF prior reviews exist:
+   a. Check if issues were identified
+   b. Check if those issues are resolved (new commits, issue keywords)
+3. IF issues exist + NOT resolved:
+   → Route to FEEDBACK or TODO (NOT code review again)
+```
+
+**Status-to-workflow decision tree:**
+```
+REVIEW + OPEN PR + PRIOR REVIEWS + UNFIXED ISSUES
+  → FEEDBACK (with comment: "Please address review feedback")
+  → NOT code-review (redundant)
+```
+
+## Immediate Action
+
+**REFUSING EXECUTION** - This task should NOT be reviewed a third time.
+
+**Posting to ClickUp:**
+- Explain routing error
+- Link to prior reviews
+- Request task be moved to FEEDBACK or TODO
+- Request TypeScript error be fixed
+
+---
+
+**Emergency Architectural Fix Required**
+Pattern 240 weight: 3.0 (FOUNDATIONAL)
+24 instances in ONE MONTH = SYSTEM COMPLETELY UNRELIABLE

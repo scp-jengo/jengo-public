@@ -1,0 +1,64 @@
+{
+  "duration": {
+    "fast": "150ms",
+    "normal": "250ms",
+    "slow": "350ms",
+    "slower": "500ms"
+  },
+  "easing": {
+    "ease": "ease",
+    "easeIn": "cubic-bezier(0.4, 0, 1, 1)",
+    "easeOut": "cubic-bezier(0, 0, 0.2, 1)",
+    "easeInOut": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "spring": "cubic-bezier(0.68, -0.55, 0.265, 1.55)"
+  },
+  "transitions": {
+    "button": {
+      "properties": "all",
+      "duration": "normal",
+      "easing": "easeInOut"
+    },
+    "card": {
+      "properties": "transform, box-shadow",
+      "duration": "normal",
+      "easing": "easeOut"
+    },
+    "dropdown": {
+      "properties": "opacity, transform",
+      "duration": "fast",
+      "easing": "easeOut"
+    },
+    "modal": {
+      "properties": "opacity, transform",
+      "duration": "slow",
+      "easing": "easeInOut"
+    }
+  },
+  "hoverStates": {
+    "card": {
+      "transform": "translateY(-4px)",
+      "shadow": "lg"
+    },
+    "button": {
+      "transform": "translateY(-1px)",
+      "shadow": "md"
+    },
+    "link": {
+      "opacity": "0.8"
+    }
+  },
+  "animations": {
+    "fadeIn": {
+      "keyframes": "opacity 0 to 1",
+      "duration": "normal"
+    },
+    "slideUp": {
+      "keyframes": "transform translateY(20px) to translateY(0)",
+      "duration": "slow"
+    },
+    "scaleIn": {
+      "keyframes": "transform scale(0.95) to scale(1)",
+      "duration": "normal"
+    }
+  }
+}

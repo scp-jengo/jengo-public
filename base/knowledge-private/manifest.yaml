@@ -1,0 +1,36 @@
+name: jengo-knowledge-private
+layer: knowledge
+tier: private
+version: 2.0.0
+description: Accumulated knowledge — frameworks, reflections, patterns, learnings
+
+permissions:
+  read: [jengo-knowledge-public]
+  write: [self]
+  execute: []
+
+dependencies:
+  required: []
+  optional: []
+
+scope: |
+  Contains everything Jengo has learned across sessions:
+  - knowledge/        — frameworks, domain knowledge, learned patterns
+  - logs/             — reflection log, audit logs
+  - patterns/         — reusable behavioral and technical patterns
+  - behavioral/       — behavioral insights and knowledge base
+  - reflection/       — session reflections
+  - spirit-sessions/  — spirit session profiles and logs
+  - metrics/          — JAS/IR and tool usage metrics
+  - learning/         — meta-learning machinery
+
+  This module is swappable. Swapping it replaces WHAT the agent has learned.
+  The agent's character (identity) and world model are independent modules.
+
+key_files:
+  - knowledge/jengo-core-frameworks.md    # Accumulated Jengo-specific frameworks
+  - knowledge/three-layer-intelligence-framework.md
+  - knowledge/diplomatic-alignment-framework.md
+  - knowledge/holy-ghost-protocol.md
+  - logs/reflection.log.md                # Primary session memory
+  - reflection/reflection.log.md
