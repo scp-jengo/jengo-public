@@ -1,0 +1,82 @@
+[
+  {
+    "name": "evolved_pattern_gen_3",
+    "score": 89,
+    "generation_discovered": 3,
+    "avg_population_score": 86.8,
+    "success_rate": 0.9752808988764045,
+    "created_at": "2026-03-22T14:52:47.143377"
+  },
+  {
+    "name": "evolved_pattern_gen_4",
+    "score": 89,
+    "generation_discovered": 4,
+    "avg_population_score": 86.3,
+    "success_rate": 0.9696629213483146,
+    "created_at": "2026-03-22T14:52:47.144379"
+  },
+  {
+    "name": "evolved_pattern_gen_5",
+    "score": 89,
+    "generation_discovered": 5,
+    "avg_population_score": 87.5,
+    "success_rate": 0.98<phone-number>303,
+    "created_at": "2026-03-22T14:52:47.144379"
+  },
+  {
+    "name": "evolved_pattern_gen_6",
+    "score": 89,
+    "generation_discovered": 6,
+    "avg_population_score": 87.45,
+    "success_rate": 0.9825842696629213,
+    "created_at": "2026-03-22T14:52:47.145890"
+  },
+  {
+    "name": "evolved_pattern_gen_7",
+    "score": 89,
+    "generation_discovered": 7,
+    "avg_population_score": 87.5,
+    "success_rate": 0.98<phone-number>303,
+    "created_at": "2026-03-22T14:52:47.145890"
+  },
+  {
+    "name": "evolved_pattern_gen_8",
+    "score": 89,
+    "generation_discovered": 8,
+    "avg_population_score": 87.1,
+    "success_rate": 0.9786516853932583,
+    "created_at": "2026-03-22T14:52:47.146899"
+  },
+  {
+    "name": "evolved_pattern_gen_9",
+    "score": 89,
+    "generation_discovered": 9,
+    "avg_population_score": 87.55,
+    "success_rate": 0.9837078651685393,
+    "created_at": "2026-03-22T14:52:47.146899"
+  },
+  {
+    "name": "evolved_pattern_gen_10",
+    "score": 89,
+    "generation_discovered": 10,
+    "avg_population_score": 87.35,
+    "success_rate": 0.9814606741573033,
+    "created_at": "2026-03-22T14:52:47.147913"
+  },
+  {
+    "name": "evolved_pattern_gen_11",
+    "score": 89,
+    "generation_discovered": 11,
+    "avg_population_score": 87.1,
+    "success_rate": 0.9786516853932583,
+    "created_at": "2026-03-22T14:52:47.147913"
+  },
+  {
+    "name": "evolved_pattern_gen_12",
+    "score": 89,
+    "generation_discovered": 12,
+    "avg_population_score": 87.4,
+    "success_rate": 0.9820224719101124,
+    "created_at": "2026-03-22T14:52:47.148912"
+  }
+]

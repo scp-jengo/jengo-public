@@ -1,0 +1,24 @@
+{
+  "file_name": "Dark theme AI platform-final",
+  "timestamp": "2026-03-22T17:20:40.495570",
+  "score": 100,
+  "grade": "A",
+  "violations": [],
+  "warnings": [],
+  "passes": [
+    {
+      "rule": "cta-clarity",
+      "message": "2 CTAs present"
+    },
+    {
+      "rule": "visual-hierarchy-conversion",
+      "message": "Hero has headline + CTA"
+    }
+  ],
+  "fixes": [],
+  "summary": {
+    "violations_count": 0,
+    "warnings_count": 0,
+    "passes_count": 2
+  }
+}

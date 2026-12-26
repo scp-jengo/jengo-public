@@ -1,0 +1,62 @@
+{
+  "summary": {
+    "total_tools": 4,
+    "total_value_hours": 111.0,
+    "total_cost_hours": 20.93,
+    "net_value_hours": 90.07,
+    "overall_roi_percentage": 430.33922599139987
+  },
+  "high_roi_tools": [],
+  "negative_roi_tools": [],
+  "all_tools": [
+    {
+      "tool": "implement-todo",
+      "call_count": 30,
+      "success_rate": 100.0,
+      "successful_calls": 30,
+      "value_per_call_hours": 2.0,
+      "cost_per_call_hours": 0.33,
+      "total_value_hours": 60.0,
+      "total_cost_hours": 9.9,
+      "net_value_hours": 50.1,
+      "roi_percentage": 506.06060606060606
+    },
+    {
+      "tool": "expert-analysis",
+      "call_count": 8,
+      "success_rate": 100.0,
+      "successful_calls": 8,
+      "value_per_call_hours": 3.0,
+      "cost_per_call_hours": 0.5,
+      "total_value_hours": 24.0,
+      "total_cost_hours": 4.0,
+      "net_value_hours": 20.0,
+      "roi_percentage": 500.0
+    },
+    {
+      "tool": "deploy-dotnet-iis",
+      "call_count": 39,
+      "success_rate": 87.17948717948718,
+      "successful_calls": 34,
+      "value_per_call_hours": 0.5,
+      "cost_per_call_hours": 0.08,
+      "total_value_hours": 17.0,
+      "total_cost_hours": 3.12,
+      "net_value_hours": 13.879999999999999,
+      "roi_percentage": 444.8717948717948
+    },
+    {
+      "tool": "task-review",
+      "call_count": 23,
+      "success_rate": 86.95652173913044,
+      "successful_calls": 20,
+      "value_per_call_hours": 0.5,
+      "cost_per_call_hours": 0.17,
+      "total_value_hours": 10.0,
+      "total_cost_hours": 3.91,
+      "net_value_hours": 6.09,
+      "roi_percentage": 155.7544757033248
+    }
+  ],
+  "timestamp": "2026-04-05T13:54:04.461072"
+}

@@ -1,0 +1,73 @@
+# ORCHESTRATION ROUTING ERROR - Instance #54
+
+**Task:** 869cmttpf "FEAT [S] Enforce Opus as default model across all Claude invocations"  
+**Status:** REVIEW  
+**PR:** #286 (Hazina)  
+**Date:** 2026-03-29
+
+## Error Classification
+**Pattern 240: CI State Blindness** (Continuation of Instance #36, #37)
+
+## Evidence
+1. ✅ PR exists: PR #286, OPEN+MERGEABLE
+2. ✅ Developer addressed feedback: All 4 CRITICAL issues from owner's 2026-03-28 review FIXED
+   - ConcurrentDictionary ✅
+   - IHttpClientFactory ✅
+   - ArgumentList (command injection fix) ✅
+   - Null-conditional operators ✅
+3. ❌ **ALL 11 CI CHECKS FAILING**
+   - Build and Test (8.0.x, 9.0.x): FAIL
+   - Code Quality Analysis: FAIL
+   - Analyze Code (csharp): FAIL
+   - Build Documentation: FAIL
+4. ❌ Code does NOT compile or pass tests
+5. ✅ PR NOT reviewable (broken code)
+
+## Root Cause
+Orchestration routed task to /clickup-reviewer without checking:
+1. CI status (GitHub checks API)
+2. Build passing state
+3. Test passing state
+
+## Correct Workflow
+1. Check CI status BEFORE routing
+2. If ALL checks failing → Move to FEEDBACK/TODO
+3. Post comment: "CI failing, needs fixes before review"
+4. Wait for developer to fix builds
+5. When CI green → THEN route to code review
+
+## Reality
+Routed to code review despite ALL CI checks red.
+
+## Verdict
+**REFUSED EXECUTION** - Cannot review code that doesn't compile.
+
+## Recommendation
+Pre-invocation validation gate MANDATORY:
+```python
+def validate_review_workflow(task_id, pr_number):
+    checks = gh_api.get_checks(pr_number)
+    if any(check.state == 'failure' for check in checks):
+        return {
+            'can_review': False,
+            'reason': 'CI failing - build/tests broken',
+            'action': 'move_to_feedback'
+        }
+    return {'can_review': True}
+```
+
+## Pattern Evolution
+- Instance #36: 6/6 CI checks failing (nullable refs)
+- Instance #37: 11/11 CI checks failing (nullable + duplicate)
+- **Instance #54: 11/11 CI checks failing (new PR, different issues)**
+
+**Three instances prove orchestration has ZERO CI awareness.**
+
+## Weight
+3.0 (FOUNDATIONAL) - System cannot distinguish working code from broken code.
+
+## Instances
+#36 (869cmtubd), #37 (869cm28dj), **#54 (869cmttpf - THIS INSTANCE)**
+
+## Status
+DOCUMENTED - Routing error posted to ClickUp

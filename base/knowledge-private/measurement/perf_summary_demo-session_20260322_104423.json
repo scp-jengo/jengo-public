@@ -1,0 +1,158 @@
+{
+  "session_id": "demo-session",
+  "session_duration_ms": 479.7711372375488,
+  "total_measured_time_ms": 477.76079177856445,
+  "efficiency_pct": 99.58097824088384,
+  "unmeasured_time_ms": 2.010345458984375,
+  "category_breakdown_ms": {
+    "file_ops": 256.070613861084,
+    "tool_execution": 31.03494644165039,
+    "reasoning": 40.51017761230469,
+    "llm_generation": 150.1450538635254
+  },
+  "category_percentages": {
+    "file_ops": 53.59808051803656,
+    "tool_execution": 6.495917407980742,
+    "reasoning": 8.479175836404885,
+    "llm_generation": 31.42682623757781
+  },
+  "operation_breakdown_ms": {
+    "file_ops:read": 175.6441593170166,
+    "tool_execution:grep": 20.50638198852539,
+    "tool_execution:glob": 10.528564453125,
+    "reasoning:think": 40.51017761230469,
+    "llm_generation:generate": 150.1450538635254,
+    "file_ops:write": 80.42645454406738
+  },
+  "top_10_slowest": [
+    {
+      "category": "llm_generation",
+      "operation": "generate",
+      "duration_ms": 150.1450538635254,
+      "timestamp": 1774172663.6315293,
+      "context": "Generating response",
+      "metadata": null
+    },
+    {
+      "category": "file_ops",
+      "operation": "write",
+      "duration_ms": 80.42645454406738,
+      "timestamp": 1774172663.7816744,
+      "context": "Writing output.md",
+      "metadata": {
+        "file_path": "output.md",
+        "size_bytes": 100000
+      }
+    },
+    {
+      "category": "file_ops",
+      "operation": "read",
+      "duration_ms": 50.577640533447266,
+      "timestamp": 1774172663.478885,
+      "context": "Reading MEMORY.md",
+      "metadata": {
+        "file_path": "MEMORY.md",
+        "size_bytes": 50000
+      }
+    },
+    {
+      "category": "reasoning",
+      "operation": "think",
+      "duration_ms": 40.51017761230469,
+      "timestamp": 1774172663.5910192,
+      "context": "Analyzing architecture",
+      "metadata": null
+    },
+    {
+      "category": "file_ops",
+      "operation": "read",
+      "duration_ms": 30.5216<phone-number>,
+      "timestamp": 1774172663.5294626,
+      "context": "Reading ouroboros-methodology.md",
+      "metadata": {
+        "file_path": "ouroboros-methodology.md",
+        "size_bytes": 30000
+      }
+    },
+    {
+      "category": "file_ops",
+      "operation": "read",
+      "duration_ms": 30.049800872802734,
+      "timestamp": 1774172663.926596,
+      "context": "Reading topic-file-4.md",
+      "metadata": {
+        "file_path": "topic-file-4.md",
+        "size_bytes": 10000
+      }
+    },
+    {
+      "category": "tool_execution",
+      "operation": "grep",
+      "duration_ms": 20.50638198852539,
+      "timestamp": 1774172663.5599842,
+      "context": "Executing grep",
+      "metadata": null
+    },
+    {
+      "category": "file_ops",
+      "operation": "read",
+      "duration_ms": 18.54419708251953,
+      "timestamp": 1774172663.9080517,
+      "context": "Reading topic-file-3.md",
+      "metadata": {
+        "file_path": "topic-file-3.md",
+        "size_bytes": 10000
+      }
+    },
+    {
+      "category": "file_ops",
+      "operation": "read",
+      "duration_ms": 18.026351928710938,
+      "timestamp": 1774172663.8621008,
+      "context": "Reading topic-file-0.md",
+      "metadata": {
+        "file_path": "topic-file-0.md",
+        "size_bytes": 10000
+      }
+    },
+    {
+      "category": "file_ops",
+      "operation": "read",
+      "duration_ms": 16.910076141357422,
+      "timestamp": 1774172663.8801272,
+      "context": "Reading topic-file-1.md",
+      "metadata": {
+        "file_path": "topic-file-1.md",
+        "size_bytes": 10000
+      }
+    }
+  ],
+  "bottlenecks": [
+    {
+      "operation": "file_ops:read",
+      "category": "file_ops",
+      "op_name": "read",
+      "duration_ms": 175.6441593170166,
+      "percentage": 36.76403805828111,
+      "recommendation": "File reads consuming 36.8% - consider parallel I/O or caching"
+    },
+    {
+      "operation": "llm_generation:generate",
+      "category": "llm_generation",
+      "op_name": "generate",
+      "duration_ms": 150.1450538635254,
+      "percentage": 31.42682623757781,
+      "recommendation": "LLM generation consuming 31.4% - optimize prompt length or response size"
+    },
+    {
+      "operation": "file_ops:write",
+      "category": "file_ops",
+      "op_name": "write",
+      "duration_ms": 80.42645454406738,
+      "percentage": 16.834042459755455,
+      "recommendation": "File writes consuming 16.8% - consider batch writes or async I/O"
+    }
+  ],
+  "total_events": 12,
+  "timestamp": "2026-03-22T10:44:23.958655"
+}

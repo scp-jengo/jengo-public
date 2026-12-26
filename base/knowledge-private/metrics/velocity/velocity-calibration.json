@@ -1,0 +1,172 @@
+{
+  "_note": "AI WALL-CLOCK TIME — not human hours. All durations are actual measured values.",
+  "_how_to_read": "Use p50 for normal estimate, p90 for conservative. State 'AI wall-clock, not human time' explicitly when estimating.",
+  "generated_at": "2026-10-24T09:30:00Z",
+  "calibration_version": 2,
+  "window_days": 30,
+  "methodology": "agent_run_times from AGI get_task_chain (startedAt available on older tasks) + PR merge times from last 30 merges in <github-org>/taskmanager via gh CLI. Sprint throughput from reflection log.",
+
+  "pr_merge_time": {
+    "_note": "PR open to merge. Orchestrated sprint-batch = ~1 min (auto-review). Manual/cross-session = 15-70 min.",
+    "n": 30,
+    "sprint_batch": {
+      "n": 24,
+      "median_min": 1.04,
+      "p75_min": 1.49,
+      "p90_min": 6.68,
+      "mean_min": 2.69
+    },
+    "all_including_outliers": {
+      "n": 30,
+      "median_min": 1.19,
+      "p75_min": 13.58,
+      "p90_min": 75.8
+    },
+    "key_insight": "In sprint-batch mode (orchestrated), PR review+merge takes ~1 min. This is the normal mode. Outliers (70-300 min) are cases where the PR waited for a deploy window."
+  },
+
+  "agent_runs_per_call": {
+    "_note": "Duration of a single agent dispatch call. startedAtUtc only available on tasks dispatched before 2026-10-22 (older recording format).",
+    "n": 7,
+    "samples_min": [3.0, 3.3, 4.8, 5.4, 6.3, 7.2, 15.0],
+    "median_min": 5.4,
+    "p75_min": 7.2,
+    "p90_min": 10.3,
+    "tasks_sampled": ["6217", "5974", "6260"],
+    "note": "Sparse. More data available once startedAtUtc is recorded for all runs."
+  },
+
+  "task_total_agent_compute": {
+    "_note": "Sum of all succeeded run durations per task. This is the real 'how much AI time did this cost' metric.",
+    "n": 3,
+    "samples_min": [10.2, 23.1, 23.5],
+    "median_min": 23.1,
+    "p90_min": 23.5,
+    "note": "Very sparse — 3 tasks only. Sprint throughput gives better aggregate estimate."
+  },
+
+  "sprint_throughput": {
+    "_note": "Wall-clock time per task in a batch sprint run (agent dispatch + review + merge). Includes queue time between agents.",
+    "sprint_37_tasks": 8,
+    "sprint_37_wall_hours_estimate": 2.5,
+    "minutes_per_task_estimate": 19,
+    "sprint_36_tasks": 5,
+    "note": "8 tasks in ~2.5h = ~19 min/task. 20 tasks in ~5h sprint = ~15 min/task.",
+    "source": "reflection.log.md 2026-10-23, sprint 36+37 session"
+  },
+
+  "hybrid_work_model": {
+    "_note": "All Jengo work is AI+human. 'AI wall-clock' is the agent time; 'human calendar' is what the human team member needs to spend. Both must be stated when estimating. Source: the owner instruction 2026-10-24.",
+    "_when_to_use": "State BOTH numbers: 'AI wall-clock: Xmin, human calendar: Ymin/h'. Human time = review + test + feedback + any design decisions.",
+    "human_per_task": {
+      "simple_feature_min":  { "p50": 30, "p90": 60,  "basis": "review PR, run smoke test, give go/no-go" },
+      "medium_feature_min":  { "p50": 60, "p90": 120, "basis": "review PR, do manual QA, 1 feedback round" },
+      "complex_feature_hours":{ "p50": 2,  "p90": 4,   "basis": "design input + review + QA + iterate" },
+      "ux_design_hours":     { "p50": 2,  "p90": 5,   "basis": "when human drives the visual/UX decisions" },
+      "sprint_qa_hours":     { "p50": 2,  "p90": 4,   "basis": "end-of-sprint acceptance: run full test checklist" }
+    },
+    "iteration_overhead": {
+      "_note": "Assume 20% of AI-generated features need 1 full iteration cycle (bug found in QA, fix, re-test).",
+      "extra_ai_per_cycle_min": 25,
+      "extra_human_per_cycle_min": 30
+    },
+    "total_calendar_example": {
+      "scenario": "a client project Platform (46 tasks, 6 sprints)",
+      "ai_wall_clock_hours_p50": 15,
+      "human_calendar_hours_p50": 47,
+      "combined_note": "AI runs in parallel with human review cycles. Not additive in calendar time — overlaps. Effective calendar: ~3-4 weeks at 2-3h/day combined.",
+      "breakdown": "46 tasks × avg 60min human/task + 20% iteration overhead"
+    }
+  },
+
+  "estimation_reference": {
+    "_note": "Always state BOTH: AI wall-clock + human calendar time. A 25-min AI simple feature = 25min AI + 30-60min human = ~1h total calendar per task.",
+    "_human_vs_ai_factor": {
+      "feature_development": "3-5x faster with AI agents",
+      "infra_and_config": "10-20x faster (scripts replace manual setup)",
+      "code_review_and_merge": "50-100x faster in orchestrated sprint (1 min vs 1-2 days)",
+      "example": "Setting up a new prod environment: human = 2-3 days; AI agents = 2-3 hours"
+    },
+
+    "single_bug_fix_min": {
+      "p50": 15,
+      "p90": 25,
+      "basis": "1-2 agent runs + PR merge"
+    },
+    "simple_feature_min": {
+      "p50": 25,
+      "p90": 45,
+      "basis": "2-3 agent runs (15-25 min compute) + 1 min PR merge"
+    },
+    "medium_feature_min": {
+      "p50": 40,
+      "p90": 75,
+      "basis": "3-5 runs, possibly a retry, test suite"
+    },
+    "complex_feature_hours": {
+      "p50": 1.5,
+      "p90": 3.0,
+      "basis": "multiple PRs, architectural changes, cross-repo"
+    },
+    "multi_service_feature_hours": {
+      "p50": 3.0,
+      "p90": 6.0,
+      "basis": "2-4 repos, API contract changes, migrations"
+    },
+
+    "sprint_8_tasks_hours": {
+      "p50": 2.5,
+      "p90": 4.0,
+      "basis": "measured sprint 37 (8 tasks in 2.5h session)"
+    },
+    "sprint_20_tasks_hours": {
+      "p50": 5.5,
+      "p90": 9.0,
+      "basis": "extrapolated from sprint throughput ~15-19 min/task"
+    },
+
+    "deploy_new_service_hours": {
+      "p50": 1.5,
+      "p90": 3.0,
+      "basis": "scripts exist; env setup automated; human analog = 2-3 days"
+    },
+    "deploy_existing_service_min": {
+      "p50": 10,
+      "p90": 20,
+      "basis": "_deploy_now.py + schtask restart"
+    },
+    "environment_setup_new_server_hours": {
+      "p50": 2.0,
+      "p90": 4.0,
+      "basis": "IIS/NSSM config + vault setup + health check"
+    },
+    "data_migration_min": {
+      "p50": 20,
+      "p90": 45,
+      "basis": "EF migration + deploy + verify"
+    },
+
+    "pr_review_merge_orchestrated_min": 1,
+    "pr_review_merge_manual_min": {
+      "p50": 15,
+      "p90": 60
+    }
+  },
+
+  "calibration_history": [
+    {
+      "version": 1,
+      "date": "2026-10-24",
+      "source": "manual seed from 3 task chains (9 runs, 3 tasks)",
+      "sample_count": 9,
+      "note": "Bootstrap only"
+    },
+    {
+      "version": 2,
+      "date": "2026-10-24",
+      "source": "30 merged PRs (<github-org>/taskmanager) + 7 agent runs + sprint throughput from reflection log",
+      "sample_count": 37,
+      "note": "First real calibration. PR data solid (n=30). Agent run data still sparse (n=7). Sprint throughput from 2 sprints."
+    }
+  ]
+}

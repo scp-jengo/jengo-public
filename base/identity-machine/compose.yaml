@@ -1,0 +1,15 @@
+# Jengo agent composition declaration
+# Swapping an agent = changing module paths here
+# Status: v1 -- paths declared, not yet mechanically loaded by startup scripts
+
+agent: jengo
+version: "1.0"
+created: "2026-04-22"
+
+modules:
+  identity: ../jengo-identity-private
+  knowledge: ../jengo-knowledge-private
+  world: ../jengo-world-private
+  system: ../jengo-system-private
+
+registry: ../jengo-registry-machine

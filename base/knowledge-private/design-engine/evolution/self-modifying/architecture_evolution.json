@@ -1,0 +1,7 @@
+{
+  "critics": 12,
+  "genetic_operators": 2,
+  "ooda_strategies": 5,
+  "chaos_types": 4,
+  "adaptation_layers": 5
+}

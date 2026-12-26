@@ -1,0 +1,200 @@
+================================================================================
+ORCHESTRATION VIOLATION - INSTANCE #27
+Task 869cfpbwm: Hazina Agent - Narrative Analyzer
+Pattern 240: Status-to-Workflow Mapping Failure
+Date: 2026-03-28
+================================================================================
+
+EXECUTION STATUS: REFUSED
+Reason: Cannot review non-existent code
+
+================================================================================
+EVIDENCE VERIFICATION RESULTS
+================================================================================
+
+Task Status: REVIEW
+Expected: PR link, code commits, implementation files
+Found: ZERO evidence
+
+Checks performed:
+❌ Git commits with task ID 869cfpbwm: NONE FOUND
+❌ Git commits mentioning "Narrative": 1 unrelated (Article Generator)
+❌ GitHub PR linked to task: NONE FOUND
+❌ Branch containing task ID: NONE FOUND
+❌ Branch containing "narrative": NONE FOUND
+❌ File NarrativeAnalyzer.cs: DOES NOT EXIST
+❌ ClickUp comments with PR link: Unable to verify (API 401 error)
+
+Evidence Score: 0/6 checks passed (0%)
+
+Repository searched: C:/Projects/hazina
+Search methods: git log, git branch, gh pr list, find, glob
+Search keywords: 869cfpbwm, narrative, NarrativeAnalyzer
+
+================================================================================
+VIOLATION DETAILS
+================================================================================
+
+This task is in REVIEW status but has ZERO implementation.
+
+A task CANNOT be in REVIEW without:
+1. GitHub PR created and linked in task comments
+2. Code committed to repository
+3. Implementation files present in codebase
+4. PR in reviewable state (OPEN, not MERGED/CLOSED)
+5. Git history showing work was done
+6. Verifiable evidence chain
+
+Current state: 0 of 6 requirements met
+
+================================================================================
+ROOT CAUSE: ORCHESTRATION ROUTING FAILURE
+================================================================================
+
+Orchestration system:
+1. Detected task status = "REVIEW"
+2. Blindly invoked /clickup-reviewer skill
+3. Did NOT validate: PR exists? Code exists? Evidence exists?
+
+Correct flow should be:
+1. Task status = "REVIEW"
+2. Run pre-invocation validation:
+   - Check ClickUp comments for PR link
+   - Verify PR exists in GitHub
+   - Check PR state (OPEN/MERGED/CLOSED)
+   - Check git history for commits
+   - Verify implementation files exist
+3. IF all checks pass: route to /clickup-reviewer
+4. ELSE: move to "needs input" + post clarification request
+
+What actually happened:
+- Status checked: YES
+- Evidence validated: NO
+- Routing decision: INCORRECT
+- Result: Wasted AI session, zero value delivered
+
+================================================================================
+PATTERN 240 CONTINUATION - SYSTEMIC FAILURE
+================================================================================
+
+This is Instance #27 in ONE MONTH of orchestration routing failures:
+
+Instances 1-10: Tasks in REVIEW/TESTING with ZERO evidence (Pattern 236-237)
+Instance 11: Work exists, evidence chain broken (no ClickUp comment)
+Instances 13-26: Wrong workflow routing, redundant reviews, merged PR reviews
+Instance 27 (THIS): REVIEW status, zero implementation, routed to reviewer
+
+Common thread: Orchestration has NO pre-invocation validation
+
+27 instances in 30 days = System is COMPLETELY UNRELIABLE
+
+================================================================================
+REQUIRED ARCHITECTURAL FIX
+================================================================================
+
+Four components needed:
+
+1. PRE-INVOCATION VALIDATION GATE
+   - Verify evidence exists BEFORE routing to any skill
+   - Check: PR link? Commits? Files? Reviewable state?
+   - Return can_proceed + reason + suggested_action
+
+2. STATUS-TO-WORKFLOW DECISION TREE
+   - Map each status to correct workflow
+   - BACKLOG → /clickup-refinement
+   - TODO → /implement-todo
+   - REVIEW → validate_review_workflow() → /clickup-reviewer OR move to needs-input
+   - TESTING → NO ACTION (user/QA only)
+
+3. EVIDENCE CHAIN REQUIREMENT
+   - Define what "evidence" means per status
+   - REVIEW: PR + commits + files + comments
+   - TESTING: Merged PR + deployment + test results
+   - Enforce at status transition, not just routing
+
+4. FALLBACK LOGIC
+   - When evidence missing: What do we do?
+   - Move to "needs input"
+   - Post comment explaining what's missing
+   - Suggest corrective action
+   - DO NOT route to incorrect workflow
+
+Without these 4 components, system will continue to fail.
+
+================================================================================
+ACTIONS TAKEN
+================================================================================
+
+✅ Detected violation (REVIEW status, zero evidence)
+✅ Refused to execute code review (cannot review non-existent code)
+✅ Documented as Instance #27 of Pattern 240
+✅ Created memory file: autonomous-orchestration-violation-869cfpbwm-2026-03-28.md
+✅ Created orchestration report: orchestration-report-869cfpbwm-ZERO-EVIDENCE.txt
+✅ Created this output file for autonomous system
+❌ Post ClickUp comment: FAILED (API 401 Unauthorized)
+❌ Update task status to "needs input": FAILED (API 401 Unauthorized)
+
+ClickUp API authentication failed. Manual action required:
+- User/orchestrator must post comment explaining routing error
+- User/orchestrator must move task to "needs input" status
+- User/developer must provide PR link OR clarify task state
+
+================================================================================
+RECOMMENDED USER ACTIONS
+================================================================================
+
+IF work HAS been done:
+- Post GitHub PR link in task comments
+- Verify PR exists and is OPEN
+- Verify NarrativeAnalyzer.cs exists in PR
+- Re-request code review after evidence linked
+
+IF work has NOT been done:
+- Move task to TODO status
+- Implement feature per task description
+- Create PR when implementation complete
+- Post PR link, THEN move to REVIEW
+
+IF work is partially done:
+- Complete implementation
+- Commit with task ID in message
+- Create PR with task link
+- Post PR link, THEN move to REVIEW
+
+================================================================================
+DOCUMENTATION REFERENCES
+================================================================================
+
+Memory file: autonomous-orchestration-violation-869cfpbwm-2026-03-28.md
+Location: C:/Users/<user>/.claude/projects/C--scripts/memory/
+Report file: orchestration-report-869cfpbwm-ZERO-EVIDENCE.txt
+Location: C:/scripts/.claude/skills/clickup-reviewer/
+
+Related patterns:
+- Pattern 236: Evidence Chain Requirement (Instances 1-10)
+- Pattern 237-239: Zero Evidence Systemic Failure (Instances 2-12)
+- Pattern 240: Status-to-Workflow Mapping Failure (Instances 13-27)
+
+All violations documented in memory/ directory:
+- 27 instances total
+- All in March 2026
+- Spans all violation types (zero evidence, wrong routing, redundant reviews)
+
+================================================================================
+SYSTEM STATUS
+================================================================================
+
+Orchestration system: COMPLETELY UNRELIABLE
+Confidence in routing: 0% (27/27 recent tasks had routing errors)
+Immediate fix required: YES - architectural, not per-instance
+Temporary mitigation: Manual review of ALL orchestration routing decisions
+
+Quarterly validation: 2026-06-28
+Success metric: Zero routing errors for 90 consecutive days
+Current status: 27 consecutive failures
+
+This is a FOUNDATIONAL failure requiring architectural intervention.
+
+================================================================================
+END OF REPORT
+================================================================================

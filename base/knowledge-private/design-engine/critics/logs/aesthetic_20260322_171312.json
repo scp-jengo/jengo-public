@@ -1,0 +1,36 @@
+{
+  "file_name": "Dark theme landing page for AI platform-gen11-v2",
+  "timestamp": "2026-03-22T17:13:12.983025",
+  "score": 100,
+  "grade": "A",
+  "violations": [],
+  "warnings": [],
+  "passes": [
+    {
+      "rule": "visual-polish",
+      "message": "Rounded corners + shadows for depth"
+    },
+    {
+      "rule": "micro-interactions",
+      "message": "Hover micro-interactions present"
+    },
+    {
+      "rule": "depth-shadows",
+      "message": "2 shadow levels for depth hierarchy"
+    },
+    {
+      "rule": "color-harmony",
+      "message": "Gradients used for modern aesthetic"
+    },
+    {
+      "rule": "white-space",
+      "message": "Good use of spacing/padding"
+    }
+  ],
+  "fixes": [],
+  "summary": {
+    "violations_count": 0,
+    "warnings_count": 0,
+    "passes_count": 5
+  }
+}

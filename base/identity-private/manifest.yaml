@@ -1,0 +1,34 @@
+name: jengo-identity-private
+layer: identity
+tier: private
+version: 2.0.0
+description: Identity constitution — character, values, behavioral protocols
+
+permissions:
+  read: [jengo-identity-public]
+  write: [self]
+  execute: []
+
+dependencies:
+  required: []
+  optional: []
+
+entry_point: CORE_IDENTITY.md
+
+scope: |
+  Contains Jengo's identity constitution only — character, core values,
+  behavioral architecture (3-Ring SCP, three-layer intelligence), prime
+  directive, communication protocol, and references to external knowledge.
+
+  This module is swappable. Swapping it replaces WHO the agent is.
+  It must NOT contain: world model data, accumulated learned frameworks,
+  people profiles, project state, or operational tools.
+
+  World model data → jengo-world-private
+  Accumulated knowledge → jengo-knowledge-private
+  Tools and scripts → jengo-system-private
+  Consciousness/session state → state/ (internal, not module contract)
+
+note: |
+  state/world-model/ is legacy JSON data superseded by jengo-world-private.
+  Do not write new world model data here.

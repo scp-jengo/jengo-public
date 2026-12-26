@@ -1,0 +1,30 @@
+{
+  "file_name": "Dark theme landing page for AI platform-cycle1-variant2",
+  "timestamp": "2026-03-22T17:06:05.975485",
+  "score": 99,
+  "grade": "A",
+  "violations": [],
+  "warnings": [
+    {
+      "rule": "duplicate-code",
+      "severity": "low",
+      "message": "Repeated long class strings. Consider component extraction."
+    }
+  ],
+  "passes": [
+    {
+      "rule": "class-naming",
+      "message": "Tailwind utility classes used"
+    },
+    {
+      "rule": "inline-styles",
+      "message": "No inline styles (clean)"
+    }
+  ],
+  "fixes": [],
+  "summary": {
+    "violations_count": 0,
+    "warnings_count": 1,
+    "passes_count": 2
+  }
+}

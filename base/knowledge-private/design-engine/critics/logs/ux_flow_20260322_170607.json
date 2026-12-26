@@ -1,0 +1,24 @@
+{
+  "file_name": "Dark theme landing page for AI platform-gen10-v3",
+  "timestamp": "2026-03-22T17:06:07.100744",
+  "score": 100,
+  "grade": "A",
+  "violations": [],
+  "warnings": [],
+  "passes": [
+    {
+      "rule": "cta-clarity",
+      "message": "2 CTAs present"
+    },
+    {
+      "rule": "visual-hierarchy-conversion",
+      "message": "Hero has headline + CTA"
+    }
+  ],
+  "fixes": [],
+  "summary": {
+    "violations_count": 0,
+    "warnings_count": 0,
+    "passes_count": 2
+  }
+}

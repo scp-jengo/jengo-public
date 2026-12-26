@@ -1,0 +1,631 @@
+[
+  {
+    "generation": 1,
+    "avg_score": 4.35,
+    "max_score": 87,
+    "best_ever": 87,
+    "mutation_rate": 0.15,
+    "selection_pressure": 0.2,
+    "conditions": {}
+  },
+  {
+    "generation": 2,
+    "avg_score": 4.4,
+    "max_score": 88,
+    "best_ever": 88,
+    "mutation_rate": 0.15,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "optimal": true
+    }
+  },
+  {
+    "generation": 3,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.15,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "optimal": true
+    }
+  },
+  {
+    "generation": 4,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.15,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "optimal": true
+    }
+  },
+  {
+    "generation": 5,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.15,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "optimal": true
+    }
+  },
+  {
+    "generation": 6,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.15,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "optimal": true
+    }
+  },
+  {
+    "generation": 7,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.15,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "optimal": true
+    }
+  },
+  {
+    "generation": 8,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.22499999999999998,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 9,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.33749999999999997,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 10,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.35,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 11,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.35,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 12,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.35,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 13,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 14,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 15,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 16,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 17,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 18,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 19,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 20,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 21,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 22,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 23,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 24,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 25,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 26,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 27,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 28,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 29,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 30,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 31,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 32,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 33,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 34,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 35,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 36,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 37,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 38,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 39,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 40,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 41,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 42,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 43,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 44,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 45,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 46,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 47,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 48,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 49,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  },
+  {
+    "generation": 50,
+    "avg_score": 4.45,
+    "max_score": 89,
+    "best_ever": 89,
+    "mutation_rate": 0.5,
+    "selection_pressure": 0.2,
+    "conditions": {
+      "plateau": true,
+      "stagnation": true,
+      "optimal": true
+    }
+  }
+]

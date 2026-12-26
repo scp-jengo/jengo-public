@@ -1,0 +1,24 @@
+{
+  "file_name": "tailwind-syntax-test",
+  "timestamp": "2026-03-22T17:20:13.870638",
+  "score": 100,
+  "grade": "A",
+  "violations": [],
+  "warnings": [],
+  "passes": [
+    {
+      "rule": "class-naming",
+      "message": "Tailwind utility classes used"
+    },
+    {
+      "rule": "inline-styles",
+      "message": "No inline styles (clean)"
+    }
+  ],
+  "fixes": [],
+  "summary": {
+    "violations_count": 0,
+    "warnings_count": 0,
+    "passes_count": 2
+  }
+}

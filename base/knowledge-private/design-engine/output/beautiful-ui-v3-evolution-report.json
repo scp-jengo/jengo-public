@@ -1,0 +1,74 @@
+{
+  "score": 86,
+  "grade": "B",
+  "production_ready": true,
+  "history": [
+    {
+      "cycle": 1,
+      "best_score": 86,
+      "best_grade": "B",
+      "variants": [
+        {
+          "id": 1,
+          "score": 86
+        },
+        {
+          "id": 2,
+          "score": 86
+        },
+        {
+          "id": 4,
+          "score": 86
+        },
+        {
+          "id": 5,
+          "score": 86
+        },
+        {
+          "id": 3,
+          "score": 85
+        }
+      ]
+    },
+    {
+      "cycle": 2,
+      "best_score": 86,
+      "best_grade": "B",
+      "variants": [
+        {
+          "id": 2,
+          "score": 86
+        },
+        {
+          "id": 5,
+          "score": 86
+        },
+        {
+          "id": 1,
+          "score": 85
+        },
+        {
+          "id": 3,
+          "score": 85
+        },
+        {
+          "id": 4,
+          "score": 85
+        }
+      ]
+    }
+  ],
+  "best_genes": {
+    "hero_title_size": "text-7xl",
+    "hero_padding": "py-24",
+    "primary_color": "blue",
+    "secondary_color": "blue",
+    "card_shadow": "shadow-xl",
+    "card_rounded": "rounded-2xl",
+    "use_images": false,
+    "use_gradients": false,
+    "alpha_opacity": 0.84,
+    "animation_intensity": "medium"
+  },
+  "timestamp": "2026-03-22T17:02:59.720322"
+}

@@ -1,0 +1,32 @@
+{
+  "file_name": "Dark theme landing page for AI platform-gen11-v3",
+  "timestamp": "2026-03-22T17:13:12.994152",
+  "score": 100,
+  "grade": "A",
+  "violations": [],
+  "warnings": [],
+  "passes": [
+    {
+      "rule": "color-consistency",
+      "message": "1 color families used"
+    },
+    {
+      "rule": "typography-scale",
+      "message": "Good typography scale usage"
+    },
+    {
+      "rule": "spacing-consistency",
+      "message": "All spacing from scale"
+    },
+    {
+      "rule": "border-radius",
+      "message": "Consistent border radius"
+    }
+  ],
+  "fixes": [],
+  "summary": {
+    "violations_count": 0,
+    "warnings_count": 0,
+    "passes_count": 4
+  }
+}

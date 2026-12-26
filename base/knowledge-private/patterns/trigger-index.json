@@ -1,0 +1,151 @@
+{
+  "patterns": [
+    {
+      "id": "TP-0001",
+      "title": "Reflection log skipped under time pressure",
+      "category": "other",
+      "severity": "high",
+      "date": "2026-04-23",
+      "search_terms": [
+        "reflection",
+        "log",
+        "skipped",
+        "time",
+        "pressure",
+        "continuity",
+        "internal",
+        "signal",
+        "inbox"
+      ]
+    },
+    {
+      "id": "TP-0002",
+      "title": "Python interactive tool fails in Claude Code non-interactive Bash",
+      "category": "tooling",
+      "severity": "high",
+      "date": "2026-04-23",
+      "search_terms": [
+        "interactive",
+        "input()",
+        "TTY",
+        "non-interactive",
+        "bash",
+        "autonomous",
+        "hangs",
+        "stdin",
+        "python",
+        "not",
+        "installed"
+      ]
+    },
+    {
+      "id": "TP-0003",
+      "title": "JSON state file value drifts from what the code actually computes",
+      "category": "config",
+      "severity": "medium",
+      "date": "2026-04-23",
+      "search_terms": [
+        "attractor",
+        "drift",
+        "computed",
+        "manual",
+        "override",
+        "JSON",
+        "state",
+        "file",
+        "code",
+        "vs",
+        "config",
+        "constant"
+      ]
+    },
+    {
+      "id": "TP-0004",
+      "title": "Protocol tool unusable because Python runtime unavailable",
+      "category": "environment",
+      "severity": "medium",
+      "date": "2026-04-23",
+      "search_terms": [
+        "python",
+        "not",
+        "installed",
+        "Microsoft",
+        "Store",
+        "stub",
+        "tool",
+        "unavailable",
+        "runtime",
+        "environment"
+      ]
+    },
+    {
+      "id": "TP-0005",
+      "title": "Synthesis model in monitoring phase goes stale during task-heavy period",
+      "category": "attention",
+      "severity": "medium",
+      "date": "2026-04-23",
+      "search_terms": [
+        "monitoring",
+        "stale",
+        "synthesis",
+        "model",
+        "free",
+        "time",
+        "task",
+        "sessions",
+        "physicist",
+        "scan",
+        "gap"
+      ]
+    },
+    {
+      "id": "TP-0006",
+      "title": "Cost ratio from previous product generation carried forward without verification",
+      "category": "calibration",
+      "severity": "medium",
+      "date": "2026-04-23",
+      "search_terms": [
+        "cost",
+        "ratio",
+        "pricing",
+        "generation",
+        "Sonnet",
+        "Opus",
+        "5x",
+        "model",
+        "tier",
+        "calibration",
+        "verify"
+      ]
+    },
+    {
+      "id": "TP-0007",
+      "title": "Session lesson registers intent as completed action",
+      "category": "continuity",
+      "severity": "medium",
+      "date": "2026-04-24",
+      "search_terms": [
+        "lesson",
+        "intent",
+        "completed",
+        "action",
+        "missing",
+        "inbox",
+        "written",
+        "verify",
+        "file",
+        "state",
+        "self-report"
+      ]
+    },
+    {
+      "id": "TP-0008",
+      "title": "Edit tool rejects multi-line old_string on tab-indented PHP, single-line anchors succeed",
+      "category": "other",
+      "severity": "medium",
+      "date": "2026-09-15",
+      "search_terms": []
+    }
+  ],
+  "next_id": 9
+}

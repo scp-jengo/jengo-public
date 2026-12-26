@@ -1,0 +1,40 @@
+ORCHESTRATION ROUTING ERROR - Instance #46 (FIFTH REVIEW)
+
+Pattern 240: Redundant Code Review Loop
+
+This task was incorrectly routed to /clickup-reviewer for a FIFTH code review despite:
+
+- PR #40 exists: https://github.com/owner/personalitytest/pull/40
+- PR state: OPEN + MERGEABLE (ready to merge)
+- Already reviewed: 4 TIMES (verified from comment history)
+- Last commit: 2026-03-27 03:09:53Z (54+ hours ago)
+- Zero commits since last review (no changes made)
+
+Root Cause:
+Orchestration sees "REVIEW status + PR exists" and blindly routes to code reviewer without checking:
+1. Is this PR already reviewed?
+2. How many times has it been reviewed?
+3. Have changes been made since the last review?
+4. Should this PR be MERGED instead?
+
+Correct Action: MERGE this PR (it's approved, clean, and ready)
+Reality: Fifth review attempted for unchanged code
+
+Evidence:
+- Created: 2026-03-24
+- Last commit: 2026-03-27 (54+ hours ago)
+- Reviews: 4 (all posted to ClickUp)
+- Changes since last review: ZERO
+- Mergeable: YES
+
+This is the 46th instance of orchestration routing errors in ONE MONTH.
+
+Required Fix:
+Pre-invocation validation gate must:
+1. Read ClickUp comment history for prior reviews
+2. Check commit timeline
+3. Query GitHub PR review state
+4. Only route to review if: NEW PR OR changed since last review
+5. If approved + unchanged -> route to MERGE workflow
+
+Status: Task left in REVIEW. Human decision: merge PR #40 or await changes?

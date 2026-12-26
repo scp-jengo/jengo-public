@@ -1,0 +1,42 @@
+ORCHESTRATION ROUTING ERROR
+Task: 869cf9jbu
+Skill: clickup-reviewer
+Status: REFUSED EXECUTION
+Timestamp: 2026-03-28T00:00:00Z
+Instance: #23 (Pattern 236-240)
+
+REASON:
+Evidence chain validation failure. Task in REVIEW but cannot determine which PR to review.
+
+EVIDENCE VERIFICATION: 4/6 checks (66%)
+✅ Code implemented (ErrorBoundary.tsx - EXCELLENT quality)
+✅ Commits exist (5a267d13, 97d818ee, 40d79014)
+❌ ZERO ClickUp comments with PR link
+❓ Cannot determine PR to review
+
+POSSIBLE PRs:
+- PR #777 (OPEN since 2026-03-15)
+- Commit 5a267d13 (appears merged)
+
+VIOLATION:
+Pattern 240 - Pre-invocation validation gate missing
+- Did NOT check PR exists
+- Did NOT check prior reviews
+- Did NOT check merge status
+- Did NOT validate evidence chain
+
+ACTION REQUIRED:
+1. Post routing error to ClickUp
+2. Move task to "needs input"
+3. Request PR URL from task owner
+4. Re-route once evidence chain established
+
+REPORTS:
+- Full analysis: C:\jengo\documents\temp\review-routing-error-869cf9jbu.md
+- ClickUp comment: C:\jengo\documents\temp\comments-869cf9jbu.json
+
+SYSTEM IMPACT:
+CATASTROPHIC - Instance #23 in ONE MONTH
+Pre-invocation validation gate MANDATORY
+Status-to-workflow decision tree MANDATORY
+Evidence chain requirement MANDATORY

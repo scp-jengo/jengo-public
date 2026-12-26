@@ -1,0 +1,11 @@
+{
+  "mode": "monitor",
+  "failMode": "closed",
+  "vaultBaseUrl": "https://vault.example.invalid",
+  "projectId": 0,
+  "credentialId": 0,
+  "apiKey": "PM_KEY_HERE (scoped read-only vault key, see vault; NOT in git)",
+  "timeoutSeconds": 300,
+  "pollSeconds": 10,
+  "bypassUsers": []
+}

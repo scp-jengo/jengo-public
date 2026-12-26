@@ -1,0 +1,48 @@
+{
+  "file_name": "Dark theme landing page for AI platform-final",
+  "timestamp": "2026-03-22T17:02:59.696322",
+  "score": 90,
+  "grade": "A-",
+  "violations": [
+    {
+      "rule": "render-blocking",
+      "severity": "high",
+      "message": "1 synchronous scripts in <head>",
+      "impact": "Blocks HTML parsing and rendering",
+      "recommendation": "Add defer or async attribute, or move to end of <body>"
+    }
+  ],
+  "warnings": [],
+  "passes": [
+    {
+      "rule": "inline-resources-size",
+      "message": "Inline CSS size acceptable (0.1KB)"
+    },
+    {
+      "rule": "critical-css",
+      "message": "Critical CSS inlined in <head>"
+    }
+  ],
+  "fixes": [
+    {
+      "rule": "render-blocking",
+      "priority": "high",
+      "fix": "Add defer to scripts, async for non-critical resources",
+      "example": "<script src=\"app.js\" defer></script>",
+      "count": 1
+    }
+  ],
+  "lighthouse_estimate": {
+    "performance": 95,
+    "accessibility": 90,
+    "best_practices": 80,
+    "seo": 90,
+    "note": "Estimates based on static analysis. Run actual Lighthouse for precise scores."
+  },
+  "summary": {
+    "total_checks": 3,
+    "violations_count": 1,
+    "warnings_count": 0,
+    "passes_count": 2
+  }
+}

@@ -1,0 +1,131 @@
+ORCHESTRATION ROUTING ERROR - INSTANCE #24
+Task: 869cf9jkm - Add test versioning and draft mode
+Date: 2026-03-28
+Status: REVIEW
+Invoked Workflow: /clickup-reviewer
+
+=== FAILURE ANALYSIS ===
+
+ROOT CAUSE: Pre-Invocation Validation Gate Missing
+Pattern: 240 (Status-to-Workflow Mapping Failure) - Instance #24
+
+BLOCKER 1: ClickUp API Access Failure
+- Authorization errors (OAUTH_017) prevent fetching task data
+- Cannot retrieve comments to find PR link
+- Cannot verify evidence chain exists
+- Cannot check prior reviews
+
+BLOCKER 2: Missing PR Link in Context
+- Orchestration invoked reviewer with zero PR information
+- No URL, no repo, no branch name, no commit hash
+- Task description != PR link
+- Cannot review what cannot be accessed
+
+BLOCKER 3: No Evidence Validation
+- Orchestration did not verify:
+  ☐ PR exists and is accessible
+  ☐ PR state (open/merged/conflicting)
+  ☐ Prior reviews exist
+  ☐ Task has comments with PR link
+  ☐ Implementation matches description
+
+=== WHAT SHOULD HAVE HAPPENED ===
+
+1. Orchestration detects task status = REVIEW
+2. **GATE CHECK** (MANDATORY):
+   - ClickUp API accessible? → NO → FAIL, log error
+   - Task has comments? → UNKNOWN → FAIL
+   - Comments contain PR link? → UNKNOWN → FAIL
+   - PR exists in GitHub? → UNKNOWN → FAIL
+   - PR state appropriate for review? → UNKNOWN → FAIL
+3. IF all gates pass → invoke /clickup-reviewer with PR URL
+4. IF any gate fails → log error, move to "needs input", ask user
+
+=== WHAT ACTUALLY HAPPENED ===
+
+1. Orchestration sees status = REVIEW
+2. Blindly invokes /clickup-reviewer
+3. No validation, no error handling, no graceful failure
+4. Reviewer cannot execute (missing prerequisites)
+5. User confused, tokens wasted
+
+=== COMPARISON TO PRIOR INSTANCES ===
+
+Instance #13 (869cfuwj4): Wrong workflow (TODO → /clickup-reviewer)
+Instance #14 (869ck66ah): Wrong workflow (CONFLICTING → /clickup-reviewer)
+Instance #16-23 (multiple): Redundant reviews (APPROVED → /clickup-reviewer)
+Instance #24 (869cf9jkm): **NEW PATTERN** - API failure, no PR link
+
+=== ARCHITECTURAL FIX REQUIRED ===
+
+Status-to-Workflow Decision Tree:
+```
+IF status = REVIEW:
+  IF ClickUp API fails:
+    → LOG error, NOTIFY user, EXIT
+  IF no comments:
+    → MOVE to "needs input", COMMENT "No PR link found", EXIT
+  IF no PR link in comments:
+    → MOVE to "needs input", COMMENT "Please link PR", EXIT
+  IF PR not found on GitHub:
+    → MOVE to "needs input", COMMENT "PR not accessible", EXIT
+  IF PR state = MERGED:
+    → MOVE to "testing", EXIT (skip review)
+  IF PR already reviewed (check comment history):
+    → Count reviews, check verdicts
+    → IF verdict = APPROVED and PR open:
+      → Should route to MERGE, not REVIEW
+    → IF verdict = REQUEST_CHANGES and changes not made:
+      → MOVE to "feedback", EXIT
+  ELSE:
+    → INVOKE /clickup-reviewer with PR URL
+```
+
+Pre-Invocation Validation Gate (MANDATORY):
+- validate_clickup_access()
+- validate_pr_exists()
+- validate_pr_state()
+- validate_review_count()
+- validate_prerequisites_met()
+
+=== IMPACT ===
+
+TWENTY-FOUR instances in ONE MONTH = System COMPLETELY UNRELIABLE
+- User cannot trust orchestration routing
+- Agents waste time on impossible tasks
+- Error handling non-existent
+- Graceful degradation missing
+
+=== EVIDENCE VERIFICATION ===
+
+Cannot perform 6-point check:
+☐ PR exists? - UNKNOWN (API failure)
+☐ PR linked to task? - UNKNOWN (API failure)
+☐ PR mentions task ID? - UNKNOWN (API failure)
+☐ ClickUp comment with PR? - UNKNOWN (API failure)
+☐ Code changes exist? - UNKNOWN (no PR access)
+☐ Implementation matches description? - UNKNOWN (no code)
+
+Score: 0/6 (0%) - Complete information blackout
+
+=== REFUSED EXECUTION ===
+
+Code review CANNOT be performed due to:
+1. Missing prerequisites (PR link)
+2. API access failure (cannot fetch comments)
+3. Zero evidence available
+4. Violates evidence chain requirement
+
+ACTION TAKEN:
+- Refusing to proceed
+- Creating error report
+- Documenting Pattern 240 Instance #24
+- Recommending immediate architectural fix
+
+=== SEVERITY ===
+
+CATASTROPHIC - Orchestration system routing without validation
+Weight: 3.0 (FOUNDATIONAL)
+Confidence: 1.0 (directly observed)
+
+Status: EMERGENCY ARCHITECTURAL FIX MANDATORY

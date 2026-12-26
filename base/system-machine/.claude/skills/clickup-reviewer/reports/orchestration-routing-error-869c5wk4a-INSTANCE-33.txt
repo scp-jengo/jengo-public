@@ -1,0 +1,46 @@
+ORCHESTRATION ROUTING ERROR - INSTANCE #33
+
+Task: 869c5wk4a "AgentRoutingService - Add Persistent Storage"
+Status: REVIEW
+PR: #292 (https://github.com/owner/Hazina/pull/292)
+Timestamp: 2026-03-29
+
+PATTERN 240: Third Redundant Code Review
+
+EVIDENCE VERIFICATION (6/6 checks = 100%):
+✓ Work exists: PR #292 created 2026-03-27, 39 tests passing
+✓ PR reviewed TWICE:
+  - Review 1: 2026-03-27 (detailed analysis)
+  - Review 2: 2026-03-28 00:45:37Z (APPROVED with minor non-blocking issues)
+✓ Implementation COMPLETE: IAgentReputationStore interface, 2 stores, EF context, tests
+✓ PR state: OPEN+MERGEABLE (ready to merge after clarification)
+✓ ZERO commits since last review (38+ hours ago, last commit 2026-03-27 15:24:58Z)
+✓ Awaiting clarification: Should EF migration file be in PR?
+
+ROOT CAUSE:
+Orchestration sees "REVIEW status + PR exists" and blindly routes to /clickup-reviewer
+without checking:
+1. Is PR already reviewed? → YES (2 times)
+2. What was verdict? → APPROVED with clarification question
+3. Have changes been made since review? → NO (zero commits 38+ hours)
+4. Is there a blocker? → YES (awaiting migration file decision)
+
+CORRECT ACTION:
+FEEDBACK workflow: Post clarification question to ClickUp ("Should EF migration file be in PR?"),
+wait for developer response, THEN re-review if code changes.
+
+NOT: Third code review of unchanged approved code with documented open question.
+
+CONSEQUENCE:
+Third redundant review attempted for work that is:
+- 100% approved
+- 39/39 tests passing
+- Zero new commits
+- Awaiting non-code clarification
+
+SEVERITY: CATASTROPHIC
+Instance count: 33 in ONE MONTH
+System reliability: COMPLETELY UNRELIABLE
+
+This is THIRTY-THREE instances of orchestration routing errors in ONE MONTH.
+Pre-invocation validation gate MANDATORY.

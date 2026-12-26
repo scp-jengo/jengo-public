@@ -1,0 +1,156 @@
+---
+type: pattern
+date_integrated: 2026-08-08
+updated: 2026-08-17
+---
+
+
+## Core Claims
+
+1. **This repo has no EF Core migrations at all.** Schema changes ship via `EnsureCreated()` +
+   hand-written idempotent raw SQL in `Services/TenantInitService.InitialiseerSchema` (`CREATE
+   TABLE IF NOT EXISTS ...`, `ALTER TABLE ... ADD COLUMN` wrapped in `try/catch {}` since SQLite
+   has no `IF NOT EXISTS` on `ALTER TABLE`). `EnsureCreated()` only creates the DB schema when the
+   database file does not yet exist — for every ALREADY-provisioned tenant DB it is a silent no-op,
+   even after you add a brand-new `DbSet<T>` to `CoachDbContext`. Adding a `DbSet` alone is
+   therefore not shippable: it works perfectly in local testing (a fresh worktree always starts
+   with no DB, gitignored, so `EnsureCreated` does the full job) and then throws
+   `SqliteException: no such table` the first time it runs against the real, already-seeded
+   tenant DB. The fix every time is the same: add matching `CREATE TABLE IF NOT EXISTS` (+ any
+   needed `CREATE INDEX IF NOT EXISTS`) raw SQL to `TenantInitService.InitialiseerSchema`, which
+   already runs on every startup for every tenant (`InitialiseerSchema` docstring: "Idempotent —
+   veilig bij elke herstart").
+2. **`data/*.db-shm` and `data/*.db-wal` are listed in `.gitignore`, but the ones under
+   `data/tenants/main/` are already tracked from before that pattern was added** —
+   `git ls-files data/tenants/` shows `coach.db`, `coach.db-shm`, and `coach.db-wal` all tracked.
+   Running the app locally for manual verification (any `dotnet run` against the real per-tenant
+   DB path) dirties these two binary files every time SQLite's WAL checkpoints. `git status`
+   will show them as modified even though nothing about the actual C# change touches them —
+   `git checkout -- data/tenants/main/coach.db-shm data/tenants/main/coach.db-wal` before
+   staging your real diff, or a PR ends up shipping unrelated local test-data binary churn.
+3. **CORRECTED 2026-08-09 (round 2, same task):** the round-1 hypothesis above ("restart-specific
+   sandbox quirk") was wrong — the real cause is simpler and machine-independent, not
+   restart-dependent. `CryptographicException: The payload was invalid` from
+   `IDataProtector.Unprotect` reproduced on a completely FRESH, single `dotnet run` (no restart
+   involved) against the tracked `data/tenants/main/coach.db` + `data/dp-keys/key-*.xml` pair, on
+   `GET /api/deelnemers/{id}` — a completely unmodified, pre-existing endpoint untouched by either
+   PR round. Root cause: ASP.NET Core Data Protection auto-wraps persisted keys with Windows DPAPI
+   (`CngAuthenticatedEncryptor`) when no explicit `.ProtectKeysWithDpapiNG()`/cert config is set and
+   the host looks Windows-appropriate. DPAPI-wrapped key material is tied to the Windows
+   machine+user account that generated it and is NOT portable to a different machine or user —
+   confirmed by the fact that starting fresh (see fix below) makes the app log `warn:
+   XmlKeyManager[35] No XML encryptor configured. Key {...} may be persisted to storage in
+   unencrypted form` for the newly-generated key, i.e. THIS host has no DPAPI protection available
+   at all, so any key file committed from a DIFFERENT (DPAPI-capable) machine/user can never be
+   decrypted here. This will hit ANY orchestration host/user that differs from whoever originally
+   committed `data/dp-keys/` + the encrypted dossier ciphertext in `data/tenants/*/coach.db` — not
+   just this specific sandbox, and not specifically on restart.
+   **Fix:** don't retry/restart — reset the local dev data to a fresh, self-consistent seed: stop
+   the running process (find it via `Get-NetTCPConnection -LocalPort <port>`, not by guessing a
+   `dotnet.exe` PID among several), delete `data/dp-keys`, `data/admin.db*`, `data/tenants` (all
+   git-tracked — this is safe, they get regenerated), restart `dotnet run` (Program.cs's startup
+   path re-seeds `admin.db` + registers the tenant + calls `Seed.Vul`/`VulTrainingen`/
+   `VulMeditaties`, all re-encrypted under a freshly generated, self-consistent key), verify, then
+   `git checkout -- data/ && git clean -fd data/` to restore the original tracked fixtures before
+   committing — never commit the regenerated key/db, they'd just create the same trap for the next
+   session on a third machine.
+
+4. **CONFIRMED 2026-08-17 (task 458, code-layer terminology migration): local `dotnet run`
+   unconditionally provisions/touches ALL known demo tenants on every single startup, not just the
+   one you're testing** — `Program.cs`'s startup path runs an `EXISTS`-check + create-if-missing for
+   `edino` and `the owner` (the demo tenants) alongside whatever tenant a manual test actually targets.
+   This silently creates brand-new, UNTRACKED `data/tenants/edino/coach.db(+-shm/-wal)`,
+   `data/tenants/the owner/coach.db(+-shm/-wal)`, and `data/tenants/main/instellingen.json` (this last
+   one is genuinely runtime-generated by `InstellingenService` the first time it's read/written, not
+   pre-seeded) on the FIRST server start of a session — even if the task under test only touches the
+   `main` tenant. A plain `git status --short data/` after any local run will show these as `??`
+   noise unrelated to the diff; `rm -f`/`rm -rf` them (they are not gitignored, so `git checkout --`
+   won't touch them — they must be manually deleted, and re-deleted after every subsequent server
+   restart in the same session, since each restart recreates them).
+5. **The tracked, real `main/coach.db` main file itself (not just its `-shm`/`-wal` siblings) can
+   silently accumulate genuine test data, not just WAL-checkpoint binary churn** — actually exercising
+   the app through the UI/API (e.g. a Playwright login + chat flow) writes real rows into tracked
+   tables (`Berichten`, etc.), growing the file measurably (confirmed: 45,056 → 110,592 bytes after
+   one login + a few chat messages sent as a seeded test participant). `git checkout --
+   data/tenants/main/coach.db-shm data/tenants/main/coach.db-wal` alone is NOT sufficient — the
+   main `.db` file needs the same treatment (`git checkout -- data/tenants/main/coach.db`) before
+   committing, or a PR silently ships someone's test conversation baked into the "production" seed
+   DB. Verify via `wc -c` (or `git show HEAD:<path> | wc -c` vs the working-tree size) if unsure
+   whether a `dotnet run` session actually wrote anything beyond a schema-migration checkpoint.
+   Applies to EVERY commit touching `TenantInitService`/schema, not just this task's model rename —
+   any live verification pass against this repo needs the full cleanup sweep
+   (`data/tenants/{main,edino,the owner}/*`, plus watch for a stray `data/data/` directory — seen once,
+   likely from running the app with an already-`data/`-relative CWD; delete it, don't investigate).
+
+## Implications for Jengo
+
+- Before shipping ANY new `DbSet<T>` or column on an existing entity in this repo, always add the
+  matching raw-SQL block to `TenantInitService.InitialiseerSchema` in the same PR — `EnsureCreated`
+  alone is a trap that only surfaces in production, never in a fresh local/worktree test.
+- To verify a new-table migration is genuinely safe against an EXISTING (not fresh) tenant DB
+  without waiting for a real deploy: run the app once (creates the DB fresh via `EnsureCreated`,
+  proving the `DbSet`/model config itself is correct), then `sqlite3 <db> "DROP TABLE X;"` and
+  restart the app — confirm the raw-SQL block in `TenantInitService` recreates it. This is a
+  <2-minute check that directly proves the actual risky path (existing DB missing the new table),
+  which a fresh-DB-only test cannot exercise at all.
+- Before committing after any local `dotnet run` testing session in this repo, run
+  `git status --short data/` and `git checkout --` any dirtied `data/tenants/*/coach.db-shm` /
+  `coach.db-wal` files — they are tracked-but-gitignored-pattern artifacts, not your change.
+- If ANY endpoint that decrypts pre-existing `IDataProtector`-protected data throws
+  `CryptographicException: The payload was invalid` — including a completely unmodified endpoint
+  your diff never touched — do not assume your own change broke encryption and do not just
+  retry/restart. Check whether the failure reproduces on data written fresh within the CURRENT
+  process run (it won't); if it only fails on the tracked/committed seed data, it's the DPAPI
+  key-portability trap. Reset local dev data per the fix above, verify against the fresh seed, then
+  restore the tracked fixtures via `git checkout -- data/ && git clean -fd data/` before committing
+  — do not let the regenerated key/db ride along in your commit.
+
+## Connections to Existing Knowledge
+
+- `headless-verify-internal-startup-migration-via-projectreference-console-harness.md` — same repo,
+  same `TenantInitService`-adjacent migration territory, different verification technique (direct
+  method call vs. live drop-table-and-restart)
+- `ef-migration-add-picks-up-unrelated-uncommitted-model-drift.md`,
+  `ef-orphan-migration-no-designer-silent-skip.md` — sibling EF Core migration gotchas in OTHER
+  repos that DO use real EF migrations; this repo's failure mode is different (no migrations
+  system at all) but the underlying risk (schema drift between fresh and existing DBs) rhymes
+
+## Actionable Takeaways
+
+- New `DbSet<T>` in `CoachDbContext` → matching `CREATE TABLE IF NOT EXISTS` in
+  `TenantInitService.InitialiseerSchema`, every time, same PR.
+- `git checkout -- data/tenants/main/coach.db data/tenants/main/coach.db-shm
+  data/tenants/main/coach.db-wal` before every commit that follows local manual testing in this
+  repo — the main `.db` file too, not just `-shm`/`-wal` (point 5 above).
+- `rm -f data/tenants/{edino,the owner}/coach.db*` and `rm -f data/tenants/main/instellingen.json`
+  after EVERY local server start in this repo, even if you only meant to test `main` — they're
+  recreated unconditionally on every startup (point 4 above) and are untracked, so `git checkout`
+  won't clean them.
+- A DataProtection decrypt failure surfacing only after a background-task restart (not within a
+  single run) in this sandbox is very likely environmental, not your diff — verify by testing
+  against freshly-created-this-run data before treating it as a regression to fix.
+
+### Update 2026-09-05 (task 392, edino kennisbank/persona work) — sidestep the whole cleanup dance with a `Kennisbank:Pad` env override
+
+Rather than running `dotnet run` against the repo's real `data/` dir and then remembering to
+`rm -f`/`git checkout --` every touched tenant file afterward (points 4-5 above), point the app at
+an isolated scratch directory for the entire verification session instead — zero risk of dirtying
+`data/tenants/*` at all, so there is nothing to clean up or forget:
+
+```bash
+mkdir -p /c/temp/<scratch>/data/kennisbank/publiek   # empty dir is fine — only used by the
+                                                       # default "main" tenant's markdown kennisbank
+export Kennisbank__Pad="/c/temp/<scratch>/data/kennisbank/publiek"
+dotnet run --no-launch-profile   # dataMap resolves to the scratch dir's parent-of-parent
+```
+
+`KennisbankService.VindDataMap` resolves `dataMap` as the grandparent of `Kennisbank:Pad` (no
+existence check on the config value itself — `VindPubliekPad` returns it verbatim when set), so
+`TenantDbFactory`, `admin.db`, `dp-keys/`, and every tenant's `instellingen.json`/SQLite files all
+get created fresh under the scratch dir instead of the repo's real tracked `data/`. Confirmed this
+never touched `git status` on the worktree even after a full server boot (which unconditionally
+seeds `main`/`edino`/`the owner`) plus live API calls against the `edino` tenant. Also set
+`ASPNETCORE_URLS` to a scratch port (launchSettings.json's default 5041/7242 may already be in use
+by a sibling session on this shared host) and kill the process by its specific listening PID
+(`netstat -ano | grep <port>`, not bash's `$!` — same caveat as the jengo-agi isolated-harness
+pattern in `CLAUDE.md`) when done.

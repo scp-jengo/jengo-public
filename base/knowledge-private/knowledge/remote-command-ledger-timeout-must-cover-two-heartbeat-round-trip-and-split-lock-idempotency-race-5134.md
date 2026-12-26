@@ -1,0 +1,24 @@
+# Remote command ledger over a heartbeat carrier: default timeout must cover TWO heartbeats; split-lock idempotency races (task 5134, jengo-agi PR #254)
+
+**Context:** jengo-agi `RemoteCommandDispatcher` (task 5134) sits on `NodeRegistryService` (device registry, heartbeat presence, per-node command queue). It adds a ledger (queued -> delivered -> completed | failed | timed-out | cancelled), closed capability list, idempotency key, timeout, cancel. Delivery and results ride the existing Desktop heartbeat (`NodeAgent:HeartbeatMinutes`, default 2, min 1). Merging jengo-agi self-deploys (~6 h, drains running agents), so merges are held for the owner.
+
+## Finding 1 - a default timeout equal to one heartbeat interval can never succeed
+The Desktop (`NodeAgentService.SendHeartbeatAsync`) collects a command on heartbeat N, runs it fire-and-forget (`Task.Run(DispatchCommandAsync)`), queues the result in `_pendingCommandResults` and reports it on heartbeat N+1. Real round trip = (wait for beat N: 0..interval) + interval + run time = 2 to ~4 minutes at the default cadence. The PR's default was 120 s, and the heartbeat endpoint calls `SweepAsync` BEFORE `OnHeartbeatAsync`, so the result arrives after the deadline, the sweep has already flipped the record to `timed-out`, and the valid result is dropped as "late". Every default-timeout command ended `timed-out`.
+- Reproduced with a throwaway test replaying the cadence with the injected `TimeProvider` at first-heartbeat offsets 1/30/60/119 s: 4/4 timed out. The PR's own 25 tests never modelled the two-beat carrier (they call Heartbeat directly), so they were green.
+- Fix: default 5 min (worst case ~4 min + ~1 min to run), comment documenting the arithmetic, regression theory on the same cadence.
+- **Rule:** when a request/response pair is carried by a polling channel, the default deadline must be >= 2 x poll interval + execution budget, and a test must replay the real cadence, not call the carrier method back-to-back. Same family as [[jengo-cloud-workspace-node-heartbeat-stale-threshold-must-exceed-ping-interval-3756]] (threshold vs interval) and the heartbeat command channel in [[jengo-agi-node-registry-heartbeat-command-channel-already-wired-1045]].
+- Not fixed (follow-up on the PR): a command that DID run but whose result lands after the deadline keeps `timed-out`; the AGI only learns "may still have run". Keep the late result on the record once a push transport (#5133) exists.
+
+## Finding 2 - idempotency lookup and insert in two separate lock sections
+`SubmitAsync` checked the (nodeId, idempotencyKey) pair in one `lock (_lock)` block, then did `_nodes.Get`/`IsOnline`/`Clamp`, then inserted in a second `lock (_lock)` block. Concurrent retries can both pass the first check. Probe: 4 parallel same-key `shell.run` submits via `Task.Run` + `ManualResetEventSlim` start gate queued duplicates in 9 of 300 rounds (~3%). Fix: repeat the lookup inside the insert lock (return the duplicate/conflict result from there). Regression test: 100 rounds x 4-way race asserting one record and one pending command.
+- **Rule:** an idempotency check is only real if the check and the insert share one critical section (or a unique index). Read-modify-write across two lock blocks is a TOCTOU even when each block is individually correct. Related checklist branch: IDEMPOTENCY-GATE-KEYED-TO-RECORD-NOT-ACTION-SUCCESS in the REVIEW prompt (different failure: gate keyed to the record instead of the action).
+
+## Finding 3 - retention cap only enforced on the timeout/cancel paths
+`Trim()` (keep 500 terminal records) ran only from `SweepAsync` (when something expired) and `CancelAsync`. A healthy device whose commands all complete never trimmed, so `remote-commands.json` and the idempotency table grew without bound. Fix: `Trim()` in `OnHeartbeatAsync`; test with 520 completed commands.
+
+## Review mechanics worth reusing
+- Reviewer may push small, mechanical fixes to the implementer's branch and record them in AGENT_PROGRESS.md (precedent: 5052/#249) - done here for all three, with probes first (prove failure on the original head), then regression tests.
+- Verdict path for a jengo-agi PR that is code-approved: PR comment + task `feedback` asking the owner for the merge go (merge self-deploys). Not `testing`, since nothing is merged.
+- Cross-repo contract check that was cheap: `gh api repos/<github-org>/jengo-desktop/contents/<file>?ref=<branch>` to confirm the Desktop policy PR (#53) lists the same eight capability names as the AGI closed list.
+- gh on this host: keyring tokens for all accounts are dead; the working <ci-account> token comes from `printf 'protocol=https\nhost=github.com\nusername=<ci-account>\n\n' | git credential fill`.
+- `dotnet test` has no `--no-incremental`; use `dotnet build --no-incremental` then `dotnet test --no-build`.

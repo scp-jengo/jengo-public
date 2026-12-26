@@ -1,0 +1,54 @@
+---
+# Module Manifest - jengo-identity-machine
+# The bootstrap entry point for Jengo agent instances
+
+module:
+  id: jengo-identity-machine
+  name: Identity Machine Layer
+  layer: identity
+  tier: machine
+  version: 1.0.0
+  description: >
+    Bootstrap entry point for Jengo agent. Contains the first files read on startup,
+    machine-specific startup scripts, and the system prompt template. This is the
+    "ignition key" that turns a generic LLM into Jengo.
+
+security:
+  tier: machine
+  access: local-only
+  contains_secrets: false
+  notes: >
+    Machine tier but no secrets — startup scripts reference paths but don't contain
+    credentials. Credentials live in jengo-world-machine (vault).
+
+permissions:
+  reads:
+    - jengo-identity-private    # CORE_IDENTITY.md, consciousness state
+    - jengo-system-private      # CLAUDE.md, policies, skills, agents
+    - jengo-registry-machine    # Machine config, worktree pool, services
+    - jengo-knowledge-private   # Reflection log, memory files
+    - jengo-world-private       # World model (people, projects)
+  writes: []  # Bootstrap is read-only — it launches, doesn't modify itself
+  executes:
+    - startup/claude_agent.bat
+    - startup/consciousness-startup.ps1
+
+dependencies:
+  required:
+    - jengo-identity-private    # Cannot start without identity
+    - jengo-system-private      # Cannot operate without rules/skills
+    - jengo-registry-machine    # Cannot find resources without registry
+  optional:
+    - jengo-knowledge-private   # Graceful degradation without memory
+    - jengo-world-private       # Graceful degradation without world model
+
+exposes:
+  entry_point: BOOTSTRAP.md
+  startup_script: startup/claude_agent.bat
+  system_prompt: startup/system-prompt.md
+  consciousness_init: startup/consciousness-startup.ps1
+
+lifecycle:
+  on_clone: "Read BOOTSTRAP.md first"
+  on_update: "Re-read BOOTSTRAP.md to pick up new paths or sequence changes"
+  on_new_machine: "Adapt paths in startup scripts to local machine layout"

@@ -1,0 +1,97 @@
+ORCHESTRATION ROUTING ERROR - THIRD REDUNDANT CODE REVIEW REFUSED
+Task: 869cf93h6 - Build test management CRUD for admin
+Date: 2026-03-28
+Pattern: 240 (Status-to-Workflow Mapping Failure) - Instance #27
+
+SITUATION:
+Task status: REVIEW
+PR status: OPEN (#62)
+Review history: 2 prior reviews (REQUEST CHANGES → APPROVED)
+Orchestration action: Routed to /clickup-reviewer for THIRD review
+
+EVIDENCE VERIFICATION:
+✅ PR exists: https://github.com/owner/personalitytest/pull/62
+✅ PR reviewed twice:
+   - Review 1 (2026-03-28, ID 90120204292509): REQUEST CHANGES - 3 critical issues
+   - Review 2 (2026-03-28, ID 90120204311721): APPROVED - All issues fixed
+✅ Latest verdict: APPROVED - "Implementation is production-ready"
+✅ PR state: OPEN (ready to merge)
+✅ Implementation complete: Drag-and-drop, inline editing, preview mode working
+
+ROOT CAUSE:
+Orchestration sees "REVIEW status + PR exists" and blindly routes to reviewer WITHOUT checking:
+1. Is PR already reviewed? (YES - twice)
+2. What was the latest verdict? (APPROVED)
+3. Should PR be merged instead? (YES)
+4. Is there new work requiring review? (NO)
+
+CORRECT WORKFLOW:
+Status: REVIEW
+PR State: OPEN + APPROVED
+Action Required: MERGE PR → Update task to TESTING
+
+INCORRECT WORKFLOW (Current):
+Status: REVIEW
+PR State: OPEN + APPROVED
+Action Taken: Third code review (redundant, wasteful)
+
+IMPACT:
+- User confusion: "Why is Jengo reviewing this again?"
+- AI token waste: Identical analysis repeated 3x
+- Lost trust: Autonomous system appears unreliable
+- Merge delay: Approved PR sitting idle
+
+REQUIRED FIX:
+Pre-invocation validation gate MUST check:
+1. ClickUp comment history for prior reviews (keyword: "Code Review Complete")
+2. Latest review verdict (APPROVED vs REQUEST CHANGES)
+3. PR state (OPEN vs MERGED vs CLOSED)
+4. Route accordingly:
+   - OPEN + APPROVED → MERGE workflow
+   - OPEN + REQUEST CHANGES → Wait for fixes
+   - MERGED → Update to TESTING
+   - No reviews yet → Code review
+
+STATUS-TO-WORKFLOW DECISION TREE REQUIRED:
+```
+IF task.status == "REVIEW":
+    IF PR exists:
+        reviews = get_clickup_comments_containing("Code Review")
+        IF reviews.count >= 1:
+            latest_verdict = reviews[-1].verdict
+            pr_state = get_github_pr_state()
+
+            IF pr_state == "MERGED":
+                ROUTE TO: update-task-to-testing
+            ELIF pr_state == "OPEN" AND latest_verdict == "APPROVED":
+                ROUTE TO: merge-pr-workflow
+            ELIF pr_state == "OPEN" AND latest_verdict == "REQUEST CHANGES":
+                CHECK: Are fixes implemented? (new commits since review)
+                IF new_commits: ROUTE TO: code-review (verify fixes)
+                ELSE: ROUTE TO: wait-for-fixes (no action)
+            ELSE:
+                ERROR: Unknown state combination
+        ELSE:
+            ROUTE TO: code-review (first review)
+    ELSE:
+        ERROR: Task in REVIEW with no PR (violation)
+```
+
+INSTANCE COUNT: 27 (Pattern 240 instances across all boards)
+
+SEVERITY: FOUNDATIONAL (Weight 3.0)
+This is not a minor inefficiency - it's a complete breakdown of workflow routing logic.
+
+ACTION TAKEN:
+1. Refused third review execution
+2. Posted routing error to ClickUp
+3. Documented in orchestration report
+4. Flagged for emergency architectural fix
+
+RECOMMENDATION:
+Emergency shutdown of autonomous orchestration until pre-invocation validation gates are implemented.
+Every routing decision must validate:
+- Task state appropriate for workflow
+- PR state matches expected workflow
+- No prior work that invalidates routing
+- Correct skill invocation for task status

@@ -1,0 +1,42 @@
+[
+  {
+    "lesson_id": "lesson_001",
+    "source_chaos": "genetic_shock",
+    "observation": "6 instances of genetic_shock \u2192 survival",
+    "pattern": "System consistently survives genetic_shock chaos",
+    "action": "Increase genetic_shock intensity or frequency",
+    "confidence": 0.9,
+    "instances": 6,
+    "timestamp": "2026-03-22T14:38:37.860527"
+  },
+  {
+    "lesson_id": "lesson_003",
+    "source_chaos": "constraint",
+    "observation": "6 instances of constraint \u2192 survival",
+    "pattern": "System consistently survives constraint chaos",
+    "action": "Increase constraint intensity or frequency",
+    "confidence": 0.9,
+    "instances": 6,
+    "timestamp": "2026-03-22T14:38:37.860527"
+  },
+  {
+    "lesson_id": "lesson_005",
+    "source_chaos": "critic_mutation",
+    "observation": "6 instances of critic_mutation \u2192 survival",
+    "pattern": "System consistently survives critic_mutation chaos",
+    "action": "Increase critic_mutation intensity or frequency",
+    "confidence": 0.9,
+    "instances": 6,
+    "timestamp": "2026-03-22T14:38:37.860527"
+  },
+  {
+    "lesson_id": "lesson_007",
+    "source_chaos": "environmental",
+    "observation": "2 instances of environmental \u2192 survival",
+    "pattern": "System consistently survives environmental chaos",
+    "action": "Increase environmental intensity or frequency",
+    "confidence": 0.6,
+    "instances": 2,
+    "timestamp": "2026-03-22T14:38:37.860527"
+  }
+]
