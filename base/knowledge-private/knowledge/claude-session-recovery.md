@@ -21,13 +21,13 @@ When a Claude Code session is killed (reboot, crash, terminal close), **the conv
 
 For `C:\Users\<user>` sessions:
 ```
-C:\Users\<user>\.claude\projects\C--Users-USER\<uuid>.jsonl
+C:\Users\<user>\.claude\projects\C--Users-marti\<uuid>.jsonl
 ```
 
 ## Listing Sessions — Ordered by Last Message
 
 ```bash
-for f in ~/.claude/projects/C--Users-USER/*.jsonl; do
+for f in ~/.claude/projects/C--Users-marti/*.jsonl; do
   id=$(basename "$f" .jsonl)
   # Get last timestamp from file tail
   last_ts=$(tail -c 500 "$f" | node -e "
@@ -104,7 +104,7 @@ If the session is too old or too large to resume cleanly, read the `.jsonl` dire
 ## Bulk Session Identification (all user messages, ordered by last activity)
 
 ```bash
-for f in ~/.claude/projects/C--Users-USER/*.jsonl; do
+for f in ~/.claude/projects/C--Users-marti/*.jsonl; do
   id=$(basename "$f" .jsonl)
   date=$(stat -c "%y" "$f" | cut -d'.' -f1)
   size=$(du -sh "$f" | cut -f1)

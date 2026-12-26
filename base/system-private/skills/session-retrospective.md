@@ -84,7 +84,7 @@ Push each repo after commit.
 
 ### Step 5 — Update Claude Code Memory
 
-After updating Jengo repos, mirror key insights to `C:\Users\<user>\.claude\projects\C--Users-USER\memory\`:
+After updating Jengo repos, mirror key insights to `C:\Users\<user>\.claude\projects\C--Users-marti\memory\`:
 - `feedback_*.md` for process corrections
 - `project_*.md` for project state
 - `user_*.md` for user preference updates

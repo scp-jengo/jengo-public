@@ -94,6 +94,7 @@ SECRET_PATTERNS = [
 SECRET_FILES = re.compile(r"(^|/)(\.env(\..+)?|.*\.(pem|pfx|p12|kdbx)|id_(rsa|ed25519)|.*credentials?[^/]*\.(json|ya?ml|txt)|.*secrets?[^/]*\.(json|ya?ml|txt))$", re.I)
 SKIP_EXT = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".pdf", ".zip", ".gz", ".mp4", ".mp3", ".woff", ".woff2", ".lock"}
 ALLOW = "jengo-allow-secret"
+PLACEHOLDER = re.compile(r"(?i)(your[_-]|<[^>]+>|example|changeme|placeholder|xxxx|\*{4}|todo|replace[_-]?me|\$\{)")
 
 
 def scan_text(name: str, text: str):
@@ -102,7 +103,8 @@ def scan_text(name: str, text: str):
         if ALLOW in line:
             continue
         for label, rx in SECRET_PATTERNS:
-            if rx.search(line):
+            m = rx.search(line)
+            if m and not PLACEHOLDER.search(m.group(0)):
                 hits.append((name, n, label))
     return hits
 
@@ -179,7 +181,7 @@ def render_entry(tenant: str, with_base: bool, agent_label: str) -> str:
         "- Never commit credentials, tokens, personal data or client data. A pre-commit secret scan is installed.",
         "- Ask before any irreversible or outward-facing action (send, deploy, publish, delete).",
         "- Do not claim work is done or tested without a machine check (build, tests, curl) you actually ran.",
-        "- At session end: update `state/consciousness-startup.json` and append a short lesson to `logs/reflection.log.md`.",
+        f"- At session end: update `jengo-{tenant}-private/state/consciousness-startup.json` and append a short lesson to `jengo-{tenant}-private/logs/reflection.log.md`.",
         "",
         "Check the installation any time: `python jengo-public/jengo.py doctor`.",
         "",
