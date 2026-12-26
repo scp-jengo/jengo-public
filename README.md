@@ -1,5 +1,19 @@
 # Jengo (public base)
 
+## Quick start (local install, 3 commands)
+
+You need `git`, Python 3.10+ and a coding agent (Claude Code, Codex or similar).
+
+```
+git clone https://github.com/scp-jengo/jengo-public ~/jengo/jengo-public
+python ~/jengo/jengo-public/jengo.py install --tenant yourname --name "Your Name" --with-base
+python ~/jengo/jengo-public/jengo.py doctor
+```
+
+On Windows you can use `.\install.ps1 --tenant yourname`, on macOS/Linux `./install.sh --tenant yourname`.
+
+This creates your own private layer `jengo-yourname-private` (identity, state, knowledge, logs, rule overrides; with git and a secret-scan pre-commit hook) and a short `CLAUDE.md` / `AGENTS.md` that makes your agent start every session with the right identity, rules and hard stops. Open your agent in `~/jengo` and it picks it up by itself. Keep `jengo-public` read-only and update it with `python jengo-public/jengo.py update`. Details: [INSTALL.md](INSTALL.md).
+
 ## Install
 
 Give your AI (Claude Code, Codex or another coding agent) this instruction:

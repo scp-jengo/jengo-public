@@ -90,7 +90,7 @@ C:\Users\<user>\AppData\Roaming\Claude\
 ```
 C:\Users\<user>\AppData\Local\claude-cli-nodejs\
 └── Cache\
-    ├── C--Users-USER\                  # Per-project cache
+    ├── C--Users-HP\                  # Per-project cache
     │   └── mcp-logs-plugin-playwright-playwright\
     │       └── 2026-05-18T21-00-17-285Z.jsonl
     ├── c--Projects-llm-chat-demo\

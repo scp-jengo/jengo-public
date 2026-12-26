@@ -1,5 +1,0 @@
-# Provisioning filter parser: unbounded recursion (task 4710)
-
-- Bug class: a filter parser re-called itself on the same text when the input was not a single term and had no " and " separator (a regex split returns the input unchanged). A .NET stack overflow cannot be caught, so a malformed filter killed the process. Regression tests on the old code do not fail an assertion, they crash the test host ("Test host process crashed: Stack overflow"), which is the proof they bite.
-- Fix: one shared non-recursive parse (whole-term match first, else split once), input length and term-count limits, regex timeouts, and a dedicated exception mapped to a 400 `invalidFilter` response. Unsupported attribute/operator pairs and unparseable values also return 400 (previously "return everyone"); a resource that ignored bad filters entirely was fixed too.
-- JengoWork lane path: todo->busy->review needs a comment written AFTER the move to busy (gate "comment"), then the review PUT with implementation_confidence. See also [[iam-system-refresh-token-session-ending-4709-rotation-marker-without-schema-route-inventory]].

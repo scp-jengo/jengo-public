@@ -4,6 +4,21 @@ The short way: tell your AI "Install Jengo from https://github.com/scp-jengo/jen
 
 This guide sets up the public base of Jengo and a tenant layer of your own on top of it. You need `git`, an editor, and a coding agent (for example Claude Code or Codex). Windows, macOS and Linux all work; PowerShell scripts in `system-public/tools` are Windows-oriented, the Python code is portable (Python 3.10 or newer).
 
+## Automatic install (recommended)
+
+`jengo.py` does steps 2 to 4 below for you and keeps the result healthy:
+
+```
+python jengo-public/jengo.py install --tenant acme --name "Acme" --type organization --agent both --with-base
+python jengo-public/jengo.py doctor     # check the installation (paths, placeholders, hook, secrets)
+python jengo-public/jengo.py update     # pull the base; warns when you override a file that changed
+python jengo-public/jengo.py scan PATH  # secret scan (also runs as a git pre-commit hook in your layer)
+```
+
+It never overwrites files you already have: an existing `CLAUDE.md` is kept and the new version is written as `CLAUDE.md.jengo-new`. `--with-base` also points your agent at the optional extras in `base/` (more rules, skills, tools, curated lessons). The manual steps below remain the reference for what is created and why.
+
+## Manual steps
+
 ## 1. Get the base
 
 ```
